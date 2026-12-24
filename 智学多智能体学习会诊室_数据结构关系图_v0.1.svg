@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2060" height="1670" viewBox="0 0 2060 1670">
+<defs><pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="#D9D1C2"/></pattern><marker id="arr-blue" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L14,7 L0,14 Z" fill="#2364D8"/></marker><marker id="arr-teal" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L14,7 L0,14 Z" fill="#0B806F"/></marker><marker id="arr-orange" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L14,7 L0,14 Z" fill="#C7681A"/></marker><marker id="arr-violet" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L14,7 L0,14 Z" fill="#654CCB"/></marker><marker id="arr-red" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L14,7 L0,14 Z" fill="#B23B46"/></marker><marker id="arr-gold" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L14,7 L0,14 Z" fill="#C58A23"/></marker><marker id="arr-brown" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L14,7 L0,14 Z" fill="#996235"/></marker></defs>
+<rect x="0" y="0" width="2060" height="1670" fill="#F7F3EA"/>
+<rect x="0" y="0" width="2060" height="1670" fill="url(#dots)"/>
+<text x="50" y="44" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#086A5C" text-anchor="start">云计算系统大作业 · 学习会诊室｜数据结构草图 v0.1</text>
+<text x="48" y="113" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="52" font-weight="700" fill="#172536" text-anchor="start">学情与知识分开存：一套编号串起所有记录</text>
+<text x="50" y="156" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="20.5" font-weight="400" fill="#4F6175" text-anchor="start">公共课程库共享只读 · 每个学生一个独立目录 · 智能体交回执，程序按固定规则写库和算状态</text>
+<rect x="1512" y="46" width="478" height="52" rx="26" ry="26" fill="#172536"/>
+<text x="1751" y="80" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="18.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">讨论稿｜本地文件 · 不上云</text>
+<rect x="50" y="186" width="1960" height="96" rx="20" ry="20" fill="#FFFDF8" stroke="#D8D2C5" stroke-width="1.3"/>
+<text x="78" y="222" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#172536" text-anchor="start">所有智能体 ↔ 数据库：统一回执字段</text>
+<text x="78" y="253" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.2" font-weight="400" fill="#2B4B66" text-anchor="start">record_id · kind · student_id? · kp_ids[] · author · content · refs[] · status · created_at · version / session_id</text>
+<rect x="50" y="300" width="1960" height="404" rx="26" ry="26" fill="#F4F8FF" stroke="#C8D9FB" stroke-width="1.5"/>
+<text x="78" y="346" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="26" font-weight="700" fill="#184A9E" text-anchor="start">公共课程空间｜data/shared/（共享 · 只读）</text>
+<text x="1982" y="346" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.6" font-weight="400" fill="#35578A" text-anchor="end">question / material 的 kp_ids[] 都指向 knowledge_point.kp_id</text>
+<rect x="82" y="378" width="590" height="286" rx="18" ry="18" fill="#FFF6E2" stroke="#F0D189" stroke-width="1.25"/>
+<circle cx="118" cy="415" r="19" fill="#C58A23"/>
+<text x="118" y="422" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="19.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">题</text>
+<text x="146" y="423" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#80520A" text-anchor="start">question｜题库</text>
+<text x="102" y="464.0" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#4A3B1F" text-anchor="start">question_id · kp_ids[] · difficulty</text>
+<text x="102" y="493.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#4A3B1F" text-anchor="start">stem 题干 · answer 答案 · rubric 评分要点</text>
+<text x="102" y="523.0" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#4A3B1F" text-anchor="start">qa_status：draft / approved / rejected</text>
+<text x="102" y="552.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#4A3B1F" text-anchor="start">version · created_by · qa_note</text>
+<text x="102" y="628" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.2" font-weight="700" fill="#80520A" text-anchor="start">只有 approved 才能发给学生；有争议 → 回质检</text>
+<rect x="735" y="378" width="590" height="286" rx="18" ry="18" fill="#ECF3FF" stroke="#C8D9FB" stroke-width="1.25"/>
+<circle cx="771" cy="415" r="19" fill="#2364D8"/>
+<text x="771" y="422" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="19.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">知</text>
+<text x="799" y="423" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#184A9E" text-anchor="start">knowledge_point｜知识地图</text>
+<text x="755" y="464.0" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#22364B" text-anchor="start">kp_id · name · definition</text>
+<text x="755" y="493.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#22364B" text-anchor="start">prereq_kp_ids[]：先学 → 后学（自关联）</text>
+<text x="755" y="523.0" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#22364B" text-anchor="start">source_refs[]：课件页 / 段落 / 视频点</text>
+<text x="755" y="552.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#22364B" text-anchor="start">version · status：draft / verified</text>
+<text x="755" y="628" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.2" font-weight="700" fill="#184A9E" text-anchor="start">个人答错不改这里；多人卡住 → 提议复核</text>
+<rect x="1388" y="378" width="590" height="286" rx="18" ry="18" fill="#F1EDFF" stroke="#D5C8FF" stroke-width="1.25"/>
+<circle cx="1424" cy="415" r="19" fill="#654CCB"/>
+<text x="1424" y="422" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="19.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">料</text>
+<text x="1452" y="423" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#493399" text-anchor="start">material｜资料库</text>
+<text x="1408" y="464.0" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#3E3463" text-anchor="start">material_id · kp_ids[] · locator</text>
+<text x="1408" y="493.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#3E3463" text-anchor="start">locator：课件页 / 段落 / 视频时间点</text>
+<text x="1408" y="523.0" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#3E3463" text-anchor="start">quote：原文摘录（可点开的出处）</text>
+<text x="1408" y="552.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#3E3463" text-anchor="start">verified · version · attached_by</text>
+<text x="1408" y="628" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.2" font-weight="700" fill="#493399" text-anchor="start">找不到依据 → 标「缺依据」；更新 → 题标需复核</text>
+<line x1="672" y1="466" x2="733" y2="466" stroke="#C58A23" stroke-width="3.0" stroke-linecap="round" marker-end="url(#arr-gold)"/>
+<text x="703" y="455" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="12.2" font-weight="700" fill="#80520A" text-anchor="middle">kp_ids[]</text>
+<line x1="1388" y1="466" x2="1327" y2="466" stroke="#654CCB" stroke-width="3.0" stroke-linecap="round" marker-end="url(#arr-violet)"/>
+<text x="1357" y="455" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="12.2" font-weight="700" fill="#493399" text-anchor="middle">kp_ids[]</text>
+<rect x="50" y="720" width="1960" height="636" rx="26" ry="26" fill="#F2FBF8" stroke="#A4DACD" stroke-width="1.5"/>
+<text x="78" y="768" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="26" font-weight="700" fill="#075E52" text-anchor="start">个人学习空间｜每个学生一个目录</text>
+<text x="1982" y="768" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.6" font-weight="400" fill="#2F6259" text-anchor="end">data/students/&lt;student_id&gt;/ · 互不可见，只能访问本人</text>
+<rect x="82" y="806" width="590" height="260" rx="18" ry="18" fill="#FFF1E3" stroke="#F1C18C" stroke-width="1.25"/>
+<circle cx="118" cy="843" r="19" fill="#C7681A"/>
+<text x="118" y="850" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="19.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">答</text>
+<text x="146" y="851" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#8A420D" text-anchor="start">attempt｜作答记录</text>
+<text x="102" y="892.0" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#4A3220" text-anchor="start">attempt_id · student_id · question_id</text>
+<text x="102" y="921.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#4A3220" text-anchor="start">kp_ids[] · mode · answer</text>
+<text x="102" y="951.0" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#4A3220" text-anchor="start">hint_used · result（对 / 半对 / 错）· created_at</text>
+<text x="102" y="980.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#4A3220" text-anchor="start">error_type · 错因说明</text>
+<text x="102" y="1031" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.0" font-weight="700" fill="#8A420D" text-anchor="start">只追加；判分被推翻 → 另写更正，不删原记录</text>
+<rect x="735" y="806" width="590" height="260" rx="18" ry="18" fill="#E8F7F2" stroke="#A4DACD" stroke-width="1.35"/>
+<circle cx="771" cy="843" r="19" fill="#0B806F"/>
+<text x="771" y="850" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="19.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">态</text>
+<text x="799" y="851" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#075E52" text-anchor="start">learner_kp_state｜学情表（中心）</text>
+<text x="755" y="892.0" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#244A44" text-anchor="start">student_id + kp_id（联合主键，一人一点一行）</text>
+<text x="755" y="921.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#244A44" text-anchor="start">status：未测 / 薄弱 / 巩固中 / 已掌握 / 待核实</text>
+<text x="755" y="951.0" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#244A44" text-anchor="start">evidence_attempt_ids[] · open_misconception_ids[]</text>
+<text x="755" y="980.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#244A44" text-anchor="start">next_review_at · review_round · updated_at</text>
+<text x="755" y="1031" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.2" font-weight="700" fill="#075E52" text-anchor="start">固定规则从作答证据算出；不是模型随口改</text>
+<rect x="1388" y="806" width="590" height="260" rx="18" ry="18" fill="#FDEBEC" stroke="#F3B8BC" stroke-width="1.25"/>
+<circle cx="1424" cy="843" r="19" fill="#B23B46"/>
+<text x="1424" y="850" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="19.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">错</text>
+<text x="1452" y="851" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#872A33" text-anchor="start">misconception｜错题本</text>
+<text x="1408" y="892.0" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#4A2A31" text-anchor="start">misconception_id · student_id · kp_id</text>
+<text x="1408" y="921.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#4A2A31" text-anchor="start">statement：具体错法（学生原话或答案）</text>
+<text x="1408" y="951.0" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#4A2A31" text-anchor="start">status：待纠正 / 已讲解 / 验证中 / 已巩固</text>
+<text x="1408" y="980.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#4A2A31" text-anchor="start">evidence_attempt_ids[] · corrected_by_material_id</text>
+<text x="1408" y="1031" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.2" font-weight="700" fill="#872A33" text-anchor="start">重做验证通过才「已巩固」；看讲解不算</text>
+<line x1="620" y1="664" x2="620" y2="802" stroke="#C58A23" stroke-width="3.4" stroke-linecap="round" marker-end="url(#arr-gold)"/>
+<text x="634" y="742" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#80520A" text-anchor="start">question_id → attempt</text>
+<line x1="1150" y1="664" x2="1150" y2="802" stroke="#2364D8" stroke-width="3.4" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<text x="1164" y="742" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#184A9E" text-anchor="start">kp_id：一人一点一行</text>
+<line x1="672" y1="921" x2="733" y2="921" stroke="#0B806F" stroke-width="3.0" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<text x="703" y="910" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="12.8" font-weight="700" fill="#075E52" text-anchor="middle">证据</text>
+<line x1="1388" y1="921" x2="1327" y2="921" stroke="#B23B46" stroke-width="3.0" stroke-linecap="round" marker-end="url(#arr-red)"/>
+<text x="1357" y="910" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="12.8" font-weight="700" fill="#872A33" text-anchor="middle">误解</text>
+<rect x="82" y="1090" width="590" height="238" rx="18" ry="18" fill="#F8FBFF" stroke="#C8D9FB" stroke-width="1.25"/>
+<circle cx="118" cy="1127" r="19" fill="#5C8FE0"/>
+<text x="118" y="1134" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="19.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">人</text>
+<text x="146" y="1135" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#184A9E" text-anchor="start">student_profile｜学生档案</text>
+<text x="102" y="1174" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#22364B" text-anchor="start">student_id（匿名）· 目标 · 考试日期</text>
+<text x="102" y="1205" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#22364B" text-anchor="start">可用时间 · 偏好 · 最近活动</text>
+<text x="102" y="1236" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#22364B" text-anchor="start">只存学习相关信息；演示用合成数据</text>
+<text x="102" y="1293" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.0" font-weight="700" fill="#184A9E" text-anchor="start">一个 student_id 对应一个隔离子目录</text>
+<rect x="735" y="1090" width="590" height="238" rx="18" ry="18" fill="#F1EDFF" stroke="#D5C8FF" stroke-width="1.25"/>
+<circle cx="771" cy="1127" r="19" fill="#654CCB"/>
+<text x="771" y="1134" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="19.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">计</text>
+<text x="799" y="1135" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#493399" text-anchor="start">review_plan｜复习计划</text>
+<text x="755" y="1176.0" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#3E3463" text-anchor="start">plan_id · student_id · date · mode</text>
+<text x="755" y="1205.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#3E3463" text-anchor="start">target_kp_ids[] · question_ids[]</text>
+<text x="755" y="1235.0" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#3E3463" text-anchor="start">reason：为什么选它（引用学情证据）</text>
+<text x="755" y="1264.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#3E3463" text-anchor="start">status：待做 / 进行中 / 已完成</text>
+<text x="755" y="1293" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.0" font-weight="700" fill="#493399" text-anchor="start">教练写；改日期/范围只重排这里，旧掌握不变</text>
+<rect x="1388" y="1090" width="590" height="238" rx="18" ry="18" fill="#F6F2EA" stroke="#D8D2C5" stroke-width="1.25"/>
+<circle cx="1424" cy="1127" r="19" fill="#8A6E4B"/>
+<text x="1424" y="1134" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="19.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">录</text>
+<text x="1452" y="1135" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#5F4B2D" text-anchor="start">session_log｜运行记录</text>
+<text x="1408" y="1174" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#4B4032" text-anchor="start">session_id · student_id · mode · 起止时间</text>
+<text x="1408" y="1205" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#4B4032" text-anchor="start">messages[] · decisions[] · 工具回执</text>
+<text x="1408" y="1236" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.7" font-weight="400" fill="#4B4032" text-anchor="start">每个角色的输入输出 token · 为什么叫它</text>
+<text x="1408" y="1293" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.0" font-weight="700" fill="#5F4B2D" text-anchor="start">群聊回放 / 证据追溯 / 固定轮询对照都读它</text>
+<line x1="1020" y1="1090" x2="1020" y2="1068" stroke="#654CCB" stroke-width="3.0" stroke-linecap="round" marker-end="url(#arr-violet)"/>
+<text x="1034" y="1085" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="12.6" font-weight="700" fill="#493399" text-anchor="start">读学情 → 再定计划</text>
+<rect x="50" y="1390" width="1960" height="190" rx="22" ry="22" fill="#FFFDF8" stroke="#D8D2C5" stroke-width="1.3"/>
+<text x="78" y="1428" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#172536" text-anchor="start">谁可以写哪本账？（程序把门，不靠模型自觉）</text>
+<text x="1982" y="1428" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.0" font-weight="400" fill="#56677A" text-anchor="end">角色只能读 / 写自己的范围；写库统一走回执</text>
+<text x="78" y="1467" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.0" font-weight="400" fill="#2B3E52" text-anchor="start">学习教练：读学情、错题、已放行题库 → 写本人 review_plan；不改题、不改公共地图</text>
+<text x="78" y="1498" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.0" font-weight="400" fill="#2B3E52" text-anchor="start">出题：只为公共题库写 question 草案；只接收教练给的学情摘要，不读个人目录</text>
+<text x="78" y="1529" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.0" font-weight="400" fill="#2B3E52" text-anchor="start">批改纠错：写本人 attempt、misconception；读题目与评分要点；不改题和公共地图</text>
+<text x="1040" y="1467" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.0" font-weight="400" fill="#2B3E52" text-anchor="start">知识梳理：写公共 knowledge_point（提新版本）与 material 挂接；不碰个人档案</text>
+<text x="1040" y="1498" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.0" font-weight="400" fill="#2B3E52" text-anchor="start">独立质检：把 question.qa_status 改为 approved / rejected / 需复核；不改题干，退回出题</text>
+<text x="1040" y="1529" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.0" font-weight="400" fill="#2B3E52" text-anchor="start">资料检索：只读 material / knowledge_point；找不到就标「缺依据」，不编造</text>
+<text x="50" y="1618" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="13.4" font-weight="400" fill="#4F6175" text-anchor="start">同名字段关联：attempt.question_id → question.question_id；attempt.kp_ids[] → knowledge_point.kp_id；misconception.corrected_by_material_id → material.material_id</text>
+<text x="50" y="1644" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="13.4" font-weight="400" fill="#6A7887" text-anchor="start">讨论稿 v0.1｜字段为最小建议集，存储可用本地 SQLite / JSON，尚未实现；记录只追加，状态可重算，个人目录互不可见。</text>
+</svg>

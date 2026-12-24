@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2060" height="1610" viewBox="0 0 2060 1610">
+<defs><pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="#D9D1C2"/></pattern><marker id="arr-blue" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L14,7 L0,14 Z" fill="#2364D8"/></marker><marker id="arr-teal" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L14,7 L0,14 Z" fill="#0B806F"/></marker><marker id="arr-orange" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L14,7 L0,14 Z" fill="#C7681A"/></marker><marker id="arr-violet" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L14,7 L0,14 Z" fill="#654CCB"/></marker><marker id="arr-red" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L14,7 L0,14 Z" fill="#B23B46"/></marker><marker id="arr-brown" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L14,7 L0,14 Z" fill="#996235"/></marker></defs>
+<rect x="0" y="0" width="2060" height="1610" fill="#F7F3EA"/>
+<rect x="0" y="0" width="2060" height="1610" fill="url(#dots)"/>
+<text x="50" y="46" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#086A5C" text-anchor="start">云计算系统大作业 · 新方向讨论稿｜架构草图 v0.1</text>
+<text x="48" y="116" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="54" font-weight="700" fill="#172536" text-anchor="start">智学 · 多智能体学习会诊室</text>
+<text x="50" y="158" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="21" font-weight="400" fill="#4F6175" text-anchor="start">预习、学习、复习共用一条闭环：先看学情 → 按需请老师 → 作答留证据 → 下一步随之改变</text>
+<rect x="1512" y="46" width="478" height="52" rx="26" ry="26" fill="#172536"/>
+<text x="1751" y="80" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="18.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">讨论稿｜六个角色 · 四本账 · 一条闭环</text>
+<rect x="50" y="190" width="634" height="134" rx="20" ry="20" fill="#ECF3FF" stroke="#C8D9FB" stroke-width="1.4"/>
+<text x="74" y="232" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="26" font-weight="700" fill="#184A9E" text-anchor="start">预习 · 先探底</text>
+<text x="74" y="270" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.7" font-weight="400" fill="#35578A" text-anchor="start">先看已经会什么、缺哪块前置知识</text>
+<text x="74" y="299" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.7" font-weight="400" fill="#35578A" text-anchor="start">短讲解 + 小检查铺路，不急着判“掌握”</text>
+<rect x="703" y="190" width="634" height="134" rx="20" ry="20" fill="#E8F7F2" stroke="#A4DACD" stroke-width="1.4"/>
+<text x="727" y="232" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="26" font-weight="700" fill="#075E52" text-anchor="start">学习 · 跟着一个知识点</text>
+<text x="727" y="270" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.7" font-weight="400" fill="#2F6259" text-anchor="start">例子 → 追问 → 练习 → 纠错</text>
+<text x="727" y="299" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.7" font-weight="400" fill="#2F6259" text-anchor="start">每一步留证据，再决定下一步</text>
+<rect x="1356" y="190" width="634" height="134" rx="20" ry="20" fill="#F1EDFF" stroke="#D5C8FF" stroke-width="1.4"/>
+<text x="1380" y="232" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="26" font-weight="700" fill="#493399" text-anchor="start">复习 · 清点后再练</text>
+<text x="1380" y="270" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.7" font-weight="400" fill="#51447A" text-anchor="start">从学情档案挑到期 / 薄弱的知识点</text>
+<text x="1380" y="299" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.7" font-weight="400" fill="#51447A" text-anchor="start">出新变式 → 重答 → 调整下次复习时间</text>
+<text x="1020" y="357" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.6" font-weight="400" fill="#56677A" text-anchor="middle">三种入口只改变「学习教练」的下一步计划；下面的老师、题库、知识地图与学习档案共用。</text>
+<rect x="50" y="382" width="414" height="768" rx="26" ry="26" fill="#ECF3FF" stroke="#C8D9FB" stroke-width="1.6"/>
+<text x="72" y="432" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#184A9E" text-anchor="start">学生侧 · 学习台</text>
+<text x="72" y="463" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.5" font-weight="400" fill="#35578A" text-anchor="start">看材料、答题、查学情都在这一处</text>
+<rect x="70" y="478" width="374" height="164" rx="16" ry="16" fill="#FFFDF8" stroke="#D8E2F3" stroke-width="1.2"/>
+<text x="88" y="514" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="20.5" font-weight="700" fill="#184A9E" text-anchor="start">① 发起 / 作答</text>
+<text x="88" y="550" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.5" font-weight="400" fill="#263A52" text-anchor="start">选模式：预习 / 学习 / 复习</text>
+<text x="88" y="579" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.5" font-weight="400" fill="#263A52" text-anchor="start">看讲解、做一题、提交答案</text>
+<text x="88" y="608" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.5" font-weight="400" fill="#263A52" text-anchor="start">对题有异议，也能直接说</text>
+<rect x="70" y="658" width="374" height="258" rx="16" ry="16" fill="#FFFDF8" stroke="#D8E2F3" stroke-width="1.2"/>
+<text x="88" y="694" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="20.5" font-weight="700" fill="#184A9E" text-anchor="start">② 学情清点</text>
+<text x="88" y="726" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14.6" font-weight="400" fill="#5B6979" text-anchor="start">知识点状态（学习地图上直接看颜色）</text>
+<rect x="88" y="740" width="69.0" height="32" rx="16.0" ry="16.0" fill="#E8F7F2" stroke="#A4DACD" stroke-width="1.15"/>
+<text x="122.5" y="761.256" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14.6" font-weight="700" fill="#075E52" text-anchor="middle">已掌握</text>
+<rect x="164.0" y="740" width="69.0" height="32" rx="16.0" ry="16.0" fill="#FFF6E2" stroke="#F0D189" stroke-width="1.15"/>
+<text x="198.5" y="761.256" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14.6" font-weight="700" fill="#80520A" text-anchor="middle">巩固中</text>
+<rect x="240.0" y="740" width="68" height="32" rx="16.0" ry="16.0" fill="#FDEBEC" stroke="#F3B8BC" stroke-width="1.15"/>
+<text x="274.0" y="761.256" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14.6" font-weight="700" fill="#872A33" text-anchor="middle">薄弱</text>
+<rect x="88" y="780" width="68" height="32" rx="16.0" ry="16.0" fill="#EEF1F5" stroke="#C9D3DF" stroke-width="1.15"/>
+<text x="122.0" y="801.256" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14.6" font-weight="700" fill="#506176" text-anchor="middle">未测</text>
+<rect x="163" y="780" width="69.0" height="32" rx="16.0" ry="16.0" fill="#F1EDFF" stroke="#D5C8FF" stroke-width="1.15"/>
+<text x="197.5" y="801.256" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14.6" font-weight="700" fill="#493399" text-anchor="middle">待核实</text>
+<text x="88" y="858" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.3" font-weight="400" fill="#263A52" text-anchor="start">错题本：待纠正 → 验证中 → 已巩固</text>
+<text x="88" y="890" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.3" font-weight="400" fill="#263A52" text-anchor="start">缺口：没题？没依据？→ 让教练补</text>
+<rect x="70" y="932" width="374" height="196" rx="16" ry="16" fill="#FFFDF8" stroke="#D8E2F3" stroke-width="1.2"/>
+<text x="88" y="968" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="20.5" font-weight="700" fill="#184A9E" text-anchor="start">③ 收到下一步</text>
+<text x="88" y="1004" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.5" font-weight="400" fill="#263A52" text-anchor="start">今日计划 · 题目 / 讲解</text>
+<text x="88" y="1035" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.5" font-weight="400" fill="#263A52" text-anchor="start">错题纠正 + 可点开的依据</text>
+<text x="88" y="1066" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.5" font-weight="400" fill="#263A52" text-anchor="start">重答后更新：掌握状态、复习时间</text>
+<rect x="560" y="382" width="1430" height="240" rx="24" ry="24" fill="#FFF1E3" stroke="#F1C18C" stroke-width="1.7"/>
+<text x="588" y="433" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#8A420D" text-anchor="start">学习教练｜LLM 主持 · 学情盘点 · 匹配</text>
+<text x="588" y="469" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="17.6" font-weight="400" fill="#5B3A21" text-anchor="start">每轮先读学生目标、个人档案和最近结果，判断现在叫谁、是否同时叫、何时收尾；不是关键词表。</text>
+<rect x="588" y="491" width="450" height="43" rx="21.5" ry="21.5" fill="#FFF9F1" stroke="#E8BD8B" stroke-width="1.15"/>
+<text x="604" y="519" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.1" font-weight="700" fill="#7D3E12" text-anchor="start">独立答对 → 升难度 / 换知识点 / 拉长间隔</text>
+<rect x="1050" y="491" width="450" height="43" rx="21.5" ry="21.5" fill="#FFF9F1" stroke="#E8BD8B" stroke-width="1.15"/>
+<text x="1066" y="519" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.1" font-weight="700" fill="#7D3E12" text-anchor="start">概念错 → 批改定错因；资料 + 变式题可并行</text>
+<rect x="1512" y="491" width="450" height="43" rx="21.5" ry="21.5" fill="#FFF9F1" stroke="#E8BD8B" stroke-width="1.15"/>
+<text x="1528" y="519" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.1" font-weight="700" fill="#7D3E12" text-anchor="start">新证据推翻旧判断 → 撤回、重排、旧内容作废</text>
+<rect x="588" y="542" width="450" height="43" rx="21.5" ry="21.5" fill="#FFF9F1" stroke="#E8BD8B" stroke-width="1.15"/>
+<text x="604" y="570" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.1" font-weight="700" fill="#7D3E12" text-anchor="start">题目被质检拦下 → 暂停发放，先打回返修</text>
+<rect x="1050" y="542" width="450" height="43" rx="21.5" ry="21.5" fill="#FFF9F1" stroke="#E8BD8B" stroke-width="1.15"/>
+<text x="1066" y="570" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.1" font-weight="700" fill="#7D3E12" text-anchor="start">改考试日期 / 范围 → 只重排计划，不改掌握记录</text>
+<rect x="1512" y="542" width="450" height="43" rx="21.5" ry="21.5" fill="#FFF9F1" stroke="#E8BD8B" stroke-width="1.15"/>
+<text x="1528" y="570" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.1" font-weight="700" fill="#7D3E12" text-anchor="start">无新证据不重复调用；目标达成或预算到 → 收尾</text>
+<line x1="466" y1="470" x2="554" y2="470" stroke="#2364D8" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<text x="512" y="458" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="12.8" font-weight="700" fill="#2364D8" text-anchor="middle">作答 / 目标</text>
+<line x1="554" y1="560" x2="468" y2="560" stroke="#654CCB" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-violet)"/>
+<text x="512" y="579" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="12.8" font-weight="700" fill="#654CCB" text-anchor="middle">计划 / 反馈</text>
+<rect x="560" y="666" width="1430" height="484" rx="28" ry="28" fill="#FBFCFD" stroke="#BCCAD7" stroke-width="1.7" stroke-dasharray="7 7"/>
+<text x="588" y="704" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#172536" text-anchor="start">专家老师｜各交一种独立结果；既能被单独抽测，也能被教练同时叫</text>
+<line x1="850" y1="622" x2="850" y2="661" stroke="#C7681A" stroke-width="4.0" stroke-linecap="round" marker-end="url(#arr-orange)"/>
+<text x="864" y="651" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.4" font-weight="700" fill="#934711" text-anchor="start">按需叫 · 可同时派活</text>
+<line x1="1550" y1="661" x2="1550" y2="628" stroke="#0B806F" stroke-width="4.0" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<text x="1536" y="651" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.4" font-weight="700" fill="#086A5C" text-anchor="end">结果回传 · 申请复核 / 打断</text>
+<rect x="584" y="720" width="448" height="200" rx="18" ry="18" fill="#ECF3FF" stroke="#C8D9FB" stroke-width="1.25"/>
+<circle cx="622" cy="758" r="20" fill="#2364D8"/>
+<text x="622" y="765.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">梳</text>
+<text x="652" y="766" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="23.5" font-weight="700" fill="#184A9E" text-anchor="start">知识梳理</text>
+<text x="604" y="806" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.1" font-weight="400" fill="#22364B" text-anchor="start">读：课件 / 教材 / 讲义</text>
+<text x="604" y="836" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.1" font-weight="400" fill="#22364B" text-anchor="start">交：知识点地图（定义 · 先后关系 · 出处）</text>
+<text x="604" y="866" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.1" font-weight="400" fill="#22364B" text-anchor="start">用：教练看出该学什么，出题找准知识点</text>
+<text x="604" y="901" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.2" font-weight="700" fill="#184A9E" text-anchor="start">多人卡在同一前置 → 提议复核地图，不擅自改事实</text>
+<rect x="1050" y="720" width="448" height="200" rx="18" ry="18" fill="#FFF6E2" stroke="#F0D189" stroke-width="1.25"/>
+<circle cx="1088" cy="758" r="20" fill="#C58A23"/>
+<text x="1088" y="765.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">题</text>
+<text x="1118" y="766" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="23.5" font-weight="700" fill="#80520A" text-anchor="start">出题</text>
+<text x="1070" y="806" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.1" font-weight="400" fill="#4A3B1F" text-anchor="start">看：目标知识点、学情、最近错法</text>
+<text x="1070" y="836" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.1" font-weight="400" fill="#4A3B1F" text-anchor="start">交：新题 + 答案 + 评分要点 + 难度</text>
+<text x="1070" y="866" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.1" font-weight="400" fill="#4A3B1F" text-anchor="start">回执：学生答后，题目难度 / 歧义被反馈</text>
+<text x="1070" y="901" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.2" font-weight="700" fill="#80520A" text-anchor="start">质检不过 → 返修或作废，不发给学生</text>
+<rect x="1516" y="720" width="448" height="200" rx="18" ry="18" fill="#E8F7F2" stroke="#A4DACD" stroke-width="1.25"/>
+<circle cx="1554" cy="758" r="20" fill="#0B806F"/>
+<text x="1554" y="765.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">检</text>
+<text x="1584" y="766" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="23.5" font-weight="700" fill="#075E52" text-anchor="start">独立质检</text>
+<text x="1536" y="806" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.1" font-weight="400" fill="#244A44" text-anchor="start">做：不看参考答案，先独立做一遍</text>
+<text x="1536" y="836" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.1" font-weight="400" fill="#244A44" text-anchor="start">交：可发 / 有歧义 / 答案错 / 超纲</text>
+<text x="1536" y="866" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.1" font-weight="400" fill="#244A44" text-anchor="start">目的：不让有问题的题算到学生头上</text>
+<text x="1536" y="901" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.2" font-weight="700" fill="#075E52" text-anchor="start">发现冲突 → 拦下题目，申请打回出题</text>
+<rect x="584" y="936" width="681" height="200" rx="18" ry="18" fill="#FDEBEC" stroke="#F3B8BC" stroke-width="1.25"/>
+<circle cx="622" cy="974" r="20" fill="#B23B46"/>
+<text x="622" y="981.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">改</text>
+<text x="652" y="982" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="23.5" font-weight="700" fill="#872A33" text-anchor="start">批改纠错</text>
+<text x="604" y="1022" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.1" font-weight="400" fill="#4A2A31" text-anchor="start">看：学生答案 + 评分要点 + 答题过程</text>
+<text x="604" y="1052" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.1" font-weight="400" fill="#4A2A31" text-anchor="start">交：对 / 半对 / 错 + 具体错因 + 针对性纠正</text>
+<text x="604" y="1082" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.1" font-weight="400" fill="#4A2A31" text-anchor="start">写回：错题本（误解 · 证据 · 状态）+ 掌握证据</text>
+<text x="604" y="1117" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.2" font-weight="700" fill="#872A33" text-anchor="start">不是只打分：一次答错不会直接永久贴标签</text>
+<rect x="1283" y="936" width="681" height="200" rx="18" ry="18" fill="#F1EDFF" stroke="#D5C8FF" stroke-width="1.25"/>
+<circle cx="1321" cy="974" r="20" fill="#654CCB"/>
+<text x="1321" y="981.5" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">找</text>
+<text x="1351" y="982" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="23.5" font-weight="700" fill="#493399" text-anchor="start">资料检索</text>
+<text x="1303" y="1022" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.1" font-weight="400" fill="#3E3463" text-anchor="start">找：课件页、教材段落、视频时间点</text>
+<text x="1303" y="1052" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.1" font-weight="400" fill="#3E3463" text-anchor="start">交：可点开的原始依据；找不到就直说</text>
+<text x="1303" y="1082" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.1" font-weight="400" fill="#3E3463" text-anchor="start">回执：无依据 → 标待核实，不编造出处</text>
+<text x="1303" y="1117" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.2" font-weight="700" fill="#493399" text-anchor="start">答错后可与「出题做变式」同时开工</text>
+<line x1="1040" y1="1150" x2="1040" y2="1186" stroke="#0B806F" stroke-width="4.0" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<text x="1054" y="1175" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.2" font-weight="700" fill="#086A5C" text-anchor="start">写回：知识地图 / 题目 / 作答证据 / 资料</text>
+<path d="M 1990 1410 L 2022 1410 L 2022 520 L 1996 520" fill="none" stroke="#654CCB" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-violet)"/>
+<rect x="50" y="1190" width="1940" height="356" rx="26" ry="26" fill="#172536" stroke="#0E1D2D" stroke-width="1.6"/>
+<text x="78" y="1238" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start">共享数据库｜四本账</text>
+<text x="78" y="1272" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="16.3" font-weight="400" fill="#B9C9D9" text-anchor="start">学生答错只改自己的学习档案和下一步，不改学科事实；所有老师与教练都读它，也把结果写回来。</text>
+<text x="1964" y="1238" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.0" font-weight="700" fill="#C9B8FF" text-anchor="end">学情回流 → 教练重排 → 下一步改变</text>
+<rect x="78" y="1298" width="458" height="224" rx="16" ry="16" fill="#22374C" stroke="#3A526B" stroke-width="1.25"/>
+<text x="96" y="1336" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="21.5" font-weight="700" fill="#8FB7FF" text-anchor="start">知识地图</text>
+<rect x="456" y="1313" width="62" height="27" rx="13.5" ry="13.5" fill="#1E3A56" stroke="#1E3A56" stroke-width="1.15"/>
+<text x="487.0" y="1331.252" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="13.2" font-weight="700" fill="#9EC3FF" text-anchor="middle">公共</text>
+<text x="96" y="1380" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.6" font-weight="400" fill="#E7EEF5" text-anchor="start">知识点 · 定义 · 先学后学关系 · 出处</text>
+<text x="96" y="1411" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.6" font-weight="400" fill="#E7EEF5" text-anchor="start">写：知识梳理　读：教练 / 出题 / 资料</text>
+<text x="96" y="1442" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.6" font-weight="400" fill="#E7EEF5" text-anchor="start">学生答错不改这里；多人卡住才提议复核</text>
+<text x="96" y="1490" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14.8" font-weight="700" fill="#FFD37D" text-anchor="start">公共学科地图｜一个学生错了，不改事实</text>
+<rect x="554" y="1298" width="458" height="224" rx="16" ry="16" fill="#22374C" stroke="#3A526B" stroke-width="1.25"/>
+<text x="572" y="1336" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="21.5" font-weight="700" fill="#FFC27A" text-anchor="start">题库</text>
+<rect x="932" y="1313" width="62" height="27" rx="13.5" ry="13.5" fill="#1E3A56" stroke="#1E3A56" stroke-width="1.15"/>
+<text x="963.0" y="1331.252" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="13.2" font-weight="700" fill="#9EC3FF" text-anchor="middle">公共</text>
+<text x="572" y="1380" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.6" font-weight="400" fill="#E7EEF5" text-anchor="start">题干 · 答案 · 评分要点 · 知识点 · 难度</text>
+<text x="572" y="1411" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.6" font-weight="400" fill="#E7EEF5" text-anchor="start">写：出题起草 → 质检放行　读：教练</text>
+<text x="572" y="1442" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.6" font-weight="400" fill="#E7EEF5" text-anchor="start">状态：草案 / 可发 / 已作废</text>
+<text x="572" y="1490" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14.8" font-weight="700" fill="#FFD37D" text-anchor="start">学生争议 → 回到质检复核题目</text>
+<rect x="1030" y="1298" width="458" height="224" rx="16" ry="16" fill="#22374C" stroke="#3A526B" stroke-width="1.25"/>
+<text x="1048" y="1336" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="21.5" font-weight="700" fill="#8FE0CF" text-anchor="start">学习档案 · 错题本</text>
+<rect x="1408" y="1313" width="62" height="27" rx="13.5" ry="13.5" fill="#1E4250" stroke="#1E4250" stroke-width="1.15"/>
+<text x="1439.0" y="1331.252" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="13.2" font-weight="700" fill="#8FE0CF" text-anchor="middle">个人</text>
+<text x="1048" y="1380" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.6" font-weight="400" fill="#E7EEF5" text-anchor="start">作答历史 · 知识点状态 · 下次复习时间</text>
+<text x="1048" y="1411" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.6" font-weight="400" fill="#E7EEF5" text-anchor="start">错题：误解 · 证据 · 待纠正/验证中/已巩固</text>
+<text x="1048" y="1442" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.6" font-weight="400" fill="#E7EEF5" text-anchor="start">写：批改纠错 / 教练　读：教练 / 出题</text>
+<text x="1048" y="1490" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14.8" font-weight="700" fill="#FFD37D" text-anchor="start">按匿名编号存；只存学习相关信息</text>
+<rect x="1506" y="1298" width="458" height="224" rx="16" ry="16" fill="#22374C" stroke="#3A526B" stroke-width="1.25"/>
+<text x="1524" y="1336" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="21.5" font-weight="700" fill="#D0C2FF" text-anchor="start">资料库</text>
+<rect x="1884" y="1313" width="62" height="27" rx="13.5" ry="13.5" fill="#1E3A56" stroke="#1E3A56" stroke-width="1.15"/>
+<text x="1915.0" y="1331.252" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="13.2" font-weight="700" fill="#9EC3FF" text-anchor="middle">公共</text>
+<text x="1524" y="1380" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.6" font-weight="400" fill="#E7EEF5" text-anchor="start">课件页 · 教材段落 · 视频时间点 · 出处</text>
+<text x="1524" y="1411" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.6" font-weight="400" fill="#E7EEF5" text-anchor="start">写：知识梳理挂接　查：资料检索</text>
+<text x="1524" y="1442" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="15.6" font-weight="400" fill="#E7EEF5" text-anchor="start">找不到依据 → 标“待核实”，不编出处</text>
+<text x="1524" y="1490" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="14.8" font-weight="700" fill="#FFD37D" text-anchor="start">资料更新 → 只重查受影响的讲解与题</text>
+<text x="50" y="1580" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="13.8" font-weight="400" fill="#6A7887" text-anchor="start">讨论稿 v0.1｜只画角色、数据与信息流，尚未实现；技术框架与模型未定。</text>
+<text x="1990" y="1580" font-family="Microsoft YaHei, Microsoft YaHei UI, Noto Sans SC, sans-serif" font-size="13.8" font-weight="400" fill="#6A7887" text-anchor="end">个人档案用合成学生数据演示，不存无关隐私</text>
+</svg>

@@ -1,0 +1,70 @@
+[
+  {
+    "task_id": "check_01",
+    "role": "inspector",
+    "status": "ok",
+    "message": "原答已写出零假设成立的前提，建议恢复 R1 得分。",
+    "payload": {
+      "verdict": "overturn",
+      "rubric_id": "R1"
+    },
+    "artifact_refs": [
+      "grade_01"
+    ],
+    "claim_refs": [
+      "claim_01"
+    ],
+    "evidence_refs": [
+      "att_01.answer",
+      "q_c4_v1.R1"
+    ],
+    "usage_refs": [
+      "test_usage_01"
+    ]
+  },
+  {
+    "task_id": "check_02",
+    "role": "inspector",
+    "status": "ok",
+    "message": "原答缺少零假设成立的前提，建议维持扣分。",
+    "payload": {
+      "verdict": "uphold",
+      "rubric_id": "R1"
+    },
+    "artifact_refs": [
+      "grade_01"
+    ],
+    "claim_refs": [
+      "claim_02"
+    ],
+    "evidence_refs": [
+      "att_01.answer",
+      "q_c4_v1.R1"
+    ],
+    "usage_refs": [
+      "test_usage_02"
+    ]
+  },
+  {
+    "task_id": "check_03",
+    "role": "inspector",
+    "status": "blocked",
+    "message": "R1 原文缺失，暂缓判分。",
+    "payload": {
+      "verdict": "pending",
+      "rubric_id": "R1"
+    },
+    "artifact_refs": [
+      "grade_01"
+    ],
+    "claim_refs": [
+      "claim_03"
+    ],
+    "evidence_refs": [
+      "att_01.answer"
+    ],
+    "usage_refs": [
+      "test_usage_03"
+    ]
+  }
+]

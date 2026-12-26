@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 Role = Literal["coach", "knowledge", "author", "inspector", "grader", "verifier"]
+C4Variant = Literal["overturn", "uphold", "pending"]
 
 
 class Contract(BaseModel):
@@ -33,7 +34,7 @@ class RoleResult(Contract):
 
 class CaseInput(Contract):
     case_id: str
-    variant: Literal["overturn", "uphold", "pending"]
+    variant: C4Variant
     question: dict[str, Any]
     answer: str
     rubric: dict[str, str] | None

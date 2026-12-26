@@ -1,3 +1,6 @@
+from typing import Literal
+
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -25,6 +28,12 @@ class Settings(BaseSettings):
     wechat_app_id: str = ""
     wechat_app_secret: str = ""
     session_ttl_seconds: int = 7 * 24 * 3600
+
+    consultation_mode: Literal["demo", "model"] = "model"
+    consultation_model_url: str = ""
+    consultation_model_name: str = ""
+    consultation_model_api_key: SecretStr = SecretStr("")
+    consultation_model_timeout: float = Field(default=20, gt=0)
 
     # Upload limits (B6)
     upload_max_bytes: int = 200 * 1024 * 1024  # 200 MiB

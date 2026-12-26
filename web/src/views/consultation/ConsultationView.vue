@@ -41,7 +41,7 @@ const change = computed(() => summary.value?.state_change);
 const updatedGrade = computed(() => {
   const receipt = events.value.find(event => event.kind === "receipt" && event.author === "grader");
   const data = receipt?.payload.payload as { score?: number; max_score?: number } | undefined;
-  return data?.score === undefined ? undefined : `${data.score}/${data.max_score}`;
+  return data?.score == null ? undefined : `${data.score}/${data.max_score ?? snapshot.value?.initial_grade.max_score}`;
 });
 
 function showError(cause: unknown) {
@@ -156,6 +156,7 @@ function hasEvidence(ref: string) {
   if (!snapshot.value) return false;
   if (ref.startsWith("event:")) return events.value.some(event => ref === `event:${event.seq}`);
   if (ref === "att_01.answer" || ref === snapshot.value.initial_grade.id) return true;
+  if (snapshot.value.materials.some(material => material.id === ref)) return true;
   return Object.keys(snapshot.value.rubric ?? {}).some(key => ref === `${snapshot.value!.question.id}.${key}`);
 }
 </script>
@@ -164,7 +165,11 @@ function hasEvidence(ref: string) {
   <section class="consultation">
     <RouterLink class="back" :to="{ name: 'course', params: { id: courseId } }">← 返回课程</RouterLink>
     <h1>学习会诊室</h1>
-    <p class="intro">C4 判分复核演示 · 题目、初判与角色回执为样例数据</p>
+    <p class="intro">
+      <template v-if="snapshot?.execution_mode === 'model'">C4 判分复核 · 使用合成案例与模型角色</template>
+      <template v-else-if="snapshot">C4 判分复核演示 · 题目、初判与角色回执为样例数据</template>
+      <template v-else>C4 判分复核 · 选择一个案例开始</template>
+    </p>
 
     <p v-if="error" class="error" role="alert">{{ error }}</p>
     <form v-if="!loggedIn" class="panel controls" @submit.prevent="login">
@@ -224,11 +229,16 @@ function hasEvidence(ref: string) {
               <div id="evidence-att_01.answer"><dt>学生原答</dt><dd>{{ snapshot.answer }}</dd></div>
               <div :id="`evidence-${snapshot.initial_grade.id}`">
                 <dt>实验预置初判</dt>
-                <dd>{{ snapshot.initial_grade.score }}/{{ snapshot.initial_grade.max_score }} ·
-                  扣分项 {{ snapshot.initial_grade.deduction }}</dd>
+                <dd>{{ snapshot.initial_grade.score }}/{{ snapshot.initial_grade.max_score }}
+                  <template v-if="snapshot.initial_grade.reason"> · {{ snapshot.initial_grade.reason }}</template>
+                  <template v-else-if="snapshot.initial_grade.deduction"> · 扣分项 {{ snapshot.initial_grade.deduction }}</template>
+                </dd>
               </div>
               <div v-for="(rule, key) in snapshot.rubric" :id="`evidence-${snapshot.question.id}.${key}`" :key="key">
                 <dt>评分条款 {{ key }}</dt><dd>{{ rule }}</dd>
+              </div>
+              <div v-for="material in snapshot.materials" :id="`evidence-${material.id}`" :key="material.id">
+                <dt>参考材料 · {{ material.locator }}</dt><dd>{{ material.text }}</dd>
               </div>
             </dl>
             <p v-if="!snapshot.rubric" class="unresolved">评分条款缺失，等待核实。</p>

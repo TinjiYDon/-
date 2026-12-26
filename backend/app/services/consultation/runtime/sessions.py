@@ -22,6 +22,10 @@ class ConsultationAlreadySubmitted(Exception):
     """A C4 session has one review. Retries use the original request ID."""
 
 
+class ConsultationModeChanged(Exception):
+    """A persisted case belongs to a different execution mode."""
+
+
 @dataclass(frozen=True)
 class ChallengeSubmission:
     receipt: ConsultationAccepted
@@ -42,9 +46,9 @@ async def get_owned_session(
 
 
 async def create_session(
-    course_id: str, user_id: str, body: ConsultationCreate, case: CaseInput
+    course_id: str, user_id: str, body: ConsultationCreate, case: CaseInput, *, mode: str = "demo"
 ) -> ConsultationCreated:
-    snapshot = case.model_dump(mode="json")
+    snapshot = {**case.model_dump(mode="json"), "execution_mode": mode}
     async with session_scope() as db:
         row = ConsultationSessionRow(
             session_id=uuid4().hex,
@@ -64,7 +68,7 @@ async def create_session(
 
 
 async def append_challenge(
-    session_id: str, user_id: str, body: ConsultationChallenge
+    session_id: str, user_id: str, body: ConsultationChallenge, *, mode: str = "demo"
 ) -> ChallengeSubmission | None:
     async with session_scope() as db:
         # Serialize writers with an UPDATE before reading. SQLite also needs the
@@ -92,6 +96,8 @@ async def append_challenge(
             )
         if row.status != "ready":
             raise ConsultationAlreadySubmitted
+        if row.initial_snapshot.get("execution_mode", "demo") != mode:
+            raise ConsultationModeChanged
         row.status = "processing"
         row.last_seq += 1
         db.add(ConsultationEventRow(
@@ -104,6 +110,12 @@ async def append_challenge(
             ),
             is_new=True,
         )
+
+
+def case_from_snapshot(snapshot: dict) -> CaseInput:
+    return CaseInput.model_validate({
+        key: value for key, value in snapshot.items() if key != "execution_mode"
+    })
 
 
 async def list_events(

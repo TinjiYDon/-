@@ -11,10 +11,12 @@ from app.models.consultation_session import ConsultationEventRow, ConsultationSe
 from app.schemas.consultation.contracts import Role, RoleResult, RoleTask, StateChange
 from app.services.consultation.runtime.model_client import ModelCallRecord, RecordingModelClient
 from app.services.consultation.runtime.roles import RoleContext, run_role
+from app.services.consultation.runtime.sessions import case_from_snapshot
 
 
 logger = logging.getLogger(__name__)
 ApplyResult = Callable[[RoleResult, ConsultationSessionRow, AsyncSession], Awaitable[StateChange]]
+FreezeGrade = Callable[[ConsultationSessionRow, AsyncSession], Awaitable[StateChange]]
 
 
 class ReviewChanged(Exception):
@@ -26,7 +28,7 @@ async def coach(task: RoleTask, _context: RoleContext) -> RoleResult:
     action, message = {
         None: ("inspect", "学生对判分提出质疑，先暂停旧判，再请质检复核。"),
         "overturn": ("regrade", "质检确认评分遗漏，请批改角色按复核意见重评。"),
-        "uphold": ("restore", "质检确认原答缺少必要条件，恢复原判。"),
+        "uphold": ("restore", "质检发现原答缺少必要条件，进入原判确认流程。"),
         "pending": ("defer", "质检发现评分依据缺失，保留待核实状态。"),
     }[verdict]
     return RoleResult(
@@ -67,6 +69,7 @@ async def _lock_review(db: AsyncSession, session_id: str, version: int) -> Consu
 async def process_challenge(
     session_id: str, seq: int, context: RoleContext, apply_result: ApplyResult,
     *, model_source: Literal["demo", "model"] = "demo",
+    freeze_grade: FreezeGrade | None = None,
 ) -> None:
     async with session_scope() as db:
         row = await db.get(ConsultationSessionRow, session_id)
@@ -74,7 +77,8 @@ async def process_challenge(
         if row is None or row.status != "processing" or event is None or event.kind != "challenge":
             return
         version = row.constraint_version
-        inputs = {"case": row.initial_snapshot, "challenge": event.content}
+        case = case_from_snapshot(row.initial_snapshot)
+        inputs = {"case": case.model_dump(mode="json"), "challenge": event.content}
 
     async def dispatch(role: Role, name: str, refs: list[str], **extra: Any) -> RoleResult:
         return await run_role(role, RoleTask(
@@ -110,14 +114,18 @@ async def process_challenge(
             raise ValueError("Coach did not issue a valid review decision")
         async with session_scope() as db:
             row = await _lock_review(db, session_id, version)
-            before = row.initial_snapshot["learner_state"]
-            paused = StateChange(
-                before=before, after={**before, "pvalue": "needs_review"}, active_grade_id=None,
-                withdrawn_ids=[], evidence_refs=[challenge, decision],
-            )
+            if freeze_grade is not None:
+                paused = await freeze_grade(row, db)
+            else:
+                before = case.learner_state
+                paused = StateChange(
+                    before=before, after={**before, "pvalue": "needs_review"}, active_grade_id=None,
+                    withdrawn_ids=[], evidence_refs=[challenge, decision],
+                )
             row.summary = {"state_change": paused.model_dump(mode="json")}
             _append(db, row, kind="state_change", author="system", content="已暂停原判对学情的影响。",
-                    refs=paused.evidence_refs, payload=paused.model_dump(mode="json"))
+                    refs=list(dict.fromkeys([challenge, decision, *paused.evidence_refs])),
+                    payload=paused.model_dump(mode="json"))
 
         inspection = await dispatch("inspector", "inspect", [decision])
         inspection_ref = await record_result(inspection, "receipt", [decision])
@@ -133,13 +141,15 @@ async def process_challenge(
 
         result = inspection
         result_ref = inspection_ref
-        if action == "regrade":
+        if action == "regrade" or (action == "restore" and freeze_grade is not None):
             result = await dispatch(
                 "grader", "regrade", [review_ref, inspection_ref],
                 inspection=inspection.model_dump(mode="json"),
             )
             result_ref = await record_result(result, "receipt", [review_ref, inspection_ref])
-            if result.status != "ok" or result.payload.get("verdict") != verdict:
+            if result.status == "blocked" and result.payload.get("verdict") == "pending":
+                verdict = "pending"
+            elif result.status != "ok" or result.payload.get("verdict") != verdict:
                 raise ValueError("Grader returned an invalid receipt")
 
         async with session_scope() as db:
@@ -154,7 +164,7 @@ async def process_challenge(
             row.summary = {
                 "verdict": verdict, "state_change": change.model_dump(mode="json"),
                 "evidence_refs": [state_ref, *refs],
-                "unresolved": [inspection.message] if verdict == "pending" else [],
+                "unresolved": [result.message] if verdict == "pending" else [],
             }
     except ReviewChanged:
         logger.info("Discarded stale C4 review for %s", session_id)

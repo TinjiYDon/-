@@ -25,7 +25,7 @@ class ChatCompletionClient:
     def __init__(self, settings: Settings, *, transport: httpx.AsyncBaseTransport | None = None):
         self._url = settings.consultation_model_url.strip()
         self._model = settings.consultation_model_name.strip()
-        self._key = settings.consultation_model_api_key.get_secret_value()
+        self._key = settings.consultation_model_api_key.get_secret_value().strip()
         self._timeout = settings.consultation_model_timeout
         self._transport = transport
         try:

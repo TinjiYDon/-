@@ -20,7 +20,7 @@ def test_http_client_parses_json_and_reports_usage():
 
     client = ChatCompletionClient(Settings(
         consultation_model_url="https://model.invalid/v1/chat/completions",
-        consultation_model_name="example", consultation_model_api_key="test-key",
+        consultation_model_name="example", consultation_model_api_key="test-key  ",
     ), transport=httpx.MockTransport(handler))
     response = asyncio.run(client.generate(ModelRequest(role="coach", task_id="t1", prompt="p-value")))
     assert response.usage_id

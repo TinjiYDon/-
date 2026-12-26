@@ -105,8 +105,9 @@ def test_model_configuration_does_not_fall_back_to_demo(client, monkeypatch):
     monkeypatch.setattr(consultations.settings, "consultation_model_url", "https://model.invalid/chat")
     monkeypatch.setattr(consultations.settings, "consultation_model_name", "example-model")
     response = client.post(path, json=CASE)
-    assert response.status_code == 503
-    assert "等待接入 B1" in response.json()["detail"]
+    assert response.status_code == 201
+    assert response.json()["initial_state"]["execution_mode"] == "model"
+    assert response.json()["initial_state"]["question"]["qa_status"] == "approved"
 
 
 @pytest.mark.parametrize("fail", [False, True])

@@ -5,10 +5,13 @@ type Status = "ready" | "processing" | "completed" | "needs_review" | "failed";
 
 export interface CaseSnapshot {
   variant: Variant;
+  execution_mode?: "demo" | "model";
   question: { id: string; stem: string };
   answer: string;
   rubric: Record<string, string> | null;
-  initial_grade: { id: string; score: number; max_score: number; deduction: string; source: string };
+  initial_grade: {
+    id: string; score: number; max_score: number; deduction?: string; reason?: string; source: string;
+  };
   learner_state: Record<string, string>;
   materials: { id: string; locator: string; text: string }[];
 }

@@ -103,6 +103,9 @@ onMounted(() => {
 <template>
   <section>
     <h1>课程详情</h1>
+    <RouterLink class="consultation-link" :to="{ name: 'consultation', params: { id: courseId } }">
+      进入学习会诊室
+    </RouterLink>
     <p class="meta">
       course_id=<code>{{ courseId }}</code>
       · timeline=<code>{{ apiStatus || "…" }}</code>
@@ -163,6 +166,14 @@ onMounted(() => {
 </template>
 
 <style scoped>
+.consultation-link {
+  display: inline-block;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.5rem;
+  background: #145b50;
+  color: white;
+  text-decoration: none;
+}
 .meta {
   color: #555;
   font-size: 0.9rem;

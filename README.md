@@ -1,8 +1,8 @@
 # 智学 · 多智能体学习会诊室
 
-A0 提供智学课程系统、角色调用接口与离线契约测试。会诊页面和 C4 复核流程由 A1、B1 及后续集成实现。
+A1 提供智学课程页中的 C4 判分复核演示。学生可以提交质疑，查看教练调度、质检与批改回执，并沿引用回查原答和评分条款。B1 负责真实角色与业务数据的集成。
 
-[第一阶段交接](系统设计/04_第一阶段交接说明_A与B.md) · [架构](系统设计/01_架构方案_v0.2.md) · [技术设计](系统设计/02_技术设计_v0.2.md) · [分工](系统设计/03_GitHub分工与协作_v0.2.md)
+[第一阶段交接](系统设计/04_第一阶段交接说明_A与B.md) · [A1 验收与交接](系统设计/05_A1验收与交接.md) · [架构](系统设计/01_架构方案_v0.2.md) · [技术设计](系统设计/02_技术设计_v0.2.md)
 
 ## 本地运行
 
@@ -15,6 +15,8 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest tests/ -q
 $env:DATABASE_URL = 'sqlite+aiosqlite:///./local.sqlite3'
 $env:INIT_MEDIA_BUCKET = 'false'
+$env:AUTH_DEV_LOGIN = 'true'
+$env:CONSULTATION_MODE = 'demo'
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
 ```
 
@@ -33,13 +35,24 @@ npm run dev
 $api = 'http://localhost:8000/api/v1'
 $login = Invoke-RestMethod -Method Post -Uri "$api/auth/login" -ContentType application/json -Body '{"code":"dev-a0"}'
 $headers = @{Authorization = "Bearer $($login.access_token)"}
-Invoke-RestMethod -Method Post -Uri "$api/courses" -Headers $headers -ContentType application/json -Body '{"title":"A0 demo"}'
+Invoke-RestMethod -Method Post -Uri "$api/courses" -Headers $headers -ContentType application/json -Body '{"title":"C4 Demo"}'
 Invoke-RestMethod -Uri "$api/courses"
 ```
 
 上传依赖 MinIO。完整环境在仓库根运行 `docker compose up -d` 启动 PostgreSQL、Redis、MinIO，在新终端用 backend/.env.example 的配置启动后端。SQLite 与 PostgreSQL 各自保存课程。开发登录仅用于本地。
 
+## 浏览器演示
+
+1. 首页进入 **C4 Demo** 课程，点 **进入学习会诊室**，用开发码 `dev-a0` 登录。
+2. 在「演示案例」选择改判、维持原判或待核实，点 **开始会诊**，填入「请核对原答是否满足 R1」并提交。
+3. 查看复核记录，点击引用定位题目依据，核对最终分数或暂停计入学情的提示。
+4. 刷新会诊 URL 检查记录恢复。登录失效时用同一个开发码重新登录。用 **开启新会诊** 验证其余变体。
+
 ## A1 / B1 接入
+
+启动后端前设置 `CONSULTATION_MODE=demo`（PowerShell 用 `$env:CONSULTATION_MODE = 'demo'`）启用 C4 离线演示。演示用预置回执，默认不发模型请求。
+
+模型客户端支持配置 JSON 对象响应的 Chat Completions HTTP 接口。设置 `CONSULTATION_MODE=model`、`CONSULTATION_MODEL_URL`（完整请求地址）、`CONSULTATION_MODEL_NAME` 和按服务需要设置 `CONSULTATION_MODEL_API_KEY`。B1 角色集成后由它们通过 `context.model_client` 调用。接入前，会诊接口会提示缺少配置或等待 B1。每次调用的结果和可用 Token 用量可从会诊的 `model_call` 事件查看。缺失用量为 `null`。
 
 [公共类型](backend/app/schemas/consultation/contracts.py) · [角色入口](backend/app/services/consultation/runtime/roles.py) · [模型替身](backend/app/services/consultation/runtime/testing.py) · [三份回执](backend/tests/consultation/fixtures/receipts.json) · [可运行示例](backend/tests/consultation/runtime/test_contracts.py)
 

@@ -2,7 +2,7 @@
 
 第一阶段将 A1 会诊页与 B1 质检、批改和学情存储接通。学生可以提交质疑，查看教练调度、角色回执，并沿引用回查原答、评分条款和材料。
 
-[第一阶段交接](系统设计/04_第一阶段交接说明_A与B.md) · [A1 验收与交接](系统设计/05_A1验收与交接.md) · [架构](系统设计/01_架构方案_v0.2.md) · [技术设计](系统设计/02_技术设计_v0.2.md)
+[第一阶段收尾](系统设计/07_第一阶段收尾.md) · [第一阶段交接](系统设计/04_第一阶段交接说明_A与B.md) · [架构](系统设计/01_架构方案_v0.2.md) · [技术设计](系统设计/02_技术设计_v0.2.md)
 
 ## 本地运行
 
@@ -54,13 +54,14 @@ Invoke-RestMethod -Uri "$api/courses"
 
 模型模式使用 B1 案例与角色，通过支持 JSON 对象响应的 Chat Completions HTTP 接口完成复核。启动前设置 `CONSULTATION_MODE=model`、`CONSULTATION_MODEL_URL`（完整请求地址）、`CONSULTATION_MODEL_NAME`，按服务需要配置 `CONSULTATION_MODEL_API_KEY`。每次调用的结果和可用 Token 用量可从会诊的 `model_call` 事件查看。缺失用量为 `null`。
 
-以 ChatECNU 为例，在启动后端的 PowerShell 中配置下列环境变量。先设置本地的 `ECNU_CHAT_API_KEY`，然后按上文命令启动。模型模式仍使用合成 C4 题目和预置初判。[ChatECNU 接口说明](https://developer.ecnu.edu.cn/vitepress/llm/api/completions.html)
+以 ChatECNU 为例，先在本地设置 `ECNU_CHAT_API_KEY`。按上文完成后端安装并设置 SQLite 和登录环境变量，在运行 Uvicorn 前用下列配置覆盖演示模式。模型模式仍使用合成 C4 题目和预置初判。[ChatECNU 接口说明](https://developer.ecnu.edu.cn/vitepress/llm/api/completions.html)
 
 ```powershell
 $env:CONSULTATION_MODE = 'model'
 $env:CONSULTATION_MODEL_URL = 'https://chat.ecnu.edu.cn/open/api/v1/chat/completions'
-$env:CONSULTATION_MODEL_NAME = 'ecnu-plus'
+$env:CONSULTATION_MODEL_NAME = 'ecnu-max'
 $env:CONSULTATION_MODEL_API_KEY = $env:ECNU_CHAT_API_KEY
+$env:CONSULTATION_MODEL_TIMEOUT = '45'
 ```
 
 [公共类型](backend/app/schemas/consultation/contracts.py) · [角色入口](backend/app/services/consultation/runtime/roles.py) · [模型替身](backend/app/services/consultation/runtime/testing.py) · [三份回执](backend/tests/consultation/fixtures/receipts.json) · [可运行示例](backend/tests/consultation/runtime/test_contracts.py)

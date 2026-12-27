@@ -1,4 +1,5 @@
 """Run one C4 review from the persisted challenge and role receipts."""
+import json
 import logging
 from collections.abc import Awaitable, Callable
 from typing import Any, Literal
@@ -8,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import session_scope
 from app.models.consultation_session import ConsultationEventRow, ConsultationSessionRow
-from app.schemas.consultation.contracts import Role, RoleResult, RoleTask, StateChange
+from app.schemas.consultation.contracts import ModelRequest, Role, RoleResult, RoleTask, StateChange
 from app.services.consultation.runtime.model_client import ModelCallRecord, RecordingModelClient
 from app.services.consultation.runtime.roles import RoleContext, run_role
 from app.services.consultation.runtime.sessions import case_from_snapshot
@@ -36,6 +37,33 @@ async def coach(task: RoleTask, _context: RoleContext) -> RoleResult:
         payload={"action": action}, artifact_refs=[], claim_refs=[], evidence_refs=task.refs,
         usage_refs=[],
     )
+
+
+async def model_coach(task: RoleTask, context: RoleContext) -> RoleResult:
+    permitted = await coach(task, context)
+    action = permitted.payload["action"]
+    data = {
+        "stage": "receipt" if task.input.get("verdict") else "challenge",
+        "verdict": task.input.get("verdict"),
+        "allowed_actions": [action],
+        "evidence_refs": task.refs,
+    }
+    response = await context.model_client.generate(ModelRequest(
+        role="coach", task_id=task.task_id,
+        prompt=(
+            "你是学习会诊教练。根据阶段、质检结论和可执行动作选择下一步。"
+            "只返回 JSON 对象，action 必须是 allowed_actions 中的动作，"
+            "reason 用一句中文说明依据，勿补造原答或评分细则。\n"
+            + json.dumps(data, ensure_ascii=False)
+        ),
+    ))
+    reason = response.output.get("reason")
+    if response.output.get("action") != action or not isinstance(reason, str) or not reason.strip():
+        raise ValueError("Model coach returned an invalid decision")
+    return permitted.model_copy(update={
+        "payload": {**permitted.payload, "model_reason": reason.strip()[:300]},
+        "usage_refs": [response.usage_id],
+    })
 
 
 def _append(

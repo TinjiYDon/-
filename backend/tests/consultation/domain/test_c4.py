@@ -168,6 +168,24 @@ def test_missing_rubric_and_model_errors():
     asyncio.run(check())
 
 
+def test_assessment_retries_missing_uncertainty_with_schema():
+    async def check():
+        case = await load_case("c4", "overturn")
+        incomplete = {key: value for key, value in FULL.items() if key != "uncertain"}
+        _, result, requests = await run(case, BLIND, FULL, incomplete, FULL)
+        assert result.status == "ok"
+        assert result.usage_refs == ["u2", "u3"]
+        assert '"required"' in requests[3].prompt
+        assert '"uncertain"' in requests[3].prompt
+
+        _, failed, requests = await run(case, BLIND, FULL, incomplete, incomplete)
+        assert failed.status == "error"
+        assert failed.payload["score"] is None
+        assert len(requests) == 4
+
+    asyncio.run(check())
+
+
 def test_unrelated_evidence_and_rollback():
     async def check(factory):
         case = await load_case("c4", "overturn")

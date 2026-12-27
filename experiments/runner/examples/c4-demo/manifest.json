@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "run_id": "d01b4c5699b845a2884d1dac0aba327a",
+  "pair_id": "c4-1",
+  "repeat": 1,
+  "case_id": "c4",
+  "strategy": "dynamic",
+  "phase": "demo",
+  "commit": "3ff62b97b79e08d2b42a5b942c4204c8bc83c098",
+  "started_at": "2026-12-27T14:51:53.213171+00:00",
+  "model": null,
+  "files": {
+    "input.json": "input.json",
+    "criteria.json": "criteria.json",
+    "events.jsonl": "events.jsonl",
+    "usage.jsonl": "usage.jsonl",
+    "artifacts.json": "artifacts.json",
+    "summary.json": "summary.json",
+    "interventions.json": "interventions.json"
+  },
+  "ended_at": "2026-12-27T14:51:53.289168+00:00",
+  "status": "recorded",
+  "stop_reason": "review_completed",
+  "model_calls": 0,
+  "input_tokens": {
+    "known": 0,
+    "unknown_calls": 0
+  },
+  "output_tokens": {
+    "known": 0,
+    "unknown_calls": 0
+  }
+}

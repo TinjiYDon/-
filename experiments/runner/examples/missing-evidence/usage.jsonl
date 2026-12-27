@@ -1,0 +1,1 @@
+{"usage_id":"fixture-timeout","task_id":"fixture-review","role":"inspector","source":"model","call_index_in_task":1,"event_seq":1,"input_tokens":null,"output_tokens":null,"elapsed_ms":1200,"error":"timeout"}

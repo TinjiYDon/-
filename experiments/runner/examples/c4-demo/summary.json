@@ -1,0 +1,66 @@
+{
+  "session_id": "77fb431363324345a008ed6529880b2c",
+  "status": "completed",
+  "initial_state": {
+    "case_id": "c4",
+    "variant": "overturn",
+    "question": {
+      "id": "q_c4_v1",
+      "stem": "在显著性水平 0.05 下，得到 p=0.03。请说明 p 值的含义及检验结论。"
+    },
+    "answer": "假定零假设成立，出现当前结果或更极端结果的概率是 3%。因为 0.03 小于 0.05，所以拒绝零假设。",
+    "rubric": {
+      "R1": "说明在零假设成立的条件下，出现当前结果或更极端结果的概率为 0.03。",
+      "R2": "指出 0.03 小于 0.05，拒绝零假设。"
+    },
+    "initial_grade": {
+      "id": "grade_01",
+      "score": 1,
+      "max_score": 2,
+      "deduction": "R1",
+      "source": "demo_preset"
+    },
+    "learner_state": {
+      "pvalue": "weak",
+      "significance_level": "mastered",
+      "misconception_id": "mis_01"
+    },
+    "materials": [
+      {
+        "id": "mat_c4",
+        "locator": "C4 合成材料第 1 段",
+        "text": "说明在零假设成立的条件下，出现当前结果或更极端结果的概率为 0.03。"
+      }
+    ],
+    "execution_mode": "demo"
+  },
+  "verdict": "overturn",
+  "state_change": {
+    "before": {
+      "pvalue": "weak",
+      "significance_level": "mastered",
+      "misconception_id": "mis_01"
+    },
+    "after": {
+      "pvalue": "consolidating",
+      "significance_level": "mastered"
+    },
+    "active_grade_id": "grade_02",
+    "withdrawn_ids": [
+      "grade_01",
+      "mis_01"
+    ],
+    "evidence_refs": [
+      "att_01.answer",
+      "q_c4_v1.R1"
+    ]
+  },
+  "evidence_refs": [
+    "event:7",
+    "event:6",
+    "event:5",
+    "att_01.answer",
+    "q_c4_v1.R1"
+  ],
+  "unresolved": []
+}

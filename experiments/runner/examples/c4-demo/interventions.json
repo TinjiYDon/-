@@ -1,0 +1,16 @@
+[
+  {
+    "trigger_seq": null,
+    "request": {
+      "request_id": "script-1",
+      "kind": "challenge",
+      "content": "我在第一句写了假设成立，请按 R1 复核"
+    },
+    "accepted": {
+      "session_id": "77fb431363324345a008ed6529880b2c",
+      "request_id": "script-1",
+      "seq": 1,
+      "status": "accepted"
+    }
+  }
+]

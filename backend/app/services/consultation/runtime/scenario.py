@@ -26,7 +26,8 @@ class BudgetExceeded(Exception):
 
 
 class Meter:
-    def __init__(self, client, state):
+    def __init__(self, client, state, on_record=None):
+        self.on_record = on_record
         self.calls = state["calls"]
         self.tokens = state["tokens"]
         self.records = []
@@ -35,6 +36,8 @@ class Meter:
 
     async def record(self, call):
         self.records.append(call)
+        if self.on_record:
+            await self.on_record(call)
         self.tokens += ((call.input_tokens if call.input_tokens is not None else self.estimate)
                         + (call.output_tokens if call.output_tokens is not None else 1024))
 
@@ -82,8 +85,9 @@ async def plan(db, row, context, limits, refs):
     s["trigger"] = emit(db, row, "plan", "coach", result.message, new, refs)
 
 
-async def create(course, uid, body, context, profile, *, artifact=None, stem=None, source="demo"):
-    initial = dict(execution_mode=source, learner_state=profile, strategy=body.strategy,
+async def create(course, uid, body, context, profile, *, artifact=None, stem=None, source="demo",
+                 integrated=False):
+    initial = dict(integrated=integrated, execution_mode=source, learner_state=profile, strategy=body.strategy,
                    imports=[ref.model_dump() for ref in body.imports])
     async with session_scope() as db:
         row = Row(session_id=uuid4().hex, course_id=course, user_id=uid, case_id=body.case_id,
@@ -262,7 +266,8 @@ def transition(s, reply, result):
 
 async def execute(task, context, meter):
     original = context.model_client
-    context.model_client = meter
+    if not getattr(original, "local_only", False):
+        context.model_client = meter
     try:
         for attempt in range(2):
             try:
@@ -335,7 +340,7 @@ async def drive(sid, uid, context, apply_result=None):
                     if change.state_change:
                         s["profile"] = change.state_change.after
                         emit(db, row, "state_change", "system", "学情已重算",
-                             change.state_change.model_dump(), task.refs)
+                             change.state_change.model_dump(exclude={"evidence_refs"}), task.refs)
             except Exception:
                 # Roll back any partial domain writes before recording a safe error.
                 await db.rollback()
@@ -349,10 +354,12 @@ async def drive(sid, uid, context, apply_result=None):
                         constraint_version=task.constraint_version)
             if s["stage"] == "approved":
                 data.update(artifact=s["artifact"], stem=s["stem"])
-            refs = [*task.refs, *result.evidence_refs]
+            # Inspection references encode correct option IDs. Keep them private in EducationRecord.
+            public_refs = [] if reply.action == "inspect" else result.evidence_refs
+            refs = [*task.refs, *public_refs]
             event = emit(db, row, "receipt", result.role, message, data, refs)
             if s["stage"] not in ("rejected", "blocked", "draft"):
-                s["evidence"] = list(dict.fromkeys([*s["evidence"], event, *result.evidence_refs]))
+                s["evidence"] = list(dict.fromkeys([*s["evidence"], event, *public_refs]))
             s["idle"] = s["idle"] + 1 if before == (s["stage"], s.get("mapped")) else 0
             s.update(trigger=event, last_public=message)
             if s["stage"] == "done":

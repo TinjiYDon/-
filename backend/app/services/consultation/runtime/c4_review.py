@@ -10,10 +10,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db import session_scope
 from app.models.consultation_session import ConsultationEventRow, ConsultationSessionRow
 from app.schemas.consultation.contracts import ModelRequest, Role, RoleResult, RoleTask, StateChange
-from app.services.consultation.runtime.model_client import ModelCallRecord, RecordingModelClient
+from app.services.consultation.runtime.model_client import ModelCallRecord
 from app.services.consultation.runtime.roles import RoleContext, run_role
 from app.services.consultation.runtime.sessions import case_from_snapshot
-from .scheduler import choose
+from .scenario import BudgetExceeded, Meter
+from .scheduler import MAX_DISPATCH, choose
 
 
 logger = logging.getLogger(__name__)
@@ -110,9 +111,15 @@ async def process_challenge(
         case = case_from_snapshot(row.initial_snapshot)
         inputs = {"case": case.model_dump(mode="json"), "challenge": event.content}
 
+    dispatches = 0
     rotation = {"strategy": "round_robin", "cursor": 0}
 
     async def dispatch(role: Role, name: str, refs: list[str], **extra: Any) -> RoleResult:
+        nonlocal dispatches
+        if role != "coach":
+            if dispatches >= MAX_DISPATCH:
+                raise BudgetExceeded
+            dispatches += 1
         if fixed and role != "coach":
             # In C4 only a disputed grade and later its inspection are legal inputs.
             action, skipped = choose(rotation, ["inspect" if name == "inspect" else "grade"])
@@ -148,7 +155,9 @@ async def process_challenge(
                 refs=[challenge], payload=call.model_dump(mode="json"),
             )
 
-    context.model_client = RecordingModelClient(context.model_client, model_source, record_model_call)
+    context.model_client = Meter(
+        context.model_client, dict(source=model_source, calls=0, tokens=0), record_model_call
+    )
     try:
         plan = await dispatch("coach", "plan", [challenge])
         decision = await record_result(plan, "decision", [challenge])
@@ -208,6 +217,14 @@ async def process_challenge(
                 "evidence_refs": [state_ref, *refs],
                 "unresolved": [result.message] if verdict == "pending" else [],
             }
+    except BudgetExceeded:
+        async with session_scope() as db:
+            row = await _lock_review(db, session_id, version)
+            message = "预算耗尽，停止派单，判分待核实。"
+            ref = _append(db, row, kind="error", author="system", content=message,
+                          refs=[challenge], payload={"reason": "budget"})
+            row.status = "needs_review"
+            row.summary = {**(row.summary or {}), "unresolved": [message], "evidence_refs": [ref]}
     except ReviewChanged:
         logger.info("Discarded stale C4 review for %s", session_id)
     except Exception:

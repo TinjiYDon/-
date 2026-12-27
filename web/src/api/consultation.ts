@@ -87,9 +87,15 @@ export interface GroupState {
   unresolved: string[];
   evidence_refs: string[];
 }
+interface Profile {
+  p_value?:string;
+  errors?:string;
+  reviews?:Record<string,{next_review_at:string}>;
+  misconceptions?:{status:string}[];
+}
 export interface GroupEvent extends Omit<ReviewEvent, "kind" | "payload"> {
   kind: string;
-  payload: Partial<StudyPlan> & {stem?:string; artifact?:{artifact_id:string;version:number}; role?:string};
+  payload: Partial<StudyPlan> & {before?:Profile;after?:Profile;stem?:string; artifact?:{artifact_id:string;version:number}; role?:string};
 }
 export const groupApi = {
   start: (course:string, body:object) =>

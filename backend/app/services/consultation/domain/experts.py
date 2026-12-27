@@ -84,7 +84,7 @@ async def expert(task, context, role):
 
         if action == "map":
             ref = new_artifact()
-            graph = await ask(Knowledge, "提炼知识点。前置关系仅引用本图名称，逐项摘录连续原文，推测单列", fields)
+            graph = await ask(Knowledge, "提炼知识点。prerequisites 中每个名称都必须逐字匹配本次 concepts 另一个节点的 name。材料没有完整定义的外部术语不能列作前置项，请填空数组 []。禁止循环。逐项摘录连续原文，推测单列", fields)
             if not all(cite(c.quote) for c in graph.concepts):
                 return blocked("无法定位知识点原文")
             details.update(graph.model_dump())
@@ -114,7 +114,7 @@ async def expert(task, context, role):
         if action == "inspect":
             fields.update(blind=details["blind"], question=question.model_dump())
             check = await ask(Check, "按讲义核对盲解和标准答案，列出所有正确选项，"
-                              "引用讲义连续原文；依据不足时 uncertain 为 true", fields)
+                              "quote 逐字摘录连续原文；uncertain 表示无法凭材料确定选项真伪。多个选项同义、正确选项不唯一或标准答案有误，本身不构成证据不足；有充分依据时列出全部正确编号并令 uncertain 为 false，否则为 true", fields)
             details["check"] = check.model_dump()
             choices = set(check.choices)
             if (check.uncertain or not cite(check.quote) or choices != set(blind.choices)

@@ -7,11 +7,15 @@ from app.core.config import settings
 from app.schemas.consultation.session import (
     ConsultationAccepted,
     ConsultationChallenge,
-    ConsultationCreate,
     ConsultationCreated,
     ConsultationEvent,
     ConsultationSummary,
 )
+from app.schemas.consultation.phase2_http import (
+    CreateRequest, EventRequest, ScenarioCreate, ScenarioCreated, ScenarioEvent, ScenarioSummary,
+)
+from app.db import session_scope
+from app.services.consultation.runtime import scenario, scenario_demo
 from app.services import course_service
 from app.services.auth_service import SessionUser
 from app.services.consultation.domain.cases import load_case
@@ -45,11 +49,21 @@ def configured_model() -> ChatCompletionClient | None:
 
 @router.post("/courses/{course_id}/consultations", status_code=201)
 async def create_consultation(
-    course_id: str, body: ConsultationCreate, user: ConsultationUser
-) -> ConsultationCreated:
+    course_id: str, body: CreateRequest, user: ConsultationUser
+) -> ConsultationCreated | ScenarioCreated:
     if await course_service.get_course(course_id) is None:
         raise HTTPException(status_code=404, detail="课程不存在")
     model = configured_model()
+    if isinstance(body, ScenarioCreate):
+        if model is not None or body.imports:
+            raise HTTPException(503, "真实专家与工作台产物读取待 B2 接入，未使用替身。")
+        ambiguous = body.case_id == "c3"
+        return await scenario.create(
+            course_id, user.user_id, body, scenario_demo.demo_roles(),
+            {"p_value": "weak", "errors": "consolidating"},
+            artifact={"artifact_id": "q_0099", "version": 1} if ambiguous else None,
+            stem=scenario_demo.AMBIGUOUS if ambiguous else None,
+        )
     if model is None:
         case = load_demo_case(body.variant)
     else:
@@ -62,12 +76,31 @@ async def create_consultation(
 
 
 @router.post("/consultations/{session_id}/events", status_code=202)
-async def submit_challenge(
-    session_id: str, body: ConsultationChallenge, user: ConsultationUser,
+async def submit_event(
+    session_id: str, body: EventRequest, user: ConsultationUser,
     background_tasks: BackgroundTasks,
 ) -> ConsultationAccepted:
     model = configured_model()
     mode = "demo" if model is None else "model"
+    async with session_scope() as db:
+        row = await sessions.get_owned_session(db, session_id, user.user_id)
+        if row is None:
+            raise HTTPException(404, "会诊不存在")
+        is_scenario = row.case_id != "c4"
+        source = row.initial_snapshot.get("execution_mode", "demo")
+    if is_scenario:
+        if source != mode or model is not None:
+            raise HTTPException(409, "运行模式不匹配或真实专家尚未接入")
+        context = scenario_demo.demo_roles()
+        try:
+            accepted, launch = await scenario.submit(session_id, user.user_id, body, context)
+        except scenario.InvalidEvent as exc:
+            raise HTTPException(409, str(exc)) from None
+        if launch:
+            background_tasks.add_task(scenario.drive, session_id, user.user_id, context)
+        return accepted
+    if not isinstance(body, ConsultationChallenge):
+        raise HTTPException(422, "C4 仅接受判分质疑")
     try:
         submission = await sessions.append_challenge(session_id, user.user_id, body, mode=mode)
     except sessions.ConsultationAlreadySubmitted:
@@ -90,7 +123,7 @@ async def submit_challenge(
 @router.get("/consultations/{session_id}/events")
 async def get_events(
     session_id: str, user: ConsultationUser, after: Annotated[int, Query(ge=0)] = 0
-) -> list[ConsultationEvent]:
+) -> list[ConsultationEvent | ScenarioEvent]:
     events = await sessions.list_events(session_id, user.user_id, after)
     if events is None:
         raise HTTPException(status_code=404, detail="会诊不存在")
@@ -98,7 +131,7 @@ async def get_events(
 
 
 @router.get("/consultations/{session_id}/summary")
-async def get_summary(session_id: str, user: ConsultationUser) -> ConsultationSummary:
+async def get_summary(session_id: str, user: ConsultationUser) -> ConsultationSummary | ScenarioSummary:
     summary = await sessions.get_summary(session_id, user.user_id)
     if summary is None:
         raise HTTPException(status_code=404, detail="会诊不存在")

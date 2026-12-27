@@ -13,6 +13,7 @@ from app.schemas.consultation.contracts import ModelRequest, Role, RoleResult, R
 from app.services.consultation.runtime.model_client import ModelCallRecord, RecordingModelClient
 from app.services.consultation.runtime.roles import RoleContext, run_role
 from app.services.consultation.runtime.sessions import case_from_snapshot
+from .scheduler import choose
 
 
 logger = logging.getLogger(__name__)
@@ -105,10 +106,23 @@ async def process_challenge(
         if row is None or row.status != "processing" or event is None or event.kind != "challenge":
             return
         version = row.constraint_version
+        fixed = row.initial_snapshot.get("strategy") == "round_robin"
         case = case_from_snapshot(row.initial_snapshot)
         inputs = {"case": case.model_dump(mode="json"), "challenge": event.content}
 
+    rotation = {"strategy": "round_robin", "cursor": 0}
+
     async def dispatch(role: Role, name: str, refs: list[str], **extra: Any) -> RoleResult:
+        if fixed and role != "coach":
+            # In C4 only a disputed grade and later its inspection are legal inputs.
+            action, skipped = choose(rotation, ["inspect" if name == "inspect" else "grade"])
+            async with session_scope() as db:
+                row = await _lock_review(db, session_id, version)
+                for empty in skipped:
+                    _append(db, row, kind="noop", author=empty, content="无合法输入，跳过",
+                            refs=refs, payload={"strategy": "round_robin"})
+                _append(db, row, kind="decision", author="system", content="按固定顺序派单",
+                        refs=refs, payload={"strategy": "round_robin", "action": action})
         return await run_role(role, RoleTask(
             task_id=f"{session_id}:{seq}:{name}", session_id=session_id,
             constraint_version=version, refs=refs, input={**inputs, **extra},

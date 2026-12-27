@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import ScenarioPanel from "./ScenarioPanel.vue";
 import { ApiError, getAccessToken, loginWithCode, setAccessToken } from "@/api/client";
 import {
   createConsultation, getEvents, getSummary, submitChallenge,
@@ -14,6 +15,7 @@ const sessionId = computed(() => typeof route.query.session === "string" ? route
 const loggedIn = ref(Boolean(getAccessToken()));
 const code = ref("");
 const variant = ref<Variant>("overturn");
+const strategy = ref("dynamic");
 const challenge = ref("");
 const pending = ref<{ id: string; content: string }>();
 const summary = ref<Summary>();
@@ -112,7 +114,7 @@ async function start() {
   busy.value = true;
   error.value = "";
   try {
-    const created = await createConsultation(courseId.value, variant.value);
+    const created = await createConsultation(courseId.value, variant.value, strategy.value);
     await router.push({ query: { session: created.session_id } });
   } catch (cause) {
     showError(cause);
@@ -165,7 +167,11 @@ function hasEvidence(ref: string) {
   <section class="consultation">
     <RouterLink class="back" :to="{ name: 'course', params: { id: courseId } }">← 返回课程</RouterLink>
     <h1>学习会诊室</h1>
-    <p class="intro">
+    <nav v-if="loggedIn" class="tabs">
+      <RouterLink :to="{query:{room:'group'}}">多角色群聊</RouterLink>
+      <RouterLink :to="{query:{}}">C4 判分复核</RouterLink>
+    </nav>
+    <p v-if="route.query.room !== 'group'" class="intro">
       <template v-if="snapshot?.execution_mode === 'model'">C4 判分复核 · 使用合成案例与模型角色</template>
       <template v-else-if="snapshot">C4 判分复核演示 · 题目、初判与角色回执为样例数据</template>
       <template v-else>C4 判分复核 · 选择一个案例开始</template>
@@ -178,11 +184,15 @@ function hasEvidence(ref: string) {
       <button :disabled="busy || !code.trim()">{{ busy ? "登录中…" : "登录" }}</button>
     </form>
 
+    <ScenarioPanel v-else-if="route.query.room === 'group'" :course="courseId" @failure="showError" />
     <template v-else>
       <form class="panel controls" @submit.prevent="start">
         <label for="variant">演示案例</label>
         <select id="variant" v-model="variant">
           <option v-for="(label, value) in variants" :key="value" :value="value">{{ label }}</option>
+        </select>
+        <select v-model="strategy" aria-label="调度策略">
+          <option value="dynamic">动态调度</option><option value="round_robin">固定轮询</option>
         </select>
         <button :disabled="busy">{{ sessionId ? "开启新会诊" : "开始会诊" }}</button>
         <button v-if="sessionId" class="secondary" type="button" :disabled="loading || busy" @click="refresh">
@@ -271,6 +281,8 @@ function hasEvidence(ref: string) {
 </template>
 
 <style scoped>
+.tabs { display:flex; gap:20px; margin-bottom:16px }
+.tabs a {color:#166961; font-weight:600}
 .consultation { color: #192e2a; }
 .back { color: #145b50; font-size: .9rem; }
 h1 { margin: .65rem 0 .3rem; font-size: clamp(1.8rem, 5vw, 2.6rem); }

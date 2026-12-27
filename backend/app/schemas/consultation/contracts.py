@@ -55,6 +55,7 @@ class ModelRequest(Contract):
     role: Role
     task_id: str
     prompt: str = Field(min_length=1)
+    max_tokens: int | None = Field(default=None, ge=1)
 
 
 class ModelResponse(Contract):

@@ -10,21 +10,35 @@ from app.services.consultation.runtime.testing import FakeModelClient
 
 
 @pytest.mark.parametrize(("variant", "grade_id", "phase", "call_count"), [
-    ("overturn", "grade_02", "resolved", 3),
-    ("uphold", "grade_01", "resolved", 3),
-    ("pending", None, "suspended", 1),
+    ("overturn", "grade_02", "resolved", 5),
+    ("uphold", "grade_01", "resolved", 5),
+    ("pending", None, "suspended", 3),
 ])
 def test_b1_roles_and_state_through_c4_api(client, monkeypatch, variant, grade_id, phase, call_count):
     assessment = {
         "premise": None if variant == "uphold" else "假定零假设成立",
         "probability": "出现当前结果或更极端结果的概率是 3%",
-        "reason": "按原答核对 R1。", "uncertain": False,
+        "reason": "按原答核对 R1。", "uncertain": False, "provider_extra": "ignored",
     }
-    model = FakeModelClient([
+    after_inspection = {
+        "overturn": "regrade", "uphold": "restore", "pending": "defer",
+    }[variant]
+    follow_up = ModelResponse(
+        usage_id="coach-follow-up", output={"action": after_inspection, "reason": "依据质检回执。"}
+    )
+    responses = [
+        ModelResponse(usage_id="coach-start", output={"action": "inspect", "reason": "收到质疑。"}),
         ModelResponse(usage_id="blind", output={"solution": "零假设成立时的尾部概率。"}),
-        ModelResponse(usage_id="inspect", output=assessment, input_tokens=30, output_tokens=12),
-        ModelResponse(usage_id="grade", output=assessment, input_tokens=31, output_tokens=12),
-    ])
+    ]
+    if variant == "pending":
+        responses.append(follow_up)
+    else:
+        responses.extend([
+            ModelResponse(usage_id="inspect", output=assessment, input_tokens=30, output_tokens=12),
+            follow_up,
+            ModelResponse(usage_id="grade", output=assessment, input_tokens=31, output_tokens=12),
+        ])
+    model = FakeModelClient(responses)
     monkeypatch.setattr(consultations, "configured_model", lambda: model)
     course = client.post("/api/v1/courses", json={"title": "C4 integration"}).json()
     created = client.post(f"/api/v1/courses/{course['id']}/consultations", json={
@@ -43,13 +57,13 @@ def test_b1_roles_and_state_through_c4_api(client, monkeypatch, variant, grade_i
     assert summary["state_change"]["active_grade_id"] == grade_id
     assert summary["state_change"]["after"]["mean"] == "mastered"
     assert len(model.requests) == call_count
-    assert '"answer"' not in model.requests[0].prompt
-    assert '"rubric"' not in model.requests[0].prompt
+    assert '"answer"' not in model.requests[1].prompt
+    assert '"rubric"' not in model.requests[1].prompt
     events = client.get(f"{root}/events").json()
     calls = [item["payload"] for item in events if item["kind"] == "model_call"]
     assert len(calls) == call_count
     assert all(call["source"] == "model" for call in calls)
-    receipts = [item["payload"] for item in events if item["kind"] == "receipt"]
+    receipts = [item["payload"] for item in events if item["kind"] in {"decision", "receipt"}]
     assert [ref for receipt in receipts for ref in receipt["usage_refs"]] == [
         call["usage_id"] for call in calls
     ]

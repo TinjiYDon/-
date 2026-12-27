@@ -78,7 +78,7 @@ async def submit_challenge(
         raise HTTPException(status_code=404, detail="会诊不存在")
     if submission.is_new:
         context = demo_context() if model is None else c4_domain.domain_context(model)
-        context.register("coach", c4_review.coach)
+        context.register("coach", c4_review.coach if model is None else c4_review.model_coach)
         background_tasks.add_task(
             c4_review.process_challenge, session_id, submission.receipt.seq, context,
             apply_demo_result if model is None else c4_domain.apply_result,

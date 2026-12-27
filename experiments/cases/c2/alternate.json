@@ -1,0 +1,10 @@
+{
+  "event": {
+    "request_id": "c2-change-alt",
+    "kind": "change_constraints",
+    "content": "只剩 15 分钟",
+    "payload": {
+      "available_minutes": 15
+    }
+  }
+}

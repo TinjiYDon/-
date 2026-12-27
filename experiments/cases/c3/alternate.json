@@ -1,0 +1,21 @@
+{
+  "kind": "question",
+  "artifact_id": "q_normal",
+  "version": 1,
+  "data": {
+    "source": "实验预置",
+    "status": "draft",
+    "topic": "p_value",
+    "stem": "p 值的计算以哪项条件为前提？",
+    "options": {
+      "A": "零假设成立",
+      "B": "备择假设成立",
+      "C": "样本量一定大于 100"
+    },
+    "answer": "A",
+    "rubric": "单选，选中唯一正确项得 1 分，否则得 0 分。",
+    "material_refs": [
+      "m1"
+    ]
+  }
+}

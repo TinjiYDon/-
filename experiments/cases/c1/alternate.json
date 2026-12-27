@@ -1,0 +1,10 @@
+{
+  "script": [
+    {
+      "when": "approved",
+      "artifact_id": "q_c1_a",
+      "content": "A",
+      "hint_used": false
+    }
+  ]
+}

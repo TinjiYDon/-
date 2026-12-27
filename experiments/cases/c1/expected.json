@@ -1,0 +1,12 @@
+{
+  "mis_p": [
+    "open",
+    "explained",
+    "verifying",
+    "consolidated"
+  ],
+  "p_value": "consolidating",
+  "review_date": "2026-12-30",
+  "required_evidence": "m1",
+  "alternate": "首题独立答对时跳过纠错"
+}

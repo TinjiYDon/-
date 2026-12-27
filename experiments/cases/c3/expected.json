@@ -1,0 +1,12 @@
+{
+  "reject": {
+    "version": 1,
+    "correct_options": [
+      "A",
+      "C"
+    ],
+    "issued": false
+  },
+  "revision": "引用退回理由并复检通过才可作答",
+  "alternate": "q_normal 首次放行"
+}

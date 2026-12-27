@@ -9,6 +9,7 @@ from app.models.consultation_learning import Attempt, Grade, LearningState, Revi
 from app.schemas.consultation.contracts import CaseInput, RoleResult, StateChange
 from app.schemas.consultation.domain.review import Review, snapshot
 from .handlers import evidence, missing_evidence, verdict
+from .progress import apply_scenario_result as apply_scenario_result
 
 
 @dataclass(frozen=True)

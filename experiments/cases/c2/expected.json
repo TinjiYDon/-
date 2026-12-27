@@ -1,0 +1,14 @@
+{
+  "constraint_version": 2,
+  "max_minutes": 30,
+  "scope": [
+    "p_value"
+  ],
+  "retain": [
+    "att1",
+    "mean"
+  ],
+  "cancel_topic": "errors",
+  "replay": "同一 request_id 不增加版本",
+  "alternate": "改为 15 分钟，其他约束保留"
+}

@@ -64,7 +64,10 @@ async def trace(db, sid, uid, record_id):
             item = r.result["entry"]
             if item["artifact"]["artifact_id"] == target:
                 versions[item["artifact"]["version"]] = item["artifact"]
-                if item["action"] == "grade" and item["artifact"] == entry["artifact"]:
+                if item["action"] == "grade" and (
+                    item["artifact"] == entry["artifact"] or
+                    (entry["verdict"] == "reject" and
+                     item["artifact"]["version"] > entry["artifact"]["version"])):
                     answered = True
         private = entry["action"] in ("draft", "revise", "inspect") and not answered
         negative = entry["verdict"] in ("reject", "conflict")

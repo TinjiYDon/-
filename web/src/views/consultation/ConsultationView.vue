@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import WorkbenchView from "../workbench/WorkbenchView.vue";
+import type { ImportRef } from "@/api/learning";
 import ScenarioPanel from "./ScenarioPanel.vue";
 import { ApiError, getAccessToken, loginWithCode, setAccessToken } from "@/api/client";
 import {
@@ -145,6 +147,10 @@ async function send() {
   }
 }
 
+async function importQuestion(ref:ImportRef) {
+  await router.push({query:{room:"group", run:ref.run_id, artifact:ref.artifact_id, version:String(ref.version)}});
+}
+
 function refresh() {
   error.value = "";
   reload.value += 1;
@@ -169,9 +175,10 @@ function hasEvidence(ref: string) {
     <h1>学习会诊室</h1>
     <nav v-if="loggedIn" class="tabs">
       <RouterLink :to="{query:{room:'group'}}">多角色群聊</RouterLink>
+      <RouterLink :to="{query:{room:'workbench'}}">独立工作台</RouterLink>
       <RouterLink :to="{query:{}}">C4 判分复核</RouterLink>
     </nav>
-    <p v-if="route.query.room !== 'group'" class="intro">
+    <p v-if="!route.query.room" class="intro">
       <template v-if="snapshot?.execution_mode === 'model'">C4 判分复核 · 使用合成案例与模型角色</template>
       <template v-else-if="snapshot">C4 判分复核演示 · 题目、初判与角色回执为样例数据</template>
       <template v-else>C4 判分复核 · 选择一个案例开始</template>
@@ -184,6 +191,7 @@ function hasEvidence(ref: string) {
       <button :disabled="busy || !code.trim()">{{ busy ? "登录中…" : "登录" }}</button>
     </form>
 
+    <WorkbenchView v-else-if="route.query.room === 'workbench'" :course-id="courseId" @import="importQuestion" />
     <ScenarioPanel v-else-if="route.query.room === 'group'" :course="courseId" @failure="showError" />
     <template v-else>
       <form class="panel controls" @submit.prevent="start">

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import EvidenceDetail from "../workbench/EvidenceDetail.vue";
 import { ApiError } from "@/api/client";
 import { groupApi, type GroupEvent, type GroupState } from "@/api/consultation";
 
@@ -10,7 +11,14 @@ const route = useRoute(), router = useRouter();
 const sid = computed(() => String(route.query.group || ""));
 const caseId = ref("c1"), strategy = ref("dynamic"), text = ref(""), role = ref("");
 const minutes = ref(30), exam = ref(""), onlyP = ref(true);
-const run = ref(""), artifact = ref(""), version = ref(1);
+const run = ref(String(route.query.run || "")), artifact = ref(String(route.query.artifact || ""));
+const version = ref(Number(route.query.version || 1));
+const record = ref("");
+const levels:Record<string,string> = {weak:"薄弱",consolidating:"巩固中",mastered:"已掌握",untested:"未测"};
+function inspectEvidence(id:string) {
+  record.value=id;
+  document.getElementById("evidence")?.scrollIntoView({behavior:"smooth",block:"center"});
+}
 const state = ref<GroupState>(), events = ref<GroupEvent[]>([]);
 const busy = ref(false), error = ref(""), reload = ref(0);
 const roles:Record<string,string> = {coach:"学习教练", knowledge:"知识梳理", author:"出题",
@@ -27,7 +35,7 @@ function fail(e:unknown) {
   if (e instanceof ApiError && e.status === 401) emit("failure", e);
   else error.value = e instanceof ApiError ? e.message : "请求失败，请刷新或重试。";
 }
-watch(sid, () => { events.value=[]; state.value=undefined; retry=undefined; text.value=""; });
+watch(sid, () => { events.value=[]; state.value=undefined; retry=undefined; text.value=""; record.value=""; });
 watch([sid,reload], ([id],_,cleanup) => {
   if(!id) return;
   const controller = new AbortController();
@@ -54,6 +62,7 @@ async function start() {
       constraints:{available_minutes:60, scope:caseId.value==="c2"?["p_value","errors"]:["p_value"]},
       imports:run.value?[{run_id:run.value,artifact_id:artifact.value,version:version.value}]:[],
     });
+    run.value=""; artifact.value=""; version.value=1;
     await router.push({query:{room:"group",group:data.session_id}});
   } catch(e) { fail(e); } finally { busy.value=false; }
 }
@@ -93,6 +102,7 @@ function postMessage() {
   void send(role.value?"direct":"message",content,role.value||undefined);
 }
 function locate(reference:string) {
+  if (reference.startsWith("event:") && events.value.some(e=>e.kind==="receipt" && reference==="event:"+e.seq)) record.value=reference;
   document.getElementById(reference)?.scrollIntoView({behavior:"smooth",block:"center"});
 }
 </script>
@@ -108,13 +118,13 @@ function locate(reference:string) {
         <option value="dynamic">动态调度</option><option value="round_robin">固定轮询</option>
       </select>
       <button id="create-group" :disabled="busy">新建会诊</button>
-      <details><summary>导入工作台草题 · 待 B2 接入</summary>
+      <details><summary>{{ run ? "已选工作台草题 v"+version+"，新建后复检" : "导入工作台草题" }}</summary>
         <input v-model.trim="run" placeholder="运行编号" />
         <input v-model.trim="artifact" placeholder="产物编号" :required="!!run" />
         <input v-model.number="version" type="number" min="1" aria-label="产物版本" />
       </details>
     </form>
-    <p class="notice">A2 演示使用合成题目和测试回执，不写入正式学情。创建后先核对计划，再开始讨论。</p>
+    <p class="notice">{{ state ? (state.usage.source==="model" ? "模型模式 · 真实请求" : "本地演示 · 固定样例，不消耗模型额度") : "创建后先核对计划，再开始讨论。工作台导入请选择 C1 的 p 值合成材料。" }}</p>
     <p v-if="error" role="alert">{{ error }}</p>
     <div v-if="state" class="layout">
       <section class="card">
@@ -126,6 +136,14 @@ function locate(reference:string) {
           <small>#{{ e.seq }} · {{ names[e.author] || e.author }}
             <b v-if="e.payload.role"> → {{ names[e.payload.role] }}</b></small>
           <p>{{ e.content }}</p>
+          <template v-if="e.kind==='state_change' && e.payload.after">
+            <p v-if="e.payload.after.p_value">p 值 · {{ levels[e.payload.before?.p_value || ''] }} → {{ levels[e.payload.after.p_value] }}</p>
+            <p v-if="e.payload.after.errors">两类错误 · {{ levels[e.payload.after.errors] }}</p>
+            <small v-for="(review,topic) in e.payload.after.reviews" :key="topic">
+              {{ topic==='p_value'?'p 值':'两类错误' }}建议复习日 {{ review.next_review_at }}
+            </small>
+          </template>
+          <button v-if="e.kind==='receipt'" class="ref trace-button" @click="inspectEvidence('event:'+e.seq)">查证据</button>
           <button v-for="reference in e.refs" :key="reference" class="ref" @click="locate(reference)">{{ reference }}</button>
         </article>
         <fieldset v-if="active" :disabled="busy">
@@ -169,10 +187,11 @@ function locate(reference:string) {
           <small v-if="p.payload.cancelled_refs?.length">取消 {{ p.payload.cancelled_refs.join('、') }}</small>
           <small v-if="p.payload.redo_refs?.length">重做 {{ p.payload.redo_refs.join('、') }}</small>
         </section>
-        <section v-if="state.usage.source==='demo'" class="card">
+        <div id="evidence"><EvidenceDetail v-if="record" :key="record+events.length" :session-id="sid" :record-id="record" /></div>
+        <section class="card">
           <strong>合成讲义 · 引用定位</strong>
-          <p id="demo:lecture:1">第 1 页 · p 值描述在零假设成立时，得到当前或更极端结果的概率。</p>
-          <p id="demo:lecture:2">第 2 页 · 第一类错误是错拒真实零假设，第二类错误是未拒绝错误的零假设。</p>
+          <p id="m1.p1">第 1 页 · p 值描述在零假设成立时，得到当前或更极端结果的概率。</p>
+          <p id="m2.p2">第 2 页 · 第一类错误是错拒真实零假设，第二类错误是未拒绝错误的零假设。</p>
         </section>
         <small>{{ state.usage.source }} · {{ state.usage.calls }} 次模型调用 · 输入 {{ state.usage.input_tokens ?? '未知' }} / 输出 {{ state.usage.output_tokens ?? '未知' }} Token</small>
       </aside>

@@ -91,7 +91,7 @@ def test_reject_revision_and_blind_review(client):
 
 
 def test_blocked(client, monkeypatch):
-    original = scenario_demo.demo_roles
+    original = consultations.integrated.scenario_context
 
     async def missing(task, ctx):
         result = await scenario_demo.expert(task, ctx)
@@ -99,13 +99,13 @@ def test_blocked(client, monkeypatch):
         result.payload["verdict"] = "pending"
         return result
 
-    def roles():
-        ctx = original()
+    def roles(*args, **kwargs):
+        ctx = original(*args, **kwargs)
         ctx.handlers["inspector"] = missing
         return ctx
 
-    monkeypatch.setattr(scenario_demo, "demo_roles", roles)
-    path = create(client)
+    monkeypatch.setattr(consultations.integrated, "scenario_context", roles)
+    path = create(client, case_id="c2")
     send(client, path)
     assert summary(client, path)["status"] == "needs_review"
     assert "stem" not in str(events(client, path))
@@ -175,22 +175,26 @@ def test_c4_fixed_order(client):
 
 
 def test_direct_and_retry(client, monkeypatch):
-    original = scenario_demo.demo_roles
+    original = consultations.integrated.scenario_context
     attempts = []
 
     async def flaky(task, ctx):
         attempts.append(task.task_id)
         if len(attempts) == 1:
             raise TimeoutError
-        return await scenario_demo.expert(task, ctx)
+        return await author(task, ctx)
 
-    def roles():
-        ctx = original()
+    author = None
+
+    def roles(*args, **kwargs):
+        nonlocal author
+        ctx = original(*args, **kwargs)
+        author = ctx.handlers["author"]
         ctx.handlers["author"] = flaky
         return ctx
 
-    monkeypatch.setattr(scenario_demo, "demo_roles", roles)
-    path = create(client)
+    monkeypatch.setattr(consultations.integrated, "scenario_context", roles)
+    path = create(client, case_id="c2")
     send(client, path, "direct", "直接出题", payload="author")
     first = next(e for e in events(client, path) if e["kind"] == "receipt")
     assert first["author"] == "author" and first["payload"]["retries"] == 1
@@ -215,8 +219,9 @@ def test_model_and_import_do_not_fall_back(client, monkeypatch):
     course = client.post("/api/v1/courses", json={"title": "import"}).json()
     url = f"/api/v1/courses/{course['id']}/consultations"
     res = client.post(url, json=dict(CASE, imports=[dict(run_id="u", artifact_id="q", version=1)]))
-    assert res.status_code == 503
+    assert res.status_code == 404
     monkeypatch.setattr(consultations.settings, "consultation_mode", "model")
+    monkeypatch.setattr(consultations.settings, "consultation_model_url", "")
     assert client.post(url, json=CASE).status_code == 503
 
 

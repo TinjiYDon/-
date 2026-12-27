@@ -15,7 +15,8 @@ from app.schemas.consultation.phase2_http import (
     CreateRequest, EventRequest, ScenarioCreate, ScenarioCreated, ScenarioEvent, ScenarioSummary,
 )
 from app.db import session_scope
-from app.services.consultation.runtime import scenario, scenario_demo
+from app.services.consultation.runtime import scenario, scenario_demo, integrated
+from app.services.consultation.domain.state import apply_scenario_result
 from app.services import course_service
 from app.services.auth_service import SessionUser
 from app.services.consultation.domain.cases import load_case
@@ -55,15 +56,7 @@ async def create_consultation(
         raise HTTPException(status_code=404, detail="课程不存在")
     model = configured_model()
     if isinstance(body, ScenarioCreate):
-        if model is not None or body.imports:
-            raise HTTPException(503, "真实专家与工作台产物读取待 B2 接入，未使用替身。")
-        ambiguous = body.case_id == "c3"
-        return await scenario.create(
-            course_id, user.user_id, body, scenario_demo.demo_roles(),
-            {"p_value": "weak", "errors": "consolidating"},
-            artifact={"artifact_id": "q_0099", "version": 1} if ambiguous else None,
-            stem=scenario_demo.AMBIGUOUS if ambiguous else None,
-        )
+        return await integrated.create(course_id, user.user_id, body, model)
     if model is None:
         case = load_demo_case(body.variant)
     else:
@@ -88,16 +81,26 @@ async def submit_event(
             raise HTTPException(404, "会诊不存在")
         is_scenario = row.case_id != "c4"
         source = row.initial_snapshot.get("execution_mode", "demo")
+        case_id, course_id, snapshot = row.case_id, row.course_id, row.initial_snapshot
     if is_scenario:
-        if source != mode or model is not None:
-            raise HTTPException(409, "运行模式不匹配或真实专家尚未接入")
-        context = scenario_demo.demo_roles()
+        if source != mode:
+            raise HTTPException(409, "会诊运行模式不匹配")
+        apply = None
+        if snapshot.get("integrated"):
+            case, _, context = await integrated.bind(
+                case_id, snapshot["imports"], course_id, user.user_id, model)
+            if body.kind == "change_constraints" and body.payload.scope:
+                if not set(body.payload.scope) <= set(case.constraints.scope):
+                    raise HTTPException(422, "超出案例材料范围")
+            apply = apply_scenario_result
+        else:
+            context = scenario_demo.demo_roles()
         try:
             accepted, launch = await scenario.submit(session_id, user.user_id, body, context)
         except scenario.InvalidEvent as exc:
             raise HTTPException(409, str(exc)) from None
         if launch:
-            background_tasks.add_task(scenario.drive, session_id, user.user_id, context)
+            background_tasks.add_task(scenario.drive, session_id, user.user_id, context, apply)
         return accepted
     if not isinstance(body, ConsultationChallenge):
         raise HTTPException(422, "C4 仅接受判分质疑")

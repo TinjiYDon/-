@@ -1,4 +1,4 @@
-"""B2 router. Mount under /api/v1 in the integration PR."""
+"""Authenticated workbench and consultation evidence endpoints."""
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -127,6 +127,8 @@ async def standalone(course_id: str, role: Role, body: RunRequest, user: Consult
     action = body.input.action
     if ACTION_ROLE[action] != role:
         raise HTTPException(422, "角色与任务不一致")
+    if role == "coach" and action not in ("plan", "replan"):
+        raise HTTPException(422, "独立教练只支持计划任务")
     uid = user.user_id
     request = dict(role=role, **body.model_dump(mode="json"))
     run_id = uuid4().hex
@@ -146,6 +148,8 @@ async def standalone(course_id: str, role: Role, body: RunRequest, user: Consult
         payload = validate_exchange(task, result)
     except ModelCallError:
         raise HTTPException(502, "模型请求失败") from None
+    except KeyError:
+        raise HTTPException(422, "缺少任务必填参数") from None
     except LookupError:
         raise HTTPException(404, "找不到有效产物") from None
     except (ValueError, TypeError, AttributeError):

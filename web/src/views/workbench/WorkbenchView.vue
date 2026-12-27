@@ -65,7 +65,7 @@ async function execute(revise = false) {
 <template>
   <main class="studio">
     <header><div><small>独立练习　/　六角色</small><h1>学习工作台</h1></div>
-      <span>独立档案 · 不计入课程学情</span></header>
+      <span>独立档案 · 仅 p 值合成样例可导入会诊</span></header>
     <nav aria-label="选择角色">
       <button v-for="r in roles" :key="r[0]" :disabled="busy" :aria-pressed="role[0]===r[0]" @click="role=r">{{ r[1] }}</button>
     </nav>
@@ -98,7 +98,7 @@ async function execute(revise = false) {
       <section aria-live="polite"><h2>运行结果</h2>
         <div v-if="target" class="version">当前题目 · v{{ target.version }} · {{ accepted?"已放行":rejected?"已退回":"待审" }}
           <button :disabled="busy" @click="clear">清除选择</button>
-          <button v-if="!rejected" @click="emit('import',target)">导入会诊室</button>
+          <button v-if="!rejected && sample.material.topic==='p_value'" @click="emit('import',target)">导入会诊室</button>
         </div>
         <p v-if="!report">选择角色并运行后，可在这里查看产物和引用。</p>
         <template v-else>

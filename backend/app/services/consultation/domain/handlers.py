@@ -1,4 +1,4 @@
-"""Two independent roles for a dispute about R1 only."""
+"""Shared entry points for standalone and group calls, including legacy C4."""
 import json
 import re
 
@@ -9,6 +9,19 @@ from app.schemas.consultation.domain.review import (
     Assessment, BlindSolution, Review, ReviewInput, snapshot,
 )
 from app.services.consultation.runtime.roles import RoleContext
+from .experts import expert
+
+
+async def knowledge(task: RoleTask, context: RoleContext) -> RoleResult:
+    return await expert(task, context, "knowledge")
+
+
+async def author(task: RoleTask, context: RoleContext) -> RoleResult:
+    return await expert(task, context, "author")
+
+
+async def verifier(task: RoleTask, context: RoleContext) -> RoleResult:
+    return await expert(task, context, "verifier")
 
 
 def verdict(assessment: Assessment, answer: str) -> str:
@@ -52,10 +65,14 @@ def evidence(case):
 
 
 async def inspector(task: RoleTask, context: RoleContext) -> RoleResult:
+    if "action" in task.input:
+        return await expert(task, context, "inspector")
     return await _review("inspector", task, context)
 
 
 async def grader(task: RoleTask, context: RoleContext) -> RoleResult:
+    if "action" in task.input:
+        return await expert(task, context, "grader")
     return await _review("grader", task, context)
 
 

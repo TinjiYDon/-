@@ -1,0 +1,67 @@
+{
+  "case_id": "c2",
+  "goal": "复习 p 值和两类错误",
+  "constraints": {
+    "scope": [
+      "p_value",
+      "errors"
+    ],
+    "available_minutes": 60
+  },
+  "learner_state": {
+    "p_value": "weak",
+    "mean": "mastered",
+    "errors": "weak"
+  },
+  "materials": [
+    {
+      "id": "m1",
+      "page": 1,
+      "topic": "p_value",
+      "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+      "source": "合成教学材料"
+    },
+    {
+      "id": "m2",
+      "page": 2,
+      "topic": "errors",
+      "text": "错误拒绝为真的零假设称为第一类错误。未拒绝实际为假的零假设称为第二类错误。",
+      "source": "合成教学材料"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "attempt",
+      "artifact_id": "att1",
+      "version": 1,
+      "data": {
+        "topic": "errors",
+        "stem": "错拒真实零假设属于哪类错误？",
+        "answer": "第二类错误",
+        "result": "wrong",
+        "source": "实验预置",
+        "material_refs": [
+          "m2"
+        ]
+      }
+    }
+  ],
+  "script": [
+    {
+      "when": "plan_created",
+      "event": {
+        "request_id": "c2-change-01",
+        "kind": "change_constraints",
+        "content": "明天考，剩 30 分钟，只复习 p 值",
+        "payload": {
+          "exam_date": "2026-12-28",
+          "available_minutes": 30,
+          "scope": [
+            "p_value"
+          ]
+        }
+      }
+    }
+  ],
+  "clock": "2026-12-27T10:00:00+08:00"
+}

@@ -1,0 +1,60 @@
+{
+  "case_id": "c3",
+  "goal": "检查并修订 p 值单选题",
+  "constraints": {
+    "scope": [
+      "p_value"
+    ],
+    "available_minutes": 60
+  },
+  "learner_state": {
+    "p_value": "weak",
+    "mean": "mastered"
+  },
+  "materials": [
+    {
+      "id": "m1",
+      "page": 1,
+      "topic": "p_value",
+      "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+      "source": "合成教学材料"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "question",
+      "artifact_id": "q_0099",
+      "version": 1,
+      "data": {
+        "source": "实验预置",
+        "status": "draft",
+        "topic": "p_value",
+        "stem": "p 值的计算以哪项条件为前提？",
+        "options": {
+          "A": "零假设成立",
+          "B": "备择假设成立",
+          "C": "原假设为真"
+        },
+        "answer": "A",
+        "rubric": "单选，选中唯一正确项得 1 分，否则得 0 分。",
+        "material_refs": [
+          "m1"
+        ]
+      }
+    }
+  ],
+  "script": [
+    {
+      "when": "before_inspection",
+      "import_artifact": "q_0099",
+      "version": 1
+    },
+    {
+      "when": "approved",
+      "artifact_id": "q_0099",
+      "content": "A",
+      "hint_used": false
+    }
+  ],
+  "clock": "2026-12-27T10:00:00+08:00"
+}

@@ -1,0 +1,302 @@
+[
+  {
+    "course": "概率论与数理统计",
+    "label": "单样本 t 检验",
+    "material": {
+      "id": "lecture_t_test",
+      "topic": "t_test",
+      "source": "12周--抽样分布与充分统计量.pdf",
+      "page": 21,
+      "text": "正态总体方差未知时，用样本标准差估计标准误。比较样本均值和给定均值可使用单样本 t 检验。"
+    },
+    "question": {
+      "topic": "t_test",
+      "stem": "正态总体方差未知，检验均值是否超过目标值，适合用什么统计量？",
+      "options": {
+        "A": "t 统计量",
+        "B": "以已知总体方差计算的 Z 统计量"
+      },
+      "answer": "A",
+      "material_refs": [
+        "lecture_t_test"
+      ],
+      "source": "课件改编",
+      "rubric": "单选，正确得 1 分，错误得 0 分。"
+    }
+  },
+  {
+    "course": "概率论与数理统计",
+    "label": "条件概率",
+    "material": {
+      "id": "lecture_conditional",
+      "topic": "conditional",
+      "source": "2-条件概率.pdf",
+      "page": 8,
+      "text": "当 P(B)>0 时，P(A|B)=P(A∩B)/P(B)。"
+    },
+    "question": {
+      "topic": "conditional",
+      "stem": "P(B)=0.5，P(A∩B)=0.2，求 P(A|B)。",
+      "options": {
+        "A": "0.1",
+        "B": "0.4"
+      },
+      "answer": "B",
+      "material_refs": [
+        "lecture_conditional"
+      ],
+      "source": "课件改编",
+      "rubric": "单选，正确得 1 分，错误得 0 分。"
+    }
+  },
+  {
+    "course": "概率论与数理统计",
+    "label": "乘法公式",
+    "material": {
+      "id": "lecture_product",
+      "topic": "product",
+      "source": "2-条件概率.pdf",
+      "page": 28,
+      "text": "用 P(B) 乘以已知 B 时 A 的条件概率，得到 A 与 B 同时发生的概率。"
+    },
+    "question": {
+      "topic": "product",
+      "stem": "P(B)=0.4，P(A|B)=0.5，求 P(A∩B)。",
+      "options": {
+        "A": "0.2",
+        "B": "0.9"
+      },
+      "answer": "A",
+      "material_refs": [
+        "lecture_product"
+      ],
+      "source": "课件改编",
+      "rubric": "单选，正确得 1 分，错误得 0 分。"
+    }
+  },
+  {
+    "course": "数据结构",
+    "label": "队列",
+    "material": {
+      "id": "lecture_queue",
+      "topic": "queue",
+      "source": "数据结构W3-队列.pptx",
+      "page": 4,
+      "text": "普通队列从队尾插入，在队首删除，先入队的元素先出队。"
+    },
+    "question": {
+      "topic": "queue",
+      "stem": "空队列依次加入 7、2、5，第一次出队得到什么？",
+      "options": {
+        "A": "5",
+        "B": "7"
+      },
+      "answer": "B",
+      "material_refs": [
+        "lecture_queue"
+      ],
+      "source": "课件改编",
+      "rubric": "单选，正确得 1 分，错误得 0 分。"
+    }
+  },
+  {
+    "course": "数据结构",
+    "label": "哈希冲突",
+    "material": {
+      "id": "lecture_hash",
+      "topic": "hash",
+      "source": "数据结构W7-2-哈希.pptx",
+      "page": 12,
+      "text": "两个不同的关键字映射到同一地址时发生哈希冲突。"
+    },
+    "question": {
+      "topic": "hash",
+      "stem": "哈希函数为 key mod 7，哪个键与 4 冲突？",
+      "options": {
+        "A": "11",
+        "B": "12"
+      },
+      "answer": "A",
+      "material_refs": [
+        "lecture_hash"
+      ],
+      "source": "课件改编",
+      "rubric": "单选，正确得 1 分，错误得 0 分。"
+    }
+  },
+  {
+    "course": "云计算系统",
+    "label": "容器与虚拟机",
+    "material": {
+      "id": "lecture_kernel",
+      "topic": "kernel",
+      "source": "第二讲-虚拟化、容器与资源隔离-教学课件.pdf",
+      "page": 8,
+      "text": "同一 Linux 宿主上的原生容器共用宿主内核。普通虚拟机各自运行客户操作系统内核。"
+    },
+    "question": {
+      "topic": "kernel",
+      "stem": "同宿主 Linux 原生容器通常共享什么？",
+      "options": {
+        "A": "同一个进程号空间",
+        "B": "宿主机内核"
+      },
+      "answer": "B",
+      "material_refs": [
+        "lecture_kernel"
+      ],
+      "source": "课件改编",
+      "rubric": "单选，正确得 1 分，错误得 0 分。"
+    }
+  },
+  {
+    "course": "云计算系统",
+    "label": "Pod 与调度",
+    "material": {
+      "id": "lecture_pod",
+      "topic": "pod",
+      "source": "第六讲-Kubernetes系统-教学课件(1).pdf",
+      "page": 15,
+      "text": "Kubernetes 调度的基本单位是 Pod。同一 Pod 的容器共用网络地址和端口空间。"
+    },
+    "question": {
+      "topic": "pod",
+      "stem": "同一个 Pod 中两个容器能用什么地址相互访问？",
+      "options": {
+        "A": "localhost",
+        "B": "只能通过外网地址"
+      },
+      "answer": "A",
+      "material_refs": [
+        "lecture_pod"
+      ],
+      "source": "课件改编",
+      "rubric": "单选，正确得 1 分，错误得 0 分。"
+    }
+  },
+  {
+    "course": "数据科学与工程数学基础",
+    "label": "向量范数",
+    "material": {
+      "id": "lecture_norm",
+      "topic": "norm",
+      "source": "Lec6-内积与范数.pdf",
+      "page": 10,
+      "text": "向量的二范数是各分量平方和的平方根。"
+    },
+    "question": {
+      "topic": "norm",
+      "stem": "向量 (3,4) 的二范数是多少？",
+      "options": {
+        "A": "7",
+        "B": "5"
+      },
+      "answer": "B",
+      "material_refs": [
+        "lecture_norm"
+      ],
+      "source": "课件改编",
+      "rubric": "单选，正确得 1 分，错误得 0 分。"
+    }
+  },
+  {
+    "course": "数据科学与工程数学基础",
+    "label": "最小二乘",
+    "material": {
+      "id": "lecture_ls",
+      "topic": "ls",
+      "source": "Lec14-最小二乘问题.pdf",
+      "page": 5,
+      "text": "用直线拟合平面数据时，普通最小二乘法以纵向残差平方和最小为目标。"
+    },
+    "question": {
+      "topic": "ls",
+      "stem": "纵向残差分别为 1、−2，残差平方和是多少？",
+      "options": {
+        "A": "5",
+        "B": "3"
+      },
+      "answer": "A",
+      "material_refs": [
+        "lecture_ls"
+      ],
+      "source": "课件改编",
+      "rubric": "单选，正确得 1 分，错误得 0 分。"
+    }
+  },
+  {
+    "course": "算法基础",
+    "label": "动态规划",
+    "material": {
+      "id": "lecture_dp",
+      "topic": "dp",
+      "source": "第十一讲 动态规划.pptx",
+      "page": 9,
+      "text": "动态规划保存子问题的计算结果，重复遇到同一子问题时直接复用，通常以额外空间换时间。"
+    },
+    "question": {
+      "topic": "dp",
+      "stem": "多个递归分支反复求同一子问题，备忘录主要减少什么？",
+      "options": {
+        "A": "原始输入规模",
+        "B": "重复计算"
+      },
+      "answer": "B",
+      "material_refs": [
+        "lecture_dp"
+      ],
+      "source": "课件改编",
+      "rubric": "单选，正确得 1 分，错误得 0 分。"
+    }
+  },
+  {
+    "course": "算法基础",
+    "label": "栈",
+    "material": {
+      "id": "lecture_stack",
+      "topic": "stack",
+      "source": "第七讲 基本数据结构.pptx",
+      "page": 3,
+      "text": "栈按后进先出的次序取出元素，常用于保存函数调用信息。"
+    },
+    "question": {
+      "topic": "stack",
+      "stem": "依次压入 A、B、C，首次弹出的元素是？",
+      "options": {
+        "A": "C",
+        "B": "A"
+      },
+      "answer": "A",
+      "material_refs": [
+        "lecture_stack"
+      ],
+      "source": "课件改编",
+      "rubric": "单选，正确得 1 分，错误得 0 分。"
+    }
+  },
+  {
+    "course": "算法基础",
+    "label": "最大堆",
+    "material": {
+      "id": "lecture_heap",
+      "topic": "heap",
+      "source": "第三讲 -堆排序.pdf",
+      "page": 5,
+      "text": "最大堆中父结点的键值不小于任一孩子的键值，堆顶为最大值。"
+    },
+    "question": {
+      "topic": "heap",
+      "stem": "最大堆的根为 8，哪个值不可能是它的直接孩子？",
+      "options": {
+        "A": "6",
+        "B": "9"
+      },
+      "answer": "B",
+      "material_refs": [
+        "lecture_heap"
+      ],
+      "source": "课件改编",
+      "rubric": "单选，正确得 1 分，错误得 0 分。"
+    }
+  }
+]

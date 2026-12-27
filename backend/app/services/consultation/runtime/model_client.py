@@ -41,6 +41,7 @@ class ChatCompletionClient:
             async with httpx.AsyncClient(timeout=self._timeout, transport=self._transport) as client:
                 response = await client.post(self._url, headers=headers, json={
                     "model": self._model,
+                    **({"max_tokens": request.max_tokens} if request.max_tokens else {}),
                     "messages": [{"role": "user", "content": request.prompt}],
                     "response_format": {"type": "json_object"},
                 })

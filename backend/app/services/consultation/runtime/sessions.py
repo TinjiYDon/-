@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db import session_scope
 from app.models.consultation_session import ConsultationEventRow, ConsultationSessionRow
 from app.schemas.consultation.contracts import CaseInput
+from app.schemas.consultation.phase2_http import ScenarioEvent, ScenarioSummary
 from app.schemas.consultation.session import (
     ConsultationAccepted,
     ConsultationChallenge,
@@ -49,6 +50,8 @@ async def create_session(
     course_id: str, user_id: str, body: ConsultationCreate, case: CaseInput, *, mode: str = "demo"
 ) -> ConsultationCreated:
     snapshot = {**case.model_dump(mode="json"), "execution_mode": mode}
+    if getattr(body, "strategy", "dynamic") == "round_robin":
+        snapshot["strategy"] = "round_robin"
     async with session_scope() as db:
         row = ConsultationSessionRow(
             session_id=uuid4().hex,
@@ -114,29 +117,34 @@ async def append_challenge(
 
 def case_from_snapshot(snapshot: dict) -> CaseInput:
     return CaseInput.model_validate({
-        key: value for key, value in snapshot.items() if key != "execution_mode"
+        key: value for key, value in snapshot.items() if key not in ("execution_mode", "strategy")
     })
 
 
 async def list_events(
     session_id: str, user_id: str, after: int
-) -> list[ConsultationEvent] | None:
+) -> list[ConsultationEvent | ScenarioEvent] | None:
     async with session_scope() as db:
-        if await get_owned_session(db, session_id, user_id) is None:
+        row = await get_owned_session(db, session_id, user_id)
+        if row is None:
             return None
         events = await db.scalars(
             select(ConsultationEventRow)
             .where(ConsultationEventRow.session_id == session_id, ConsultationEventRow.seq > after)
             .order_by(ConsultationEventRow.seq)
         )
-        return [ConsultationEvent.model_validate(event, from_attributes=True) for event in events]
+        schema = ScenarioEvent if row.case_id != "c4" or row.initial_snapshot.get("strategy") else ConsultationEvent
+        return [schema.model_validate(event, from_attributes=True) for event in events]
 
 
-async def get_summary(session_id: str, user_id: str) -> ConsultationSummary | None:
+async def get_summary(session_id: str, user_id: str) -> ConsultationSummary | ScenarioSummary | None:
     async with session_scope() as db:
         row = await get_owned_session(db, session_id, user_id)
         if row is None:
             return None
+        if row.case_id != "c4":
+            from .scenario import public_summary
+            return public_summary(row)
         return ConsultationSummary(
             **(row.summary or {}), session_id=session_id, status=row.status,
             initial_state=row.initial_snapshot,

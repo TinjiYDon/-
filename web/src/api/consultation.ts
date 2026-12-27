@@ -49,10 +49,10 @@ export interface ReviewEvent {
 
 const sessionPath = (id: string) => `/consultations/${encodeURIComponent(id)}`;
 
-export function createConsultation(course: string, variant: Variant) {
+export function createConsultation(course: string, variant: Variant, strategy = "dynamic") {
   return requestApi<Consultation>(`/courses/${encodeURIComponent(course)}/consultations`, {
     method: "POST",
-    body: JSON.stringify({ case_id: "c4", variant, mode: "review", goal: "复核判分依据" }),
+    body: JSON.stringify({ case_id: "c4", variant, strategy, mode: "review", goal: "复核判分依据" }),
   });
 }
 
@@ -70,3 +70,35 @@ export function getEvents(id: string, after: number, signal?: AbortSignal) {
 export function getSummary(id: string, signal?: AbortSignal) {
   return requestApi<Summary>(`${sessionPath(id)}/summary`, { signal });
 }
+export interface StudyPlan {
+  constraint_version: number;
+  items: { task_id: string; topic: string; minutes: number }[];
+  retained_refs: string[];
+  cancelled_refs: string[];
+  redo_refs: string[];
+  reason: string;
+}
+export interface GroupState {
+  status: Status | "waiting" | "paused";
+  strategy: string;
+  plan: StudyPlan;
+  usage: {calls:number; input_tokens:number|null; output_tokens:number|null; source:string};
+  outcome: string;
+  unresolved: string[];
+  evidence_refs: string[];
+}
+export interface GroupEvent extends Omit<ReviewEvent, "kind" | "payload"> {
+  kind: string;
+  payload: Partial<StudyPlan> & {stem?:string; artifact?:{artifact_id:string;version:number}; role?:string};
+}
+export const groupApi = {
+  start: (course:string, body:object) =>
+    requestApi<{session_id:string}>(`/courses/${encodeURIComponent(course)}/consultations`,
+      {method:"POST", body:JSON.stringify(body)}),
+  send: (id:string, body:object) =>
+    requestApi<{seq:number}>(`${sessionPath(id)}/events`, {method:"POST",body:JSON.stringify(body)}),
+  summary: (id:string, signal:AbortSignal) =>
+    requestApi<GroupState>(`${sessionPath(id)}/summary`, {signal}),
+  events: (id:string, after:number, signal:AbortSignal) =>
+    requestApi<GroupEvent[]>(`${sessionPath(id)}/events?after=${after}`, {signal}),
+};

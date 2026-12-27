@@ -1,0 +1,268 @@
+{
+  "scenario": {
+    "case_id": "c2",
+    "goal": "复习假设检验",
+    "constraints": {
+      "scope": [
+        "p_value",
+        "errors"
+      ],
+      "available_minutes": 60
+    },
+    "learner_state": {
+      "p_value": "weak"
+    },
+    "materials": [
+      {
+        "id": "m1",
+        "page": 1,
+        "text": "合成讲义"
+      }
+    ],
+    "artifacts": [],
+    "script": [
+      {
+        "when": "plan_created",
+        "event": {
+          "request_id": "c2-change-01",
+          "kind": "change_constraints",
+          "content": "明天考，剩 30 分钟，只复习 p 值",
+          "payload": {
+            "exam_date": "2026-12-28",
+            "available_minutes": 30,
+            "scope": [
+              "p_value"
+            ]
+          }
+        }
+      }
+    ],
+    "clock": "2026-12-27T10:00:00+08:00"
+  },
+  "create": {
+    "case_id": "c3",
+    "mode": "review",
+    "goal": "复习假设检验",
+    "constraints": {
+      "scope": [
+        "p_value",
+        "errors"
+      ],
+      "available_minutes": 60
+    },
+    "strategy": "dynamic",
+    "imports": [
+      {
+        "artifact_id": "q_0099",
+        "version": 1,
+        "run_id": "run1"
+      }
+    ]
+  },
+  "change": {
+    "request_id": "c2-change-01",
+    "kind": "change_constraints",
+    "content": "明天考，剩 30 分钟，只复习 p 值",
+    "payload": {
+      "exam_date": "2026-12-28",
+      "available_minutes": 30,
+      "scope": [
+        "p_value"
+      ]
+    }
+  },
+  "plans": [
+    {
+      "constraint_version": 1,
+      "constraints": {
+        "scope": [
+          "p_value",
+          "errors"
+        ],
+        "available_minutes": 60
+      },
+      "items": [
+        {
+          "task_id": "t1",
+          "topic": "p_value",
+          "minutes": 30
+        },
+        {
+          "task_id": "t2",
+          "topic": "errors",
+          "minutes": 30
+        }
+      ],
+      "trigger_refs": [
+        "goal"
+      ],
+      "retained_refs": [],
+      "cancelled_refs": [],
+      "redo_refs": [],
+      "reason": "覆盖两个复习目标"
+    },
+    {
+      "constraint_version": 2,
+      "constraints": {
+        "exam_date": "2026-12-28",
+        "available_minutes": 30,
+        "scope": [
+          "p_value"
+        ]
+      },
+      "items": [
+        {
+          "task_id": "t1",
+          "topic": "p_value",
+          "minutes": 30
+        }
+      ],
+      "trigger_refs": [
+        "c2-change-01"
+      ],
+      "retained_refs": [
+        "t1",
+        "att1"
+      ],
+      "cancelled_refs": [
+        "t2"
+      ],
+      "redo_refs": [],
+      "reason": "只复习 p 值，保留已有作答"
+    }
+  ],
+  "exchanges": [
+    {
+      "task": {
+        "task_id": "check0",
+        "session_id": "s0",
+        "constraint_version": 1,
+        "input": {
+          "action": "inspect",
+          "params": {
+            "artifact": {
+              "artifact_id": "q_0099",
+              "version": 2
+            }
+          }
+        },
+        "refs": [
+          "q_0099"
+        ]
+      },
+      "result": {
+        "task_id": "check0",
+        "role": "inspector",
+        "status": "ok",
+        "message": "修订版仅 A 正确",
+        "payload": {
+          "action": "inspect",
+          "artifact": {
+            "artifact_id": "q_0099",
+            "version": 2
+          },
+          "verdict": "approve",
+          "suggestion": "发放"
+        },
+        "artifact_refs": [
+          "q_0099"
+        ],
+        "claim_refs": [
+          "claim0"
+        ],
+        "evidence_refs": [
+          "v2.A",
+          "m1.page1"
+        ],
+        "usage_refs": []
+      }
+    },
+    {
+      "task": {
+        "task_id": "check1",
+        "session_id": "s1",
+        "constraint_version": 1,
+        "input": {
+          "action": "inspect",
+          "params": {
+            "artifact": {
+              "artifact_id": "q_0099",
+              "version": 1
+            }
+          }
+        },
+        "refs": [
+          "q_0099"
+        ]
+      },
+      "result": {
+        "task_id": "check1",
+        "role": "inspector",
+        "status": "ok",
+        "message": "A、C 均正确",
+        "payload": {
+          "action": "inspect",
+          "artifact": {
+            "artifact_id": "q_0099",
+            "version": 1
+          },
+          "verdict": "reject",
+          "suggestion": "修订 C"
+        },
+        "artifact_refs": [
+          "q_0099"
+        ],
+        "claim_refs": [
+          "claim1"
+        ],
+        "evidence_refs": [
+          "v1.A",
+          "v1.C"
+        ],
+        "usage_refs": []
+      }
+    },
+    {
+      "task": {
+        "task_id": "check2",
+        "session_id": "s2",
+        "constraint_version": 1,
+        "input": {
+          "action": "inspect",
+          "params": {
+            "artifact": {
+              "artifact_id": "q_0099",
+              "version": 1
+            }
+          }
+        },
+        "refs": [
+          "q_0099"
+        ]
+      },
+      "result": {
+        "task_id": "check2",
+        "role": "inspector",
+        "status": "blocked",
+        "message": "缺少讲义原文",
+        "payload": {
+          "action": "inspect",
+          "artifact": {
+            "artifact_id": "q_0099",
+            "version": 1
+          },
+          "verdict": "pending",
+          "suggestion": "补充讲义"
+        },
+        "artifact_refs": [
+          "q_0099"
+        ],
+        "claim_refs": [
+          "claim2"
+        ],
+        "evidence_refs": [],
+        "usage_refs": []
+      }
+    }
+  ]
+}

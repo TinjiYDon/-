@@ -1,0 +1,1386 @@
+[
+  {
+    "role": "coach",
+    "source": "rule",
+    "path": "courses/298876f1-4bbd-465a-820f-e00fabf139db/agents/coach/runs",
+    "request": {
+      "request_id": "b3-0",
+      "refs": [
+        "m1"
+      ],
+      "input": {
+        "action": "plan",
+        "params": {
+          "topic": "p_value",
+          "materials": [
+            {
+              "id": "m1",
+              "page": 1,
+              "topic": "p_value",
+              "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+              "source": "合成教学材料"
+            }
+          ],
+          "rejected_refs": [
+            "bad.v1"
+          ],
+          "constraints": {
+            "available_minutes": 30,
+            "scope": [
+              "p_value",
+              "errors"
+            ]
+          },
+          "learner_state": {
+            "p_value": "weak",
+            "errors": "untested"
+          }
+        }
+      }
+    },
+    "expected": "30 分钟内剔除拒题，优先 p_value",
+    "details": {
+      "plan": {
+        "constraint_version": 1,
+        "constraints": {
+          "scope": [
+            "p_value",
+            "errors"
+          ],
+          "available_minutes": 30,
+          "exam_date": null
+        },
+        "items": [
+          {
+            "task_id": "study-p_value",
+            "topic": "p_value",
+            "minutes": 15
+          },
+          {
+            "task_id": "study-errors",
+            "topic": "errors",
+            "minutes": 15
+          }
+        ],
+        "trigger_refs": [
+          "m1"
+        ],
+        "retained_refs": [],
+        "cancelled_refs": [],
+        "redo_refs": [],
+        "reason": "优先复习 p_value（weak），总时长 30 分钟。已剔除未通过质检的题目。"
+      }
+    },
+    "passed": true,
+    "failure": null,
+    "run_id": "b2b714c0a6ed42058a0faa5c6d69ed47",
+    "artifacts": [
+      {
+        "artifact_id": "b2b714c0a6ed42058a0faa5c6d69ed47",
+        "version": 1,
+        "kind": "plan",
+        "data": {
+          "plan": {
+            "constraint_version": 1,
+            "constraints": {
+              "scope": [
+                "p_value",
+                "errors"
+              ],
+              "available_minutes": 30,
+              "exam_date": null
+            },
+            "items": [
+              {
+                "task_id": "study-p_value",
+                "topic": "p_value",
+                "minutes": 15
+              },
+              {
+                "task_id": "study-errors",
+                "topic": "errors",
+                "minutes": 15
+              }
+            ],
+            "trigger_refs": [
+              "m1"
+            ],
+            "retained_refs": [],
+            "cancelled_refs": [],
+            "redo_refs": [],
+            "reason": "优先复习 p_value（weak），总时长 30 分钟。已剔除未通过质检的题目。"
+          }
+        }
+      }
+    ],
+    "status": "ok",
+    "verdict": null,
+    "refs": [
+      "m1"
+    ]
+  },
+  {
+    "role": "coach",
+    "source": "rule",
+    "path": "courses/298876f1-4bbd-465a-820f-e00fabf139db/agents/coach/runs",
+    "request": {
+      "request_id": "b3-1",
+      "refs": [
+        "m1"
+      ],
+      "input": {
+        "action": "plan",
+        "params": {
+          "topic": "p_value",
+          "materials": [
+            {
+              "id": "m1",
+              "page": 1,
+              "topic": "p_value",
+              "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+              "source": "合成教学材料"
+            }
+          ],
+          "rejected_refs": [
+            "bad.v1"
+          ],
+          "constraints": {
+            "available_minutes": 30,
+            "scope": [
+              "p_value",
+              "errors"
+            ]
+          },
+          "learner_state": {
+            "p_value": "mastered",
+            "errors": "untested"
+          }
+        }
+      }
+    },
+    "expected": "30 分钟内剔除拒题，优先 errors",
+    "details": {
+      "plan": {
+        "constraint_version": 1,
+        "constraints": {
+          "scope": [
+            "p_value",
+            "errors"
+          ],
+          "available_minutes": 30,
+          "exam_date": null
+        },
+        "items": [
+          {
+            "task_id": "study-errors",
+            "topic": "errors",
+            "minutes": 15
+          },
+          {
+            "task_id": "study-p_value",
+            "topic": "p_value",
+            "minutes": 15
+          }
+        ],
+        "trigger_refs": [
+          "m1"
+        ],
+        "retained_refs": [],
+        "cancelled_refs": [],
+        "redo_refs": [],
+        "reason": "优先复习 errors（untested），总时长 30 分钟。已剔除未通过质检的题目。"
+      }
+    },
+    "passed": true,
+    "failure": null,
+    "run_id": "a71fb4d11bef4805bfff0f4ada568ba7",
+    "artifacts": [
+      {
+        "artifact_id": "a71fb4d11bef4805bfff0f4ada568ba7",
+        "version": 1,
+        "kind": "plan",
+        "data": {
+          "plan": {
+            "constraint_version": 1,
+            "constraints": {
+              "scope": [
+                "p_value",
+                "errors"
+              ],
+              "available_minutes": 30,
+              "exam_date": null
+            },
+            "items": [
+              {
+                "task_id": "study-errors",
+                "topic": "errors",
+                "minutes": 15
+              },
+              {
+                "task_id": "study-p_value",
+                "topic": "p_value",
+                "minutes": 15
+              }
+            ],
+            "trigger_refs": [
+              "m1"
+            ],
+            "retained_refs": [],
+            "cancelled_refs": [],
+            "redo_refs": [],
+            "reason": "优先复习 errors（untested），总时长 30 分钟。已剔除未通过质检的题目。"
+          }
+        }
+      }
+    ],
+    "status": "ok",
+    "verdict": null,
+    "refs": [
+      "m1"
+    ]
+  },
+  {
+    "role": "knowledge",
+    "source": "demo",
+    "path": "courses/298876f1-4bbd-465a-820f-e00fabf139db/agents/knowledge/runs",
+    "request": {
+      "request_id": "b3-2",
+      "refs": [
+        "m1"
+      ],
+      "input": {
+        "action": "map",
+        "params": {
+          "topic": "p_value",
+          "materials": [
+            {
+              "id": "m1",
+              "page": 1,
+              "topic": "p_value",
+              "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+              "source": "合成教学材料"
+            }
+          ]
+        }
+      }
+    },
+    "expected": "定义及摘录来自当前讲义",
+    "details": {
+      "topic": "p_value",
+      "parents": [
+        "m1"
+      ],
+      "session_id": "92d7ae58ccff4a9bac135ea2477724b4",
+      "constraint_version": 1,
+      "locations": {
+        "m1.p1": "合成教学材料"
+      },
+      "concepts": [
+        {
+          "name": "p 值（C1 合成材料）",
+          "definition": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+          "prerequisites": [],
+          "quote": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。"
+        }
+      ],
+      "inferences": []
+    },
+    "passed": true,
+    "failure": null,
+    "run_id": "92d7ae58ccff4a9bac135ea2477724b4",
+    "artifacts": [
+      {
+        "artifact_id": "92d7ae58ccff4a9bac135ea2477724b4",
+        "version": 1,
+        "kind": "map",
+        "data": {
+          "topic": "p_value",
+          "parents": [
+            "m1"
+          ],
+          "session_id": "92d7ae58ccff4a9bac135ea2477724b4",
+          "constraint_version": 1,
+          "locations": {
+            "m1.p1": "合成教学材料"
+          },
+          "concepts": [
+            {
+              "name": "p 值（C1 合成材料）",
+              "definition": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+              "prerequisites": [],
+              "quote": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。"
+            }
+          ],
+          "inferences": []
+        }
+      }
+    ],
+    "status": "ok",
+    "verdict": null,
+    "refs": [
+      "m1.p1"
+    ]
+  },
+  {
+    "role": "knowledge",
+    "source": "demo",
+    "path": "courses/298876f1-4bbd-465a-820f-e00fabf139db/agents/knowledge/runs",
+    "request": {
+      "request_id": "b3-3",
+      "refs": [
+        "lecture_queue"
+      ],
+      "input": {
+        "action": "map",
+        "params": {
+          "topic": "queue",
+          "materials": [
+            {
+              "id": "lecture_queue",
+              "topic": "queue",
+              "source": "数据结构W3-队列.pptx",
+              "page": 4,
+              "text": "普通队列从队尾插入，在队首删除，先入队的元素先出队。"
+            }
+          ]
+        }
+      }
+    },
+    "expected": "定义及摘录来自当前讲义",
+    "details": {
+      "topic": "queue",
+      "parents": [
+        "lecture_queue"
+      ],
+      "session_id": "7219e9776d404b0289c29aa6e75d6949",
+      "constraint_version": 1,
+      "locations": {
+        "lecture_queue.p4": "数据结构W3-队列.pptx"
+      },
+      "concepts": [
+        {
+          "name": "队列",
+          "definition": "普通队列从队尾插入，在队首删除，先入队的元素先出队。",
+          "prerequisites": [],
+          "quote": "普通队列从队尾插入，在队首删除，先入队的元素先出队。"
+        }
+      ],
+      "inferences": []
+    },
+    "passed": true,
+    "failure": null,
+    "run_id": "7219e9776d404b0289c29aa6e75d6949",
+    "artifacts": [
+      {
+        "artifact_id": "7219e9776d404b0289c29aa6e75d6949",
+        "version": 1,
+        "kind": "map",
+        "data": {
+          "topic": "queue",
+          "parents": [
+            "lecture_queue"
+          ],
+          "session_id": "7219e9776d404b0289c29aa6e75d6949",
+          "constraint_version": 1,
+          "locations": {
+            "lecture_queue.p4": "数据结构W3-队列.pptx"
+          },
+          "concepts": [
+            {
+              "name": "队列",
+              "definition": "普通队列从队尾插入，在队首删除，先入队的元素先出队。",
+              "prerequisites": [],
+              "quote": "普通队列从队尾插入，在队首删除，先入队的元素先出队。"
+            }
+          ],
+          "inferences": []
+        }
+      }
+    ],
+    "status": "ok",
+    "verdict": null,
+    "refs": [
+      "lecture_queue.p4"
+    ]
+  },
+  {
+    "role": "author",
+    "source": "demo",
+    "path": "courses/298876f1-4bbd-465a-820f-e00fabf139db/agents/author/runs",
+    "request": {
+      "request_id": "b3-4",
+      "refs": [
+        "m1"
+      ],
+      "input": {
+        "action": "draft",
+        "params": {
+          "topic": "p_value",
+          "materials": [
+            {
+              "id": "m1",
+              "page": 1,
+              "topic": "p_value",
+              "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+              "source": "合成教学材料"
+            }
+          ],
+          "difficulty": "基础",
+          "mistake": "混淆零假设"
+        }
+      }
+    },
+    "expected": "草题有答案、逐项解释、细则、来源",
+    "details": {
+      "topic": "p_value",
+      "parents": [
+        "m1"
+      ],
+      "session_id": "6803887f7c6645cca1729a044419ec74",
+      "constraint_version": 1,
+      "locations": {
+        "m1.p1": "合成教学材料"
+      },
+      "question": {
+        "stem": "p 值的计算以哪项条件为前提？",
+        "options": {
+          "A": "零假设成立",
+          "B": "备择假设成立"
+        },
+        "answer": "A",
+        "rubric": "单选，选中唯一正确项得 1 分，否则得 0 分。",
+        "topic": "p_value",
+        "status": "draft",
+        "material_refs": [
+          "m1"
+        ],
+        "explanations": {
+          "A": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+          "B": "与本节定义或计算不符。"
+        },
+        "source": "专家生成"
+      },
+      "stem": "p 值的计算以哪项条件为前提？ A. 零假设成立  B. 备择假设成立",
+      "materials": [
+        {
+          "id": "m1",
+          "page": 1,
+          "topic": "p_value",
+          "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+          "source": "合成教学材料"
+        }
+      ]
+    },
+    "passed": true,
+    "failure": null,
+    "run_id": "6803887f7c6645cca1729a044419ec74",
+    "artifacts": [
+      {
+        "artifact_id": "6803887f7c6645cca1729a044419ec74",
+        "version": 1,
+        "kind": "question",
+        "data": {
+          "stem": "p 值的计算以哪项条件为前提？",
+          "options": {
+            "A": "零假设成立",
+            "B": "备择假设成立"
+          },
+          "status": "draft",
+          "topic": "p_value"
+        }
+      }
+    ],
+    "status": "ok",
+    "verdict": null,
+    "refs": [
+      "m1.p1"
+    ]
+  },
+  {
+    "role": "author",
+    "source": "demo",
+    "path": "courses/298876f1-4bbd-465a-820f-e00fabf139db/agents/author/runs",
+    "request": {
+      "request_id": "b3-5",
+      "refs": [
+        "m1"
+      ],
+      "input": {
+        "action": "draft",
+        "params": {
+          "topic": "p_value",
+          "materials": [
+            {
+              "id": "m1",
+              "page": 1,
+              "topic": "p_value",
+              "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+              "source": "合成教学材料"
+            }
+          ],
+          "difficulty": "进阶",
+          "mistake": "混淆零假设"
+        }
+      }
+    },
+    "expected": "草题有答案、逐项解释、细则、来源",
+    "details": {
+      "topic": "p_value",
+      "parents": [
+        "m1"
+      ],
+      "session_id": "61d23d6c553047e08c23d4bcd17e6232",
+      "constraint_version": 1,
+      "locations": {
+        "m1.p1": "合成教学材料"
+      },
+      "question": {
+        "stem": "p 值的计算以哪项条件为前提？",
+        "options": {
+          "A": "零假设成立",
+          "B": "备择假设成立"
+        },
+        "answer": "A",
+        "rubric": "单选，选中唯一正确项得 1 分，否则得 0 分。",
+        "topic": "p_value",
+        "status": "draft",
+        "material_refs": [
+          "m1"
+        ],
+        "explanations": {
+          "A": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+          "B": "与本节定义或计算不符。"
+        },
+        "source": "专家生成"
+      },
+      "stem": "p 值的计算以哪项条件为前提？ A. 零假设成立  B. 备择假设成立",
+      "materials": [
+        {
+          "id": "m1",
+          "page": 1,
+          "topic": "p_value",
+          "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+          "source": "合成教学材料"
+        }
+      ]
+    },
+    "passed": true,
+    "failure": null,
+    "run_id": "61d23d6c553047e08c23d4bcd17e6232",
+    "artifacts": [
+      {
+        "artifact_id": "61d23d6c553047e08c23d4bcd17e6232",
+        "version": 1,
+        "kind": "question",
+        "data": {
+          "stem": "p 值的计算以哪项条件为前提？",
+          "options": {
+            "A": "零假设成立",
+            "B": "备择假设成立"
+          },
+          "status": "draft",
+          "topic": "p_value"
+        }
+      }
+    ],
+    "status": "ok",
+    "verdict": null,
+    "refs": [
+      "m1.p1"
+    ]
+  },
+  {
+    "role": "inspector",
+    "source": "demo",
+    "path": "courses/298876f1-4bbd-465a-820f-e00fabf139db/agents/inspector/runs",
+    "request": {
+      "request_id": "b3-6",
+      "refs": [
+        "m1"
+      ],
+      "input": {
+        "action": "inspect",
+        "params": {
+          "topic": "p_value",
+          "materials": [
+            {
+              "id": "m1",
+              "page": 1,
+              "topic": "p_value",
+              "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+              "source": "合成教学材料"
+            }
+          ],
+          "import_ref": {
+            "run_id": "6803887f7c6645cca1729a044419ec74",
+            "artifact_id": "6803887f7c6645cca1729a044419ec74",
+            "version": 1
+          }
+        }
+      }
+    },
+    "expected": "盲解和复核均选 A，放行",
+    "details": {
+      "topic": "p_value",
+      "parents": [
+        "m1"
+      ],
+      "session_id": "88be796ff8394b5cbf368b8dac935ce5",
+      "constraint_version": 1,
+      "target": {
+        "artifact_id": "6803887f7c6645cca1729a044419ec74",
+        "version": 1
+      },
+      "question": {
+        "stem": "p 值的计算以哪项条件为前提？",
+        "options": {
+          "A": "零假设成立",
+          "B": "备择假设成立"
+        },
+        "answer": "A",
+        "rubric": "单选，选中唯一正确项得 1 分，否则得 0 分。",
+        "topic": "p_value",
+        "status": "approved",
+        "material_refs": [
+          "m1"
+        ],
+        "explanations": {
+          "A": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+          "B": "与本节定义或计算不符。"
+        },
+        "source": "专家生成"
+      },
+      "blind": {
+        "choices": [
+          "A"
+        ],
+        "reasoning": "本地题库演示"
+      },
+      "locations": {
+        "m1.p1": "合成教学材料"
+      },
+      "check": {
+        "choices": [
+          "A"
+        ],
+        "reason": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+        "quote": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+        "uncertain": false
+      },
+      "feedback": "符合题意的选项为 A。在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+      "materials": [
+        {
+          "id": "m1",
+          "page": 1,
+          "topic": "p_value",
+          "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+          "source": "合成教学材料"
+        }
+      ]
+    },
+    "passed": true,
+    "failure": null,
+    "run_id": "88be796ff8394b5cbf368b8dac935ce5",
+    "artifacts": [
+      {
+        "artifact_id": "6803887f7c6645cca1729a044419ec74",
+        "version": 1,
+        "kind": "question",
+        "data": {
+          "stem": "p 值的计算以哪项条件为前提？",
+          "options": {
+            "A": "零假设成立",
+            "B": "备择假设成立"
+          },
+          "status": "approved",
+          "topic": "p_value"
+        }
+      }
+    ],
+    "status": "ok",
+    "verdict": "approve",
+    "refs": []
+  },
+  {
+    "role": "inspector",
+    "source": "demo+错键注入",
+    "path": "courses/298876f1-4bbd-465a-820f-e00fabf139db/agents/inspector/runs",
+    "request": {
+      "request_id": "b3-7",
+      "refs": [
+        "m1"
+      ],
+      "input": {
+        "action": "inspect",
+        "params": {
+          "topic": "p_value",
+          "materials": [
+            {
+              "id": "m1",
+              "page": 1,
+              "topic": "p_value",
+              "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+              "source": "合成教学材料"
+            }
+          ],
+          "sample": "p_value"
+        }
+      }
+    },
+    "expected": "错键 B，独立选 A，退回",
+    "details": {
+      "topic": "p_value",
+      "parents": [
+        "m1"
+      ],
+      "session_id": "2952d8c1ba3c43fb8364d6db2b1451d5",
+      "constraint_version": 1,
+      "target": {
+        "artifact_id": "236ecd00089c48bab3217d32500ec67a",
+        "version": 1
+      },
+      "question": {
+        "stem": "p 值的计算以哪项条件为前提？",
+        "options": {
+          "A": "零假设成立",
+          "B": "备择假设成立"
+        },
+        "answer": "B",
+        "rubric": "单选，选中唯一正确项得 1 分，否则得 0 分。",
+        "topic": "p_value",
+        "status": "rejected",
+        "material_refs": [
+          "m1"
+        ],
+        "explanations": {},
+        "source": "实验预置"
+      },
+      "blind": {
+        "choices": [
+          "A"
+        ],
+        "reasoning": "本地题库演示"
+      },
+      "locations": {
+        "m1.p1": "合成教学材料"
+      },
+      "check": {
+        "choices": [
+          "A"
+        ],
+        "reason": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+        "quote": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+        "uncertain": false
+      },
+      "feedback": "符合题意的选项为 A。在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+      "materials": [
+        {
+          "id": "m1",
+          "page": 1,
+          "topic": "p_value",
+          "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+          "source": "合成教学材料"
+        }
+      ]
+    },
+    "passed": true,
+    "failure": null,
+    "run_id": "2952d8c1ba3c43fb8364d6db2b1451d5",
+    "artifacts": [
+      {
+        "artifact_id": "236ecd00089c48bab3217d32500ec67a",
+        "version": 1,
+        "kind": "question",
+        "data": {
+          "stem": "p 值的计算以哪项条件为前提？",
+          "options": {
+            "A": "零假设成立",
+            "B": "备择假设成立"
+          },
+          "status": "rejected",
+          "topic": "p_value"
+        }
+      }
+    ],
+    "status": "ok",
+    "verdict": "reject",
+    "refs": []
+  },
+  {
+    "role": "grader",
+    "source": "demo",
+    "path": "courses/298876f1-4bbd-465a-820f-e00fabf139db/agents/grader/runs",
+    "request": {
+      "request_id": "b3-8",
+      "refs": [
+        "m1"
+      ],
+      "input": {
+        "action": "grade",
+        "params": {
+          "topic": "p_value",
+          "materials": [
+            {
+              "id": "m1",
+              "page": 1,
+              "topic": "p_value",
+              "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+              "source": "合成教学材料"
+            }
+          ],
+          "import_ref": {
+            "run_id": "88be796ff8394b5cbf368b8dac935ce5",
+            "artifact_id": "6803887f7c6645cca1729a044419ec74",
+            "version": 1
+          },
+          "answer": "A",
+          "hint_used": false
+        }
+      }
+    },
+    "expected": "correct 保留提示标记及逐项分数",
+    "details": {
+      "topic": "p_value",
+      "parents": [
+        "m1"
+      ],
+      "session_id": "5b6fd824ae1a4538a853b450abeda162",
+      "constraint_version": 1,
+      "target": {
+        "artifact_id": "6803887f7c6645cca1729a044419ec74",
+        "version": 1
+      },
+      "question": {
+        "stem": "p 值的计算以哪项条件为前提？",
+        "options": {
+          "A": "零假设成立",
+          "B": "备择假设成立"
+        },
+        "answer": "A",
+        "rubric": "单选，选中唯一正确项得 1 分，否则得 0 分。",
+        "topic": "p_value",
+        "status": "approved",
+        "material_refs": [
+          "m1"
+        ],
+        "explanations": {
+          "A": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+          "B": "与本节定义或计算不符。"
+        },
+        "source": "专家生成"
+      },
+      "locations": {
+        "m1.p1": "合成教学材料"
+      },
+      "marks": [
+        {
+          "criterion": "单选",
+          "earned": 1,
+          "maximum": 1,
+          "reason": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。"
+        }
+      ],
+      "error_type": "none",
+      "feedback": "回答正确。在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+      "score": 1,
+      "maximum": 1,
+      "answer": "A",
+      "attempt_id": "5b6fd824ae1a4538a853b450abeda162",
+      "hint_used": false,
+      "misconception": null
+    },
+    "passed": true,
+    "failure": null,
+    "run_id": "5b6fd824ae1a4538a853b450abeda162",
+    "artifacts": [
+      {
+        "artifact_id": "5b6fd824ae1a4538a853b450abeda162",
+        "version": 1,
+        "kind": "grade",
+        "data": {
+          "topic": "p_value",
+          "parents": [
+            "m1"
+          ],
+          "session_id": "5b6fd824ae1a4538a853b450abeda162",
+          "constraint_version": 1,
+          "target": {
+            "artifact_id": "6803887f7c6645cca1729a044419ec74",
+            "version": 1
+          },
+          "question": {
+            "stem": "p 值的计算以哪项条件为前提？",
+            "options": {
+              "A": "零假设成立",
+              "B": "备择假设成立"
+            },
+            "answer": "A",
+            "rubric": "单选，选中唯一正确项得 1 分，否则得 0 分。",
+            "topic": "p_value",
+            "status": "approved",
+            "material_refs": [
+              "m1"
+            ],
+            "explanations": {
+              "A": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+              "B": "与本节定义或计算不符。"
+            },
+            "source": "专家生成"
+          },
+          "locations": {
+            "m1.p1": "合成教学材料"
+          },
+          "marks": [
+            {
+              "criterion": "单选",
+              "earned": 1,
+              "maximum": 1,
+              "reason": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。"
+            }
+          ],
+          "error_type": "none",
+          "feedback": "回答正确。在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+          "score": 1,
+          "maximum": 1,
+          "answer": "A",
+          "attempt_id": "5b6fd824ae1a4538a853b450abeda162",
+          "hint_used": false,
+          "misconception": null
+        }
+      }
+    ],
+    "status": "ok",
+    "verdict": "correct",
+    "refs": [
+      "5b6fd824ae1a4538a853b450abeda162.answer",
+      "6803887f7c6645cca1729a044419ec74.v1.rubric",
+      "m1.p1"
+    ]
+  },
+  {
+    "role": "grader",
+    "source": "demo",
+    "path": "courses/298876f1-4bbd-465a-820f-e00fabf139db/agents/grader/runs",
+    "request": {
+      "request_id": "b3-9",
+      "refs": [
+        "m1"
+      ],
+      "input": {
+        "action": "grade",
+        "params": {
+          "topic": "p_value",
+          "materials": [
+            {
+              "id": "m1",
+              "page": 1,
+              "topic": "p_value",
+              "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+              "source": "合成教学材料"
+            }
+          ],
+          "import_ref": {
+            "run_id": "88be796ff8394b5cbf368b8dac935ce5",
+            "artifact_id": "6803887f7c6645cca1729a044419ec74",
+            "version": 1
+          },
+          "answer": "A",
+          "hint_used": true
+        }
+      }
+    },
+    "expected": "correct 保留提示标记及逐项分数",
+    "details": {
+      "topic": "p_value",
+      "parents": [
+        "m1"
+      ],
+      "session_id": "223e865625174a70993baed5c9c492e5",
+      "constraint_version": 1,
+      "target": {
+        "artifact_id": "6803887f7c6645cca1729a044419ec74",
+        "version": 1
+      },
+      "question": {
+        "stem": "p 值的计算以哪项条件为前提？",
+        "options": {
+          "A": "零假设成立",
+          "B": "备择假设成立"
+        },
+        "answer": "A",
+        "rubric": "单选，选中唯一正确项得 1 分，否则得 0 分。",
+        "topic": "p_value",
+        "status": "approved",
+        "material_refs": [
+          "m1"
+        ],
+        "explanations": {
+          "A": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+          "B": "与本节定义或计算不符。"
+        },
+        "source": "专家生成"
+      },
+      "locations": {
+        "m1.p1": "合成教学材料"
+      },
+      "marks": [
+        {
+          "criterion": "单选",
+          "earned": 1,
+          "maximum": 1,
+          "reason": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。"
+        }
+      ],
+      "error_type": "none",
+      "feedback": "回答正确。在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+      "score": 1,
+      "maximum": 1,
+      "answer": "A",
+      "attempt_id": "223e865625174a70993baed5c9c492e5",
+      "hint_used": true,
+      "misconception": null
+    },
+    "passed": true,
+    "failure": null,
+    "run_id": "223e865625174a70993baed5c9c492e5",
+    "artifacts": [
+      {
+        "artifact_id": "223e865625174a70993baed5c9c492e5",
+        "version": 1,
+        "kind": "grade",
+        "data": {
+          "topic": "p_value",
+          "parents": [
+            "m1"
+          ],
+          "session_id": "223e865625174a70993baed5c9c492e5",
+          "constraint_version": 1,
+          "target": {
+            "artifact_id": "6803887f7c6645cca1729a044419ec74",
+            "version": 1
+          },
+          "question": {
+            "stem": "p 值的计算以哪项条件为前提？",
+            "options": {
+              "A": "零假设成立",
+              "B": "备择假设成立"
+            },
+            "answer": "A",
+            "rubric": "单选，选中唯一正确项得 1 分，否则得 0 分。",
+            "topic": "p_value",
+            "status": "approved",
+            "material_refs": [
+              "m1"
+            ],
+            "explanations": {
+              "A": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+              "B": "与本节定义或计算不符。"
+            },
+            "source": "专家生成"
+          },
+          "locations": {
+            "m1.p1": "合成教学材料"
+          },
+          "marks": [
+            {
+              "criterion": "单选",
+              "earned": 1,
+              "maximum": 1,
+              "reason": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。"
+            }
+          ],
+          "error_type": "none",
+          "feedback": "回答正确。在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+          "score": 1,
+          "maximum": 1,
+          "answer": "A",
+          "attempt_id": "223e865625174a70993baed5c9c492e5",
+          "hint_used": true,
+          "misconception": null
+        }
+      }
+    ],
+    "status": "ok",
+    "verdict": "correct",
+    "refs": [
+      "223e865625174a70993baed5c9c492e5.answer",
+      "6803887f7c6645cca1729a044419ec74.v1.rubric",
+      "m1.p1"
+    ]
+  },
+  {
+    "role": "grader",
+    "source": "demo",
+    "path": "courses/298876f1-4bbd-465a-820f-e00fabf139db/agents/grader/runs",
+    "request": {
+      "request_id": "b3-10",
+      "refs": [
+        "m1"
+      ],
+      "input": {
+        "action": "grade",
+        "params": {
+          "topic": "p_value",
+          "materials": [
+            {
+              "id": "m1",
+              "page": 1,
+              "topic": "p_value",
+              "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+              "source": "合成教学材料"
+            }
+          ],
+          "import_ref": {
+            "run_id": "88be796ff8394b5cbf368b8dac935ce5",
+            "artifact_id": "6803887f7c6645cca1729a044419ec74",
+            "version": 1
+          },
+          "answer": "B",
+          "hint_used": false
+        }
+      }
+    },
+    "expected": "wrong 保留提示标记及逐项分数",
+    "details": {
+      "topic": "p_value",
+      "parents": [
+        "m1"
+      ],
+      "session_id": "0d496e8b89aa433e8433bdebcea85094",
+      "constraint_version": 1,
+      "target": {
+        "artifact_id": "6803887f7c6645cca1729a044419ec74",
+        "version": 1
+      },
+      "question": {
+        "stem": "p 值的计算以哪项条件为前提？",
+        "options": {
+          "A": "零假设成立",
+          "B": "备择假设成立"
+        },
+        "answer": "A",
+        "rubric": "单选，选中唯一正确项得 1 分，否则得 0 分。",
+        "topic": "p_value",
+        "status": "approved",
+        "material_refs": [
+          "m1"
+        ],
+        "explanations": {
+          "A": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+          "B": "与本节定义或计算不符。"
+        },
+        "source": "专家生成"
+      },
+      "locations": {
+        "m1.p1": "合成教学材料"
+      },
+      "marks": [
+        {
+          "criterion": "单选",
+          "earned": 0,
+          "maximum": 1,
+          "reason": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。"
+        }
+      ],
+      "error_type": "other",
+      "feedback": "请回看讲义。在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+      "score": 0,
+      "maximum": 1,
+      "answer": "B",
+      "attempt_id": "0d496e8b89aa433e8433bdebcea85094",
+      "hint_used": false,
+      "misconception": null
+    },
+    "passed": true,
+    "failure": null,
+    "run_id": "0d496e8b89aa433e8433bdebcea85094",
+    "artifacts": [
+      {
+        "artifact_id": "0d496e8b89aa433e8433bdebcea85094",
+        "version": 1,
+        "kind": "grade",
+        "data": {
+          "topic": "p_value",
+          "parents": [
+            "m1"
+          ],
+          "session_id": "0d496e8b89aa433e8433bdebcea85094",
+          "constraint_version": 1,
+          "target": {
+            "artifact_id": "6803887f7c6645cca1729a044419ec74",
+            "version": 1
+          },
+          "question": {
+            "stem": "p 值的计算以哪项条件为前提？",
+            "options": {
+              "A": "零假设成立",
+              "B": "备择假设成立"
+            },
+            "answer": "A",
+            "rubric": "单选，选中唯一正确项得 1 分，否则得 0 分。",
+            "topic": "p_value",
+            "status": "approved",
+            "material_refs": [
+              "m1"
+            ],
+            "explanations": {
+              "A": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+              "B": "与本节定义或计算不符。"
+            },
+            "source": "专家生成"
+          },
+          "locations": {
+            "m1.p1": "合成教学材料"
+          },
+          "marks": [
+            {
+              "criterion": "单选",
+              "earned": 0,
+              "maximum": 1,
+              "reason": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。"
+            }
+          ],
+          "error_type": "other",
+          "feedback": "请回看讲义。在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+          "score": 0,
+          "maximum": 1,
+          "answer": "B",
+          "attempt_id": "0d496e8b89aa433e8433bdebcea85094",
+          "hint_used": false,
+          "misconception": null
+        }
+      }
+    ],
+    "status": "ok",
+    "verdict": "wrong",
+    "refs": [
+      "0d496e8b89aa433e8433bdebcea85094.answer",
+      "6803887f7c6645cca1729a044419ec74.v1.rubric",
+      "m1.p1"
+    ]
+  },
+  {
+    "role": "verifier",
+    "source": "demo",
+    "path": "courses/298876f1-4bbd-465a-820f-e00fabf139db/agents/verifier/runs",
+    "request": {
+      "request_id": "b3-11",
+      "refs": [
+        "m1"
+      ],
+      "input": {
+        "action": "verify",
+        "params": {
+          "topic": "p_value",
+          "materials": [
+            {
+              "id": "m1",
+              "page": 1,
+              "topic": "p_value",
+              "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+              "source": "合成教学材料"
+            }
+          ],
+          "claim": "它不是零假设成立的概率"
+        }
+      }
+    },
+    "expected": "support",
+    "details": {
+      "topic": "p_value",
+      "parents": [
+        "m1"
+      ],
+      "session_id": "692ec9fe679046ad82a55165b5e3ae6d",
+      "constraint_version": 1,
+      "locations": {
+        "m1.p1": "合成教学材料"
+      },
+      "claim": "它不是零假设成立的概率",
+      "relation": "support",
+      "quote": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+      "reason": "找到逐字引用。"
+    },
+    "passed": true,
+    "failure": null,
+    "run_id": "692ec9fe679046ad82a55165b5e3ae6d",
+    "artifacts": [
+      {
+        "artifact_id": "692ec9fe679046ad82a55165b5e3ae6d",
+        "version": 1,
+        "kind": "verify",
+        "data": {
+          "topic": "p_value",
+          "parents": [
+            "m1"
+          ],
+          "session_id": "692ec9fe679046ad82a55165b5e3ae6d",
+          "constraint_version": 1,
+          "locations": {
+            "m1.p1": "合成教学材料"
+          },
+          "claim": "它不是零假设成立的概率",
+          "relation": "support",
+          "quote": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+          "reason": "找到逐字引用。"
+        }
+      }
+    ],
+    "status": "ok",
+    "verdict": "support",
+    "refs": [
+      "m1.p1"
+    ]
+  },
+  {
+    "role": "verifier",
+    "source": "demo",
+    "path": "courses/298876f1-4bbd-465a-820f-e00fabf139db/agents/verifier/runs",
+    "request": {
+      "request_id": "b3-12",
+      "refs": [
+        "m1"
+      ],
+      "input": {
+        "action": "verify",
+        "params": {
+          "topic": "p_value",
+          "materials": [
+            {
+              "id": "m1",
+              "page": 1,
+              "topic": "p_value",
+              "text": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+              "source": "合成教学材料"
+            }
+          ],
+          "claim": "讲义给出样本量 100"
+        }
+      }
+    },
+    "expected": "pending",
+    "details": {
+      "topic": "p_value",
+      "parents": [
+        "m1"
+      ],
+      "session_id": "d2e09fa630a94595b455d06d9108e810",
+      "constraint_version": 1,
+      "locations": {
+        "m1.p1": "合成教学材料"
+      },
+      "claim": "讲义给出样本量 100",
+      "relation": "insufficient",
+      "quote": "",
+      "reason": "演示只验证连续原文，其他表述需要模型。",
+      "missing": "演示只验证连续原文，其他表述需要模型。"
+    },
+    "passed": true,
+    "failure": null,
+    "run_id": "d2e09fa630a94595b455d06d9108e810",
+    "artifacts": [],
+    "status": "blocked",
+    "verdict": "pending",
+    "refs": []
+  }
+]

@@ -85,6 +85,7 @@ def execute(session, case, scenario, criteria, create_body, artifacts):
     session.path = "/consultations/" + created["session_id"]
     session.snapshot()
     if case == "c4":
+        artifacts["runtime_input"] = created["initial_state"]
         session.send("challenge", content=criteria["challenge"])
         if session.summary["status"] != "completed":
             raise RunError("C4 did not reach completed review")
@@ -128,6 +129,54 @@ async def domain_records(sid):
                 for row in await history(db, sid)]
 
 
+async def effective_attempts(sid):
+    from sqlalchemy import select
+
+    from app.db import session_scope
+    from app.models.consultation_learning import Grade, LearningState
+
+    async with session_scope() as db:
+        statement = select(Grade).join(
+            LearningState,
+            (LearningState.session_id == Grade.session_id)
+            & (LearningState.active_grade_id == Grade.grade_id),
+        ).where(LearningState.session_id == sid)
+        return [{"attempt_id": row.data["attempt_id"], "grade_id": row.grade_id}
+                for row in await db.scalars(statement)]
+
+
+def pin_c1_questions():
+    """Use identical authored candidates for both strategies in this isolated app."""
+    from app.services.consultation.runtime import integrated
+
+    bind_context = integrated.scenario_context
+
+    def context_for_case(model, case, **kwargs):
+        context = bind_context(model, case, **kwargs)
+        if case.case_id != "c1":
+            return context
+        author = context.handlers["author"]
+        candidates = integrated.LessonDemo([item.data for item in case.artifacts], {})
+
+        async def select_candidate(task, ctx):
+            if task.input["action"] != "draft":
+                return await author(task, ctx)
+            client = ctx.model_client
+            ctx.model_client = candidates
+            try:
+                result = await author(task, ctx)
+            finally:
+                ctx.model_client = client
+            result.usage_refs = []
+            result.payload["details"]["source"] = "fixed_candidate"
+            return result
+
+        context.handlers["author"] = select_candidate
+        return context
+
+    integrated.scenario_context = context_for_case
+
+
 def usage_records(events):
     rows = []
     seen = set()
@@ -152,7 +201,7 @@ def count(rows, key):
             "unknown_calls": values.count(None)}
 
 
-def run(client, target, case, strategy, repeat, commit):
+def run(client, target, case, strategy, repeat, commit, phase, model):
     scenario = read(CASES / case / ("base.json" if case == "c4" else "case.json"))
     criteria = read(CASES / case / "expected.json")
     body = {"case_id": case, "mode": "review", "strategy": strategy,
@@ -167,7 +216,7 @@ def run(client, target, case, strategy, repeat, commit):
     session = Session(client)
     artifacts = {"education_records": []}
     manifest = dict(schema_version=1, run_id=run_id, pair_id=f"{case}-{repeat}", repeat=repeat,
-                    case_id=case, strategy=strategy, phase="demo", commit=commit, started_at=utc(), model=None,
+                    case_id=case, strategy=strategy, phase=phase, commit=commit, started_at=utc(), model=model,
                     files={name: name for name in (
                         "input.json", "criteria.json", "events.jsonl", "usage.jsonl",
                         "artifacts.json", "summary.json", "interventions.json")})
@@ -188,6 +237,9 @@ def run(client, target, case, strategy, repeat, commit):
         if session.path:
             artifacts["education_records"] = client.portal.call(
                 domain_records, artifacts["created"]["session_id"])
+            if case == "c4" and phase != "demo":
+                sid = artifacts["created"]["session_id"]
+                artifacts["effective_attempts"] = client.portal.call(effective_attempts, sid)
         usage = usage_records(session.events)
     except (RunError, KeyError, ValueError) as exc:
         outcome, reason = "failed", str(exc) if isinstance(exc, RunError) else type(exc).__name__
@@ -212,8 +264,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=(*CASES_ORDER, "all"), default="all")
     parser.add_argument("--strategy", choices=(*STRATEGIES, "both"), default="both")
+    parser.add_argument("--phase", choices=("demo", "pilot", "formal"), default="demo")
     args = parser.parse_args()
-    target = ROOT / "experiments" / "runs" / f"a3-demo-{uuid4().hex[:12]}"
+    if args.phase == "formal" and subprocess.run(
+        ["git", "diff", "--quiet", "HEAD", "--"], cwd=ROOT, check=False
+    ).returncode:
+        parser.error("Commit the frozen configuration before running a formal batch")
+    model = None
+    if args.phase != "demo":
+        key = os.environ.get("ECNU_CHAT_API_KEY", "").strip()
+        if not key:
+            parser.error("ECNU_CHAT_API_KEY is required for model evaluation")
+        model = {"name": "ecnu-max", "endpoint": "https://chat.ecnu.edu.cn/open/api/v1/chat/completions",
+                 "timeout_seconds": 45, "max_output_tokens": 1024,
+                 "c1_author": "fixed_candidate"}
+        os.environ.update(CONSULTATION_MODEL_URL=model["endpoint"],
+                          CONSULTATION_MODEL_NAME=model["name"],
+                          CONSULTATION_MODEL_TIMEOUT=str(model["timeout_seconds"]),
+                          CONSULTATION_MODEL_API_KEY=key)
+    target = ROOT / "experiments" / "runs" / f"a3-{args.phase}-{uuid4().hex[:12]}"
     target.mkdir(parents=True)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     sys.path.insert(0, str(ROOT / "backend"))
@@ -221,11 +290,13 @@ def main():
 
     with TemporaryDirectory(prefix="a3-db-", dir=target) as temp:
         database = (Path(temp) / "isolated.sqlite3").as_posix()
-        os.environ.update(DATABASE_URL=f"sqlite+aiosqlite:///{database}", CONSULTATION_MODE="demo",
+        os.environ.update(DATABASE_URL=f"sqlite+aiosqlite:///{database}", CONSULTATION_MODE="model" if model else "demo",
                           AUTH_DEV_LOGIN="true", INIT_MEDIA_BUCKET="false", API_V1_PREFIX="/api/v1")
         from app.main import app
         from app import db
 
+        if model:
+            pin_c1_questions()
         results = []
         with TestClient(app, raise_server_exceptions=False) as client:
             cases = CASES_ORDER if args.case == "all" else (args.case,)
@@ -234,7 +305,7 @@ def main():
                 if args.strategy != "both":
                     strategies = (args.strategy,)
                 for strategy in strategies:
-                    results.append(run(client, target, case, strategy, 1, commit))
+                    results.append(run(client, target, case, strategy, 1, commit, args.phase, model))
             if db.engine is not None:
                 client.portal.call(db.engine.dispose)
     with (target / "index.csv").open("w", encoding="utf-8", newline="") as stream:

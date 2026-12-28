@@ -136,6 +136,8 @@ def reconcile(d, errors):
             if m.get("case_id") == "c4":
                 if e["author"] == "system":
                     slots.append({"inspect": "inspector", "grade": "grader"}.get(p.get("action")))
+                    if p.get("task_id"):
+                        dispatch.append(p["task_id"])
             else:
                 slots.append(p.get("role"))
                 dispatch.append(p.get("task_id"))
@@ -157,7 +159,8 @@ def reconcile(d, errors):
                 ):
                     errors.append(loc + ".payload.task_id 缺执行回执")
         elif e["kind"] == "receipt" and m.get("case_id") == "c4" and e["author"] in ROLES:
-            dispatch.append(p.get("task_id"))
+            if p.get("task_id") not in dispatch:
+                dispatch.append(p.get("task_id"))
         elif e["kind"] == "model_call":
             uid = p.get("usage_id")
             if not uid or uid in events or p.get("event_seq", i) != i or p.get("role") != e["author"]:
@@ -194,6 +197,8 @@ def reconcile(d, errors):
         elapsed_ms=None,
     )
     indices = {}
+    coach_tasks = {e["payload"].get("task_id") for e in d["events"]
+                   if e["kind"] == "decision" and e["author"] == "coach"}
     for uid, row in calls.items():
         loc = f"usage.jsonl[{uid}]"
         task = row.get("task_id")
@@ -203,9 +208,11 @@ def reconcile(d, errors):
         indices[key] = uid
         if m.get("phase") == "demo":
             errors.append(loc + ".source 演示批次含模型费用")
-        if row.get("role") not in ROLES or "error" not in row:
+        if row.get("role") not in (*ROLES, "coach") or "error" not in row:
             errors.append(loc + ".role/error")
-        if m.get("phase") != "fixture" and task not in dispatch:
+        if m.get("phase") != "fixture" and task not in dispatch and not (
+            row.get("role") == "coach" and task in coach_tasks
+        ):
             errors.append(loc + ".task_id 无有效派单")
         if row.get("error"):
             result["errors"] += 1
@@ -256,13 +263,22 @@ def reconcile(d, errors):
         for e in d["events"]:
             if e.get("kind") == "receipt" and e["author"] in ROLES:
                 p = e["payload"]
+                fixed_candidate = (
+                    m.get("case_id") == "c1"
+                    and isinstance(m.get("model"), dict)
+                    and m["model"].get("c1_author") == "fixed_candidate"
+                    and e["author"] == "author"
+                    and p.get("action") == "draft"
+                    and not p.get("usage_refs")
+                )
+                has_usage = any(
+                    row.get("task_id") == p.get("task_id") and row.get("role") == e["author"]
+                    for row in calls.values()
+                )
                 if (
                     p.get("payload", {}).get("source") in ("fake", "demo")
                     or any(str(u).startswith(("demo_", "fake_")) for u in p.get("usage_refs", []))
-                    or not any(
-                        row.get("task_id") == p.get("task_id") and row.get("role") == e["author"]
-                        for row in calls.values()
-                    )
+                    or not (has_usage or fixed_candidate)
                 ):
                     errors.append(f"events.jsonl:{e['seq']} 专家缺真实用量")
     return result

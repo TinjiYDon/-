@@ -120,18 +120,22 @@ async def process_challenge(
             if dispatches >= MAX_DISPATCH:
                 raise BudgetExceeded
             dispatches += 1
-        if fixed and role != "coach":
+        task_id = f"{session_id}:{seq}:{name}"
+        if role != "coach" and (fixed or model_source == "model"):
             # In C4 only a disputed grade and later its inspection are legal inputs.
-            action, skipped = choose(rotation, ["inspect" if name == "inspect" else "grade"])
+            action = "inspect" if name == "inspect" else "grade"
+            skipped = choose(rotation, [action])[1] if fixed else []
             async with session_scope() as db:
                 row = await _lock_review(db, session_id, version)
                 for empty in skipped:
                     _append(db, row, kind="noop", author=empty, content="无合法输入，跳过",
                             refs=refs, payload={"strategy": "round_robin"})
-                _append(db, row, kind="decision", author="system", content="按固定顺序派单",
-                        refs=refs, payload={"strategy": "round_robin", "action": action})
+                _append(db, row, kind="decision", author="system", content="启动复核专家任务",
+                        refs=refs, payload={"strategy": "round_robin" if fixed else "dynamic",
+                                       "action": action, "task_id": task_id, "role": role,
+                                       "usage_refs": []})
         return await run_role(role, RoleTask(
-            task_id=f"{session_id}:{seq}:{name}", session_id=session_id,
+            task_id=task_id, session_id=session_id,
             constraint_version=version, refs=refs, input={**inputs, **extra},
         ), context)
 

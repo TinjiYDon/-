@@ -1,0 +1,21 @@
+{
+  "challenge": "我在第一句写了假设成立，请按 R1 复核",
+  "overturn": {
+    "score": 2,
+    "pvalue": "consolidating",
+    "withdrawn": [
+      "grade_01",
+      "mis_01"
+    ]
+  },
+  "uphold": {
+    "score": 1,
+    "pvalue": "weak",
+    "withdrawn": []
+  },
+  "pending": {
+    "score": null,
+    "pvalue": "needs_review",
+    "withdrawn": []
+  }
+}

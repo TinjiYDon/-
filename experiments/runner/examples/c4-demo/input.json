@@ -1,0 +1,78 @@
+{
+  "case": {
+    "case_id": "c4",
+    "question": {
+      "id": "q_c4_v1",
+      "qa_status": "approved",
+      "stem": "在显著性水平 0.05 下，得到 p=0.03。请说明 p 值的含义及检验结论。",
+      "answer": "在零假设成立时，出现当前或更极端结果的概率为 0.03。p < 0.05，拒绝零假设。",
+      "kp_ids": [
+        "pvalue"
+      ],
+      "material_ids": [
+        "mat_c4"
+      ]
+    },
+    "rubric": {
+      "R1": "在零假设成立的条件下，出现当前结果或更极端结果的概率为 0.03。（1 分）",
+      "R2": "指出 0.03 小于 0.05，拒绝零假设。（1 分）"
+    },
+    "materials": [
+      {
+        "id": "mat_c4",
+        "source": "合成教学材料",
+        "locator": "第 1 段",
+        "text": "在零假设成立的条件下，p 值是出现当前结果或更极端结果的概率。p 值小于显著性水平时拒绝零假设。"
+      }
+    ],
+    "initial_grade": {
+      "id": "grade_01",
+      "attempt_id": "att_01",
+      "source": "实验预置",
+      "score": 1,
+      "max_score": 2,
+      "points": {
+        "R1": 0,
+        "R2": 1
+      },
+      "reason": "R1 未说明零假设成立的前提",
+      "result": "partial",
+      "mode": "review",
+      "hint_used": false,
+      "submitted_at": "2026-12-26T09:00:00+08:00"
+    },
+    "learner_state": {
+      "pvalue": "weak",
+      "mean": "mastered",
+      "pvalue_review": {
+        "evidence_ids": [
+          "grade_01"
+        ],
+        "next_review_at": "2026-12-27"
+      },
+      "misconceptions": [
+        {
+          "id": "mis_01",
+          "kp_id": "pvalue",
+          "status": "open",
+          "description": "解释 p 值时遗漏零假设前提",
+          "depends_on": [
+            "grade_01"
+          ]
+        }
+      ]
+    }
+  },
+  "create": {
+    "case_id": "c4",
+    "mode": "review",
+    "strategy": "dynamic",
+    "goal": "复核 p 值判分",
+    "variant": "overturn"
+  },
+  "budget": {
+    "dispatches": 8,
+    "model_calls": 24,
+    "tokens": 60000
+  }
+}

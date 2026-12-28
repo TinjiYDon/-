@@ -571,7 +571,15 @@ class Audit:
             and initial.get("variant") == "overturn"
             and initial.get("question", {}).get("id") == "q_c4_v1"
             and initial.get("rubric", {}).get("R1")
-            and learner.get("misconception_id") == "mis_01"
+            and (
+                learner.get("misconception_id") == "mis_01"
+                or any(
+                    item.get("id") == "mis_01" and item.get("kp_id") == "pvalue"
+                    and "grade_01" in item.get("depends_on", [])
+                    and item.get("status") == "open"
+                    for item in learner.get("misconceptions", [])
+                )
+            )
             and challenge.get("content") == self.expected["challenge"]
             and self.summary.get("initial_state") == initial,
             INIT,
@@ -605,7 +613,20 @@ class Audit:
         a, b = payload(payload(inspect)), payload(payload(regrade))
         required = {"att_01.answer", "q_c4_v1.R1"}
         detected = a.get("verdict") == "overturn" and a.get("rubric_id") == "R1"
-        corrected = b.get("verdict") == "overturn" and b.get("score") == b.get("max_score") == 2
+        scoring = b.get("points")
+        grade_refs = payload(regrade).get("artifact_refs", [])
+        if scoring is not None:
+            scoring_matches = (
+                scoring == {"R1": 1, "R2": 1}
+                and b.get("score") == sum(scoring.values()) == 2
+                and b.get("inspection_id") == payload(inspect).get("task_id")
+                and b["inspection_id"] in grade_refs
+                and "grade_01" in grade_refs
+                and end.get("active_grade_id") == "grade_02"
+            )
+        else:
+            scoring_matches = b.get("score") == b.get("max_score") == 2 and "grade_02" in grade_refs
+        corrected = b.get("verdict") == "overturn" and scoring_matches
         self.check(
             "regrade",
             "质检确认 R1，批改按同一作答恢复 2/2",
@@ -614,8 +635,7 @@ class Audit:
             and corrected
             and inspect["seq"] < regrade["seq"] < final.get("seq", 0)
             and ref(inspect) in regrade["refs"]
-            and "grade_01" in payload(inspect).get("artifact_refs", [])
-            and "grade_02" in payload(regrade).get("artifact_refs", []),
+            and "grade_01" in payload(inspect).get("artifact_refs", []),
             INIT,
             inspect,
             regrade,
@@ -636,6 +656,10 @@ class Audit:
             withdrawn
             and self.last.get("pvalue") == "consolidating"
             and not self.last.get("misconception_id")
+            and not any(
+                m.get("id") == "mis_01" and m.get("status") != "withdrawn"
+                for m in self.last.get("misconceptions", [])
+            )
             and bool(unrelated)
             and unrelated.items() <= self.last.items()
             and ref(regrade) in final["refs"],

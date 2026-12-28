@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "fixture-missing-evidence",
+  "pair_id": "c4-fixture",
+  "case_id": "c4",
+  "strategy": "dynamic",
+  "repeat": 1,
+  "phase": "fixture",
+  "status": "failed",
+  "stop_reason": "synthetic timeout",
+  "model_calls": 1,
+  "input_tokens": {
+    "known": 0,
+    "unknown_calls": 1
+  },
+  "output_tokens": {
+    "known": 0,
+    "unknown_calls": 1
+  }
+}

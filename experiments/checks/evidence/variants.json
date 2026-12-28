@@ -1,0 +1,431 @@
+{
+  "overturn": {
+    "request": {
+      "case_id": "c4",
+      "goal": "复习",
+      "mode": "review",
+      "strategy": "dynamic",
+      "variant": "overturn"
+    },
+    "created": {
+      "session_id": "022dbf7e5b1d400c989b301d97e38892",
+      "status": "ready",
+      "initial_state": {
+        "case_id": "c4",
+        "variant": "overturn",
+        "question": {
+          "id": "q_c4_v1",
+          "stem": "在显著性水平 0.05 下，得到 p=0.03。请说明 p 值的含义及检验结论。"
+        },
+        "answer": "假定零假设成立，出现当前结果或更极端结果的概率是 3%。因为 0.03 小于 0.05，所以拒绝零假设。",
+        "rubric": {
+          "R1": "说明在零假设成立的条件下，出现当前结果或更极端结果的概率为 0.03。",
+          "R2": "指出 0.03 小于 0.05，拒绝零假设。"
+        },
+        "initial_grade": {
+          "id": "grade_01",
+          "score": 1,
+          "max_score": 2,
+          "deduction": "R1",
+          "source": "demo_preset"
+        },
+        "learner_state": {
+          "pvalue": "weak",
+          "significance_level": "mastered",
+          "misconception_id": "mis_01"
+        },
+        "materials": [
+          {
+            "id": "mat_c4",
+            "locator": "C4 合成材料第 1 段",
+            "text": "说明在零假设成立的条件下，出现当前结果或更极端结果的概率为 0.03。"
+          }
+        ],
+        "execution_mode": "demo"
+      }
+    },
+    "actions": [
+      {
+        "request": {
+          "kind": "challenge",
+          "request_id": "replay-challenge",
+          "content": "我在第一句写了假设成立，请按 R1 复核"
+        },
+        "response": {
+          "session_id": "022dbf7e5b1d400c989b301d97e38892",
+          "request_id": "replay-challenge",
+          "seq": 1,
+          "status": "accepted"
+        }
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "kind": "challenge",
+        "author": "student_demo",
+        "content": "我在第一句写了假设成立，请按 R1 复核",
+        "refs": [],
+        "payload": {},
+        "created_at": "2026-12-28T03:03:32"
+      },
+      {
+        "seq": 2,
+        "kind": "decision",
+        "author": "coach",
+        "content": "学生对判分提出质疑，先暂停旧判，再请质检复核。",
+        "refs": [
+          "event:1"
+        ],
+        "payload": {
+          "task_id": "022dbf7e5b1d400c989b301d97e38892:1:plan",
+          "role": "coach",
+          "status": "ok",
+          "message": "学生对判分提出质疑，先暂停旧判，再请质检复核。",
+          "payload": {
+            "action": "inspect"
+          },
+          "artifact_refs": [],
+          "claim_refs": [],
+          "evidence_refs": [
+            "event:1"
+          ],
+          "usage_refs": []
+        },
+        "created_at": "2026-12-28T03:03:32"
+      },
+      {
+        "seq": 3,
+        "kind": "state_change",
+        "author": "system",
+        "content": "已暂停原判对学情的影响。",
+        "refs": [
+          "event:1",
+          "event:2"
+        ],
+        "payload": {
+          "before": {
+            "pvalue": "weak",
+            "significance_level": "mastered",
+            "misconception_id": "mis_01"
+          },
+          "after": {
+            "pvalue": "needs_review",
+            "significance_level": "mastered",
+            "misconception_id": "mis_01"
+          },
+          "active_grade_id": null,
+          "withdrawn_ids": [],
+          "evidence_refs": [
+            "event:1",
+            "event:2"
+          ]
+        },
+        "created_at": "2026-12-28T03:03:32"
+      },
+      {
+        "seq": 4,
+        "kind": "receipt",
+        "author": "inspector",
+        "content": "原答已写出零假设成立的前提，建议恢复 R1 得分。",
+        "refs": [
+          "event:2",
+          "att_01.answer",
+          "q_c4_v1.R1"
+        ],
+        "payload": {
+          "task_id": "022dbf7e5b1d400c989b301d97e38892:1:inspect",
+          "role": "inspector",
+          "status": "ok",
+          "message": "原答已写出零假设成立的前提，建议恢复 R1 得分。",
+          "payload": {
+            "verdict": "overturn",
+            "rubric_id": "R1",
+            "source": "demo"
+          },
+          "artifact_refs": [
+            "grade_01"
+          ],
+          "claim_refs": [],
+          "evidence_refs": [
+            "att_01.answer",
+            "q_c4_v1.R1"
+          ],
+          "usage_refs": []
+        },
+        "created_at": "2026-12-28T03:03:32"
+      },
+      {
+        "seq": 5,
+        "kind": "decision",
+        "author": "coach",
+        "content": "质检确认评分遗漏，请批改角色按复核意见重评。",
+        "refs": [
+          "event:4"
+        ],
+        "payload": {
+          "task_id": "022dbf7e5b1d400c989b301d97e38892:1:review",
+          "role": "coach",
+          "status": "ok",
+          "message": "质检确认评分遗漏，请批改角色按复核意见重评。",
+          "payload": {
+            "action": "regrade"
+          },
+          "artifact_refs": [],
+          "claim_refs": [],
+          "evidence_refs": [
+            "event:4"
+          ],
+          "usage_refs": []
+        },
+        "created_at": "2026-12-28T03:03:32"
+      },
+      {
+        "seq": 6,
+        "kind": "receipt",
+        "author": "grader",
+        "content": "采纳质检意见，恢复 R1 得分，改判为 2/2。",
+        "refs": [
+          "event:5",
+          "event:4",
+          "att_01.answer",
+          "q_c4_v1.R1"
+        ],
+        "payload": {
+          "task_id": "022dbf7e5b1d400c989b301d97e38892:1:regrade",
+          "role": "grader",
+          "status": "ok",
+          "message": "采纳质检意见，恢复 R1 得分，改判为 2/2。",
+          "payload": {
+            "verdict": "overturn",
+            "score": 2,
+            "max_score": 2,
+            "source": "demo"
+          },
+          "artifact_refs": [
+            "grade_02"
+          ],
+          "claim_refs": [],
+          "evidence_refs": [
+            "att_01.answer",
+            "q_c4_v1.R1"
+          ],
+          "usage_refs": []
+        },
+        "created_at": "2026-12-28T03:03:32"
+      },
+      {
+        "seq": 7,
+        "kind": "state_change",
+        "author": "system",
+        "content": "已保存复核后的学情。",
+        "refs": [
+          "event:6",
+          "event:5",
+          "att_01.answer",
+          "q_c4_v1.R1"
+        ],
+        "payload": {
+          "before": {
+            "pvalue": "weak",
+            "significance_level": "mastered",
+            "misconception_id": "mis_01"
+          },
+          "after": {
+            "pvalue": "consolidating",
+            "significance_level": "mastered"
+          },
+          "active_grade_id": "grade_02",
+          "withdrawn_ids": [
+            "grade_01",
+            "mis_01"
+          ],
+          "evidence_refs": [
+            "att_01.answer",
+            "q_c4_v1.R1"
+          ]
+        },
+        "created_at": "2026-12-28T03:03:32"
+      }
+    ],
+    "summary": {
+      "session_id": "022dbf7e5b1d400c989b301d97e38892",
+      "status": "completed",
+      "initial_state": {
+        "case_id": "c4",
+        "variant": "overturn",
+        "question": {
+          "id": "q_c4_v1",
+          "stem": "在显著性水平 0.05 下，得到 p=0.03。请说明 p 值的含义及检验结论。"
+        },
+        "answer": "假定零假设成立，出现当前结果或更极端结果的概率是 3%。因为 0.03 小于 0.05，所以拒绝零假设。",
+        "rubric": {
+          "R1": "说明在零假设成立的条件下，出现当前结果或更极端结果的概率为 0.03。",
+          "R2": "指出 0.03 小于 0.05，拒绝零假设。"
+        },
+        "initial_grade": {
+          "id": "grade_01",
+          "score": 1,
+          "max_score": 2,
+          "deduction": "R1",
+          "source": "demo_preset"
+        },
+        "learner_state": {
+          "pvalue": "weak",
+          "significance_level": "mastered",
+          "misconception_id": "mis_01"
+        },
+        "materials": [
+          {
+            "id": "mat_c4",
+            "locator": "C4 合成材料第 1 段",
+            "text": "说明在零假设成立的条件下，出现当前结果或更极端结果的概率为 0.03。"
+          }
+        ],
+        "execution_mode": "demo"
+      },
+      "verdict": "overturn",
+      "state_change": {
+        "before": {
+          "pvalue": "weak",
+          "significance_level": "mastered",
+          "misconception_id": "mis_01"
+        },
+        "after": {
+          "pvalue": "consolidating",
+          "significance_level": "mastered"
+        },
+        "active_grade_id": "grade_02",
+        "withdrawn_ids": [
+          "grade_01",
+          "mis_01"
+        ],
+        "evidence_refs": [
+          "att_01.answer",
+          "q_c4_v1.R1"
+        ]
+      },
+      "evidence_refs": [
+        "event:7",
+        "event:6",
+        "event:5",
+        "att_01.answer",
+        "q_c4_v1.R1"
+      ],
+      "unresolved": []
+    },
+    "passed": true
+  },
+  "uphold": {
+    "request": {
+      "case_id": "c4",
+      "goal": "复习",
+      "mode": "review",
+      "strategy": "dynamic",
+      "variant": "uphold"
+    },
+    "actions": [
+      {
+        "request": {
+          "kind": "challenge",
+          "request_id": "replay-challenge",
+          "content": "我在第一句写了假设成立，请按 R1 复核"
+        },
+        "response": {
+          "session_id": "7939c99e5a87414493cb1b409391596f",
+          "request_id": "replay-challenge",
+          "seq": 1,
+          "status": "accepted"
+        }
+      }
+    ],
+    "summary": {
+      "session_id": "7939c99e5a87414493cb1b409391596f",
+      "status": "completed",
+      "verdict": "uphold",
+      "state_change": {
+        "before": {
+          "pvalue": "weak",
+          "significance_level": "mastered",
+          "misconception_id": "mis_01"
+        },
+        "after": {
+          "pvalue": "weak",
+          "significance_level": "mastered",
+          "misconception_id": "mis_01"
+        },
+        "active_grade_id": "grade_01",
+        "withdrawn_ids": [],
+        "evidence_refs": [
+          "att_01.answer",
+          "q_c4_v1.R1"
+        ]
+      },
+      "evidence_refs": [
+        "event:6",
+        "event:4",
+        "event:5",
+        "att_01.answer",
+        "q_c4_v1.R1"
+      ],
+      "unresolved": []
+    },
+    "passed": true
+  },
+  "pending": {
+    "request": {
+      "case_id": "c4",
+      "goal": "复习",
+      "mode": "review",
+      "strategy": "dynamic",
+      "variant": "pending"
+    },
+    "actions": [
+      {
+        "request": {
+          "kind": "challenge",
+          "request_id": "replay-challenge",
+          "content": "我在第一句写了假设成立，请按 R1 复核"
+        },
+        "response": {
+          "session_id": "b375b9d6b62d4c0fb6f28856c579c5bd",
+          "request_id": "replay-challenge",
+          "seq": 1,
+          "status": "accepted"
+        }
+      }
+    ],
+    "summary": {
+      "session_id": "b375b9d6b62d4c0fb6f28856c579c5bd",
+      "status": "needs_review",
+      "verdict": "pending",
+      "state_change": {
+        "before": {
+          "pvalue": "weak",
+          "significance_level": "mastered",
+          "misconception_id": "mis_01"
+        },
+        "after": {
+          "pvalue": "needs_review",
+          "significance_level": "mastered",
+          "misconception_id": "mis_01"
+        },
+        "active_grade_id": null,
+        "withdrawn_ids": [],
+        "evidence_refs": [
+          "att_01.answer"
+        ]
+      },
+      "evidence_refs": [
+        "event:6",
+        "event:4",
+        "event:5",
+        "att_01.answer"
+      ],
+      "unresolved": [
+        "R1 原文缺失，暂缓判分。"
+      ]
+    },
+    "passed": true
+  }
+}

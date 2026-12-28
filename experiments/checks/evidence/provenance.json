@@ -1,0 +1,346 @@
+{
+  "request": {
+    "case_id": "c1",
+    "goal": "复习",
+    "mode": "review",
+    "strategy": "dynamic",
+    "imports": [
+      {
+        "run_id": "6803887f7c6645cca1729a044419ec74",
+        "artifact_id": "6803887f7c6645cca1729a044419ec74",
+        "version": 1
+      }
+    ],
+    "constraints": {
+      "scope": [
+        "p_value"
+      ],
+      "available_minutes": 60
+    }
+  },
+  "created": {
+    "session_id": "f2df43bfcc3c4d3b9c95c4986077d1e4",
+    "status": "ready",
+    "initial_state": {
+      "integrated": true,
+      "execution_mode": "demo",
+      "learner_state": {
+        "p_value": "weak",
+        "mean": "mastered",
+        "misconceptions": [
+          {
+            "id": "mis_p",
+            "kp_id": "p_value",
+            "status": "open",
+            "description": "将 p 值理解为零假设成立的概率"
+          }
+        ],
+        "prior_attempts": []
+      },
+      "strategy": "dynamic",
+      "imports": [
+        {
+          "artifact_id": "6803887f7c6645cca1729a044419ec74",
+          "version": 1,
+          "run_id": "6803887f7c6645cca1729a044419ec74"
+        }
+      ]
+    },
+    "constraint_version": 1
+  },
+  "actions": [
+    {
+      "request": {
+        "kind": "resume",
+        "request_id": "replay-resume"
+      },
+      "response": {
+        "session_id": "f2df43bfcc3c4d3b9c95c4986077d1e4",
+        "request_id": "replay-resume",
+        "seq": 2,
+        "status": "accepted"
+      }
+    },
+    {
+      "request": {
+        "kind": "answer",
+        "request_id": "replay-answer",
+        "content": "A",
+        "payload": {
+          "artifact_id": "6803887f7c6645cca1729a044419ec74",
+          "version": 1
+        }
+      },
+      "response": {
+        "session_id": "f2df43bfcc3c4d3b9c95c4986077d1e4",
+        "request_id": "replay-answer",
+        "seq": 5,
+        "status": "accepted"
+      }
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "kind": "plan",
+      "author": "coach",
+      "content": "优先复习 p_value（weak），总时长 60 分钟。",
+      "refs": [
+        "6803887f7c6645cca1729a044419ec74"
+      ],
+      "payload": {
+        "constraint_version": 1,
+        "constraints": {
+          "scope": [
+            "p_value"
+          ],
+          "available_minutes": 60,
+          "exam_date": null
+        },
+        "items": [
+          {
+            "task_id": "study-p_value",
+            "topic": "p_value",
+            "minutes": 60
+          }
+        ],
+        "trigger_refs": [
+          "6803887f7c6645cca1729a044419ec74"
+        ],
+        "retained_refs": [],
+        "cancelled_refs": [],
+        "redo_refs": [],
+        "reason": "优先复习 p_value（weak），总时长 60 分钟。"
+      },
+      "created_at": "2026-12-28T03:03:32"
+    },
+    {
+      "seq": 2,
+      "kind": "resume",
+      "author": "student",
+      "content": "resume",
+      "refs": [],
+      "payload": {
+        "input": null
+      },
+      "created_at": "2026-12-28T03:03:32"
+    },
+    {
+      "seq": 3,
+      "kind": "decision",
+      "author": "coach",
+      "content": "草题必须先独立质检",
+      "refs": [
+        "event:2"
+      ],
+      "payload": {
+        "task_id": "592c15a7decf4c1abc9c3898fb6fdf23",
+        "candidates": [
+          "inspect"
+        ],
+        "action": "inspect",
+        "role": "inspector",
+        "strategy": "dynamic",
+        "constraint_version": 1
+      },
+      "created_at": "2026-12-28T03:03:32"
+    },
+    {
+      "seq": 4,
+      "kind": "receipt",
+      "author": "inspector",
+      "content": "质检通过，请作答",
+      "refs": [
+        "event:3",
+        "event:2"
+      ],
+      "payload": {
+        "task_id": "592c15a7decf4c1abc9c3898fb6fdf23",
+        "action": "inspect",
+        "verdict": "approve",
+        "retries": 0,
+        "usage_refs": [
+          "demo_774835cbc2944e27ba00f065f79ec49e",
+          "demo_1d487ac6150c4f88bfdd6909e7656d19"
+        ],
+        "constraint_version": 1,
+        "artifact": {
+          "artifact_id": "6803887f7c6645cca1729a044419ec74",
+          "version": 1
+        },
+        "stem": "p 值的计算以哪项条件为前提？ A. 零假设成立  B. 备择假设成立"
+      },
+      "created_at": "2026-12-28T03:03:32"
+    },
+    {
+      "seq": 5,
+      "kind": "answer",
+      "author": "student",
+      "content": "A",
+      "refs": [],
+      "payload": {
+        "input": {
+          "artifact_id": "6803887f7c6645cca1729a044419ec74",
+          "version": 1
+        }
+      },
+      "created_at": "2026-12-28T03:03:32"
+    },
+    {
+      "seq": 6,
+      "kind": "decision",
+      "author": "coach",
+      "content": "收到已放行题的作答",
+      "refs": [
+        "event:5"
+      ],
+      "payload": {
+        "task_id": "873f12938a334d5d82876321501e9a16",
+        "candidates": [
+          "grade"
+        ],
+        "action": "grade",
+        "role": "grader",
+        "strategy": "dynamic",
+        "constraint_version": 1
+      },
+      "created_at": "2026-12-28T03:03:32"
+    },
+    {
+      "seq": 7,
+      "kind": "state_change",
+      "author": "system",
+      "content": "学情已重算",
+      "refs": [
+        "event:6",
+        "event:5"
+      ],
+      "payload": {
+        "before": {
+          "p_value": "weak",
+          "mean": "mastered",
+          "misconceptions": [
+            {
+              "id": "mis_p",
+              "kp_id": "p_value",
+              "status": "open",
+              "description": "将 p 值理解为零假设成立的概率"
+            }
+          ],
+          "prior_attempts": []
+        },
+        "after": {
+          "p_value": "weak",
+          "mean": "mastered",
+          "misconceptions": [
+            {
+              "id": "mis_p",
+              "kp_id": "p_value",
+              "status": "open",
+              "description": "将 p 值理解为零假设成立的概率"
+            }
+          ],
+          "prior_attempts": [],
+          "reviews": {
+            "p_value": {
+              "next_review_at": "2026-12-28",
+              "evidence_ids": [
+                "873f12938a334d5d82876321501e9a16"
+              ]
+            }
+          }
+        },
+        "active_grade_id": "873f12938a334d5d82876321501e9a16",
+        "withdrawn_ids": []
+      },
+      "created_at": "2026-12-28T03:03:32"
+    },
+    {
+      "seq": 8,
+      "kind": "receipt",
+      "author": "grader",
+      "content": "在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。",
+      "refs": [
+        "event:6",
+        "event:5",
+        "event:5.answer",
+        "6803887f7c6645cca1729a044419ec74.v1.rubric",
+        "m1.p1"
+      ],
+      "payload": {
+        "task_id": "873f12938a334d5d82876321501e9a16",
+        "action": "grade",
+        "verdict": "correct",
+        "retries": 0,
+        "usage_refs": [
+          "demo_7c6c5acc94ba410f919f8cc0c3138992"
+        ],
+        "constraint_version": 1
+      },
+      "created_at": "2026-12-28T03:03:32"
+    },
+    {
+      "seq": 9,
+      "kind": "summary",
+      "author": "coach",
+      "content": "复习 · 目标达成。已完成：p_value。在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。下一步：结合本轮记录安排巩固复习。",
+      "refs": [
+        "event:4",
+        "event:8",
+        "event:5.answer",
+        "6803887f7c6645cca1729a044419ec74.v1.rubric",
+        "m1.p1"
+      ],
+      "payload": {
+        "unresolved": []
+      },
+      "created_at": "2026-12-28T03:03:32"
+    }
+  ],
+  "summary": {
+    "session_id": "f2df43bfcc3c4d3b9c95c4986077d1e4",
+    "status": "completed",
+    "strategy": "dynamic",
+    "plan": {
+      "constraint_version": 1,
+      "constraints": {
+        "scope": [
+          "p_value"
+        ],
+        "available_minutes": 60,
+        "exam_date": null
+      },
+      "items": [
+        {
+          "task_id": "study-p_value",
+          "topic": "p_value",
+          "minutes": 60
+        }
+      ],
+      "trigger_refs": [
+        "6803887f7c6645cca1729a044419ec74"
+      ],
+      "retained_refs": [],
+      "cancelled_refs": [],
+      "redo_refs": [],
+      "reason": "优先复习 p_value（weak），总时长 60 分钟。"
+    },
+    "outcome": "复习 · 目标达成。已完成：p_value。在零假设成立时，得到与观测值一样极端或更极端的检验统计量的概率称为 p 值。它不是零假设成立的概率。下一步：结合本轮记录安排巩固复习。",
+    "evidence_refs": [
+      "event:4",
+      "event:8",
+      "event:5.answer",
+      "6803887f7c6645cca1729a044419ec74.v1.rubric",
+      "m1.p1"
+    ],
+    "unresolved": [],
+    "usage": {
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "source": "demo"
+    },
+    "stop_reason": "目标达成"
+  },
+  "passed": true
+}

@@ -20,6 +20,7 @@ from app.services.consultation.domain.state import apply_scenario_result
 from app.services import course_service
 from app.services.auth_service import SessionUser
 from app.services.consultation.domain.cases import load_case
+from app.services.consultation.domain.video import bind_video
 from app.services.consultation.runtime import c4_domain, c4_review, sessions
 from app.services.consultation.runtime.c4_demo import apply_demo_result, demo_context, load_demo_case
 from app.services.consultation.runtime.model_client import ChatCompletionClient, ModelConfigurationError
@@ -87,8 +88,11 @@ async def submit_event(
             raise HTTPException(409, "会诊运行模式不匹配")
         apply = None
         if snapshot.get("integrated"):
-            case, _, context = await integrated.bind(
-                case_id, snapshot["imports"], course_id, user.user_id, model)
+            if case_id == "video":
+                case, context = bind_video(snapshot["video"], model)
+            else:
+                case, _, context = await integrated.bind(
+                    case_id, snapshot["imports"], course_id, user.user_id, model)
             if body.kind == "change_constraints" and body.payload.scope:
                 if not set(body.payload.scope) <= set(case.constraints.scope):
                     raise HTTPException(422, "超出案例材料范围")

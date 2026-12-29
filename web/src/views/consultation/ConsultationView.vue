@@ -4,6 +4,7 @@ import { useRoute, useRouter } from "vue-router";
 import WorkbenchView from "../workbench/WorkbenchView.vue";
 import type { ImportRef } from "@/api/learning";
 import ScenarioPanel from "./ScenarioPanel.vue";
+import VideoLesson from "./VideoLesson.vue";
 import { ApiError, getAccessToken, loginWithCode, setAccessToken } from "@/api/client";
 import {
   createConsultation, getEvents, getSummary, submitChallenge,
@@ -174,6 +175,7 @@ function hasEvidence(ref: string) {
     <RouterLink class="back" :to="{ name: 'course', params: { id: courseId } }">← 返回课程</RouterLink>
     <h1>学习会诊室</h1>
     <nav v-if="loggedIn" class="tabs">
+      <RouterLink :to="{query:{room:'video'}}">视频学习</RouterLink>
       <RouterLink :to="{query:{room:'group'}}">多角色群聊</RouterLink>
       <RouterLink :to="{query:{room:'workbench'}}">独立工作台</RouterLink>
       <RouterLink :to="{query:{}}">C4 判分复核</RouterLink>
@@ -191,6 +193,7 @@ function hasEvidence(ref: string) {
       <button :disabled="busy || !code.trim()">{{ busy ? "登录中…" : "登录" }}</button>
     </form>
 
+    <VideoLesson v-else-if="route.query.room === 'video'" :key="courseId" :course="courseId" @failure="showError" />
     <WorkbenchView v-else-if="route.query.room === 'workbench'" :course-id="courseId" @import="importQuestion" />
     <ScenarioPanel v-else-if="route.query.room === 'group'" :course="courseId" @failure="showError" />
     <template v-else>
@@ -289,7 +292,7 @@ function hasEvidence(ref: string) {
 </template>
 
 <style scoped>
-.tabs { display:flex; gap:20px; margin-bottom:16px }
+.tabs { display:flex; gap:12px 20px; flex-wrap:wrap; margin-bottom:16px }
 .tabs a {color:#166961; font-weight:600}
 .consultation { color: #192e2a; }
 .back { color: #145b50; font-size: .9rem; }

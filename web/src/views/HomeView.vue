@@ -1,6 +1,29 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-import { fetchHealth, fetchCourses } from "@/api/client";
+import { fetchHealth, fetchCourses, getAccessToken, loginWithCode, requestApi, setAccessToken } from "@/api/client";
+import { useRouter } from "vue-router";
+const router = useRouter();
+const title = ref("视频学习");
+const code = ref("");
+const hasLogin = ref(Boolean(getAccessToken()));
+async function createCourse() {
+  loading.value = true;
+  error.value = null;
+  try {
+    if (!hasLogin.value) {
+      setAccessToken((await loginWithCode(code.value.trim())).access_token);
+      hasLogin.value = true;
+      code.value = "";
+    }
+    const course = await requestApi<{id:string}>("/courses", {
+      method:"POST",body:JSON.stringify({title:title.value.trim()})
+    });
+    await router.push({name:"consultation",params:{id:course.id},query:{room:"video"}});
+  } catch(e) {
+    error.value = e instanceof Error ? e.message : "创建失败";
+    hasLogin.value = false;
+  } finally { loading.value = false; }
+}
 
 const health = ref<unknown>(null);
 const courses = ref<Array<{ id: string; title: string }>>([]);
@@ -18,16 +41,7 @@ onMounted(async () => {
   loading.value = true;
   courses.value = await fetchCourses();
 } catch (e) {
-  courses.value = [
-    {
-      id: "001",
-      title: "人工智能导论"
-    },
-    {
-      id: "002",
-      title: "机器学习基础"
-    }
-  ];
+  error.value = "无法获取课程，请确认后端已启动。";
 } finally {
   loading.value = false;
 }
@@ -36,10 +50,16 @@ onMounted(async () => {
 
 <template>
   <section>
-    <h1>课程列表</h1>
+    <h1>我的课程</h1>
+    <form @submit.prevent="createCourse">
+      <input aria-label="课程名称" v-model="title" maxlength="100" placeholder="课程名称" required/>
+      <input v-if="!hasLogin" aria-label="开发登录码" v-model="code" placeholder="开发登录码，如 dev-a0" required/>
+      <button :disabled="loading || !title.trim() || (!hasLogin && !code.trim())">创建课程并上传视频</button>
+    </form>
 
-    <h2>后端健康检查</h2>
+    <details><summary>服务状态</summary>
     <pre v-if="health">{{ JSON.stringify(health, null, 2) }}</pre>
+    </details>
     <p v-if="error" class="err">{{ error }}</p>
 
     <h2>课程列表</h2>
@@ -59,6 +79,7 @@ onMounted(async () => {
     class="course-card"
   >
     <h3>{{ c.title }}</h3>
+    <router-link :to="{name:'consultation',params:{id:c.id},query:{room:'video'}}">视频学习与会诊 →</router-link>
 
     <p>
       课程ID：{{ c.id }}
@@ -75,6 +96,10 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+form{display:flex;flex-wrap:wrap;gap:10px;padding:18px;background:#eef7f6;border-radius:14px;margin-bottom:16px}
+input,form button{font:inherit;padding:10px;border:1px solid #c5dada;border-radius:8px}
+form button{background:#12665f;color:white}a{color:#12665f}
+.course-card{overflow-wrap:anywhere}
 .err {
   color: #b91c1c;
 }

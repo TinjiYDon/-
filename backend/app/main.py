@@ -14,6 +14,14 @@ async def lifespan(_app: FastAPI):
 
     try:
         await init_db()
+        # The local ASR worker runs inside this single server process.
+        from sqlalchemy import update
+        from app.db import session_scope
+        from app.models.video import LessonVideo
+
+        async with session_scope() as db:
+            await db.execute(update(LessonVideo).filter_by(status="processing").values(
+                status="failed", error="服务重启中断转写，请重试。"))
     except Exception:
         # PG may be offline during pure unit tests; services will raise on use.
         pass

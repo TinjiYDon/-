@@ -85,10 +85,21 @@ async def plan(db, row, context, limits, refs):
     s["trigger"] = emit(db, row, "plan", "coach", result.message, new, refs)
 
 
+async def create_video(course, uid, context, constraints, strategy, profile, data, source):
+    from types import SimpleNamespace
+
+    body = SimpleNamespace(case_id="video", mode="study", goal="根据选中字幕复习课堂内容",
+                           strategy=strategy, constraints=constraints, imports=[])
+    return await create(course, uid, body, context, profile, source=source,
+                        integrated=True, video=data)
+
+
 async def create(course, uid, body, context, profile, *, artifact=None, stem=None, source="demo",
-                 integrated=False):
+                 integrated=False, video=None):
     initial = dict(integrated=integrated, execution_mode=source, learner_state=profile, strategy=body.strategy,
                    imports=[ref.model_dump() for ref in body.imports])
+    if video is not None:
+        initial["video"] = video
     async with session_scope() as db:
         row = Row(session_id=uuid4().hex, course_id=course, user_id=uid, case_id=body.case_id,
                   variant="scenario", mode=body.mode, goal=body.goal, status="ready",

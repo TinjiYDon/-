@@ -5,8 +5,8 @@ import EvidenceDetail from "../workbench/EvidenceDetail.vue";
 import { ApiError } from "@/api/client";
 import { groupApi, type GroupEvent, type GroupState } from "@/api/consultation";
 
-const props = defineProps<{course:string}>();
-const emit = defineEmits<{failure:[unknown]}>();
+const props = defineProps<{course:string; video?:boolean}>();
+const emit = defineEmits<{failure:[unknown]; seek:[string]}>();
 const route = useRoute(), router = useRouter();
 const sid = computed(() => String(route.query.group || ""));
 const caseId = ref("c1"), strategy = ref("dynamic"), text = ref(""), role = ref("");
@@ -85,7 +85,7 @@ function change() {
 }
 function postMessage() {
   const content = text.value.trim();
-  if (!role.value && /分钟|明天考|只复习/.test(content)) {
+  if (!props.video && !role.value && /分钟|明天考|只复习/.test(content)) {
     const duration = content.match(/(\d+)\s*分钟/);
     if (duration) minutes.value = Number(duration[1]);
     if (content.includes("明天考")) {
@@ -102,6 +102,7 @@ function postMessage() {
   void send(role.value?"direct":"message",content,role.value||undefined);
 }
 function locate(reference:string) {
+  if (props.video && reference.startsWith("video_")) return emit("seek", reference);
   if (reference.startsWith("event:") && events.value.some(e=>e.kind==="receipt" && reference==="event:"+e.seq)) record.value=reference;
   document.getElementById(reference)?.scrollIntoView({behavior:"smooth",block:"center"});
 }
@@ -109,7 +110,7 @@ function locate(reference:string) {
 
 <template>
   <section class="group" id="goal">
-    <form class="card row" @submit.prevent="start">
+    <form v-if="!video" class="card row" @submit.prevent="start">
       <select v-model="caseId" aria-label="案例" id="scenario">
         <option value="c1">C1 概念复习</option><option value="c2">C2 条件变化</option>
         <option value="c3">C3 歧义题 · 实验预置</option>
@@ -124,7 +125,9 @@ function locate(reference:string) {
         <input v-model.number="version" type="number" min="1" aria-label="产物版本" />
       </details>
     </form>
-    <p class="notice">{{ state ? (state.usage.source==="model" ? "模型模式 · 真实请求" : "本地演示 · 固定样例，不消耗模型额度") : "创建后先核对计划，再开始讨论。工作台导入请选择 C1 的 p 值合成材料。" }}</p>
+    <p v-if="video && state" class="notice">{{ state.usage.source==='model' ? '模型模式 · 使用所选字幕' : '字幕原句练习 · 本地规则演示' }} · 点击字幕引用可回看</p>
+    <p v-else-if="video">正在读取会诊…</p>
+    <p v-else class="notice">{{ state ? (state.usage.source==="model" ? "模型模式 · 真实请求" : "本地演示 · 固定样例，不消耗模型额度") : "创建后先核对计划，再开始讨论。工作台导入请选择 C1 的 p 值合成材料。" }}</p>
     <p v-if="error" role="alert">{{ error }}</p>
     <div v-if="state" class="layout">
       <section class="card">
@@ -137,14 +140,15 @@ function locate(reference:string) {
             <b v-if="e.payload.role"> → {{ names[e.payload.role] }}</b></small>
           <p>{{ e.content }}</p>
           <template v-if="e.kind==='state_change' && e.payload.after">
+            <p v-if="video && e.payload.after['视频片段']">视频片段 · {{ levels[e.payload.after['视频片段']] }}</p>
             <p v-if="e.payload.after.p_value">p 值 · {{ levels[e.payload.before?.p_value || ''] }} → {{ levels[e.payload.after.p_value] }}</p>
             <p v-if="e.payload.after.errors">两类错误 · {{ levels[e.payload.after.errors] }}</p>
             <small v-for="(review,topic) in e.payload.after.reviews" :key="topic">
-              {{ topic==='p_value'?'p 值':'两类错误' }}建议复习日 {{ review.next_review_at }}
+              {{ video ? topic : topic==='p_value'?'p 值':'两类错误' }}建议复习日 {{ review.next_review_at }}
             </small>
           </template>
           <button v-if="e.kind==='receipt'" class="ref trace-button" @click="inspectEvidence('event:'+e.seq)">查证据</button>
-          <button v-for="reference in e.refs" :key="reference" class="ref" @click="locate(reference)">{{ reference }}</button>
+          <button v-for="reference in e.refs" :key="reference" class="ref" @click="locate(reference)">{{ video && reference.startsWith("video_") ? '回看字幕 '+reference.split('.p').at(-1) : reference }}</button>
         </article>
         <fieldset v-if="active" :disabled="busy">
           <div class="row">
@@ -173,7 +177,7 @@ function locate(reference:string) {
         </div>
       </section>
       <aside>
-        <form v-if="active" class="card" @submit.prevent="change">
+        <form v-if="active && !video" class="card" @submit.prevent="change">
           <h3>修改复习条件</h3>
           <label>剩余分钟 <input v-model.number="minutes" required min="1" type="number" /></label>
           <label>考试日期 <input v-model="exam" type="date" /></label>
@@ -182,13 +186,13 @@ function locate(reference:string) {
         </form>
         <section class="card" v-for="p in [...plans].reverse()" :key="p.seq">
           <strong>复习计划 v{{ p.payload.constraint_version }}</strong>
-          <p v-for="i in p.payload.items" :key="i.task_id">{{ i.topic==="p_value"?"p 值":"两类错误" }} · {{ i.minutes }} 分钟</p>
+          <p v-for="i in p.payload.items" :key="i.task_id">{{ video ? i.topic : i.topic==="p_value"?"p 值":"两类错误" }} · {{ i.minutes }} 分钟</p>
           <small v-if="p.payload.retained_refs?.length">保留 {{ p.payload.retained_refs.join('、') }}</small>
           <small v-if="p.payload.cancelled_refs?.length">取消 {{ p.payload.cancelled_refs.join('、') }}</small>
           <small v-if="p.payload.redo_refs?.length">重做 {{ p.payload.redo_refs.join('、') }}</small>
         </section>
         <div id="evidence"><EvidenceDetail v-if="record" :key="record+events.length" :session-id="sid" :record-id="record" /></div>
-        <section class="card">
+        <section v-if="!video" class="card">
           <strong>合成讲义 · 引用定位</strong>
           <p id="m1.p1">第 1 页 · p 值描述在零假设成立时，得到当前或更极端结果的概率。</p>
           <p id="m2.p2">第 2 页 · 第一类错误是错拒真实零假设，第二类错误是未拒绝错误的零假设。</p>

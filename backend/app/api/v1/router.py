@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from app.api.v1.endpoints import auth, consultations, learning, courses, health, jobs, upload
+from app.api.v1.endpoints import videos
 
 api_router = APIRouter()
 api_router.include_router(health.router, prefix="/health", tags=["health"])
@@ -10,3 +11,4 @@ api_router.include_router(upload.router, prefix="/upload", tags=["upload"])
 api_router.include_router(jobs.router, prefix="/jobs", tags=["jobs"])
 api_router.include_router(consultations.router)
 api_router.include_router(learning.router)
+api_router.include_router(videos.router)

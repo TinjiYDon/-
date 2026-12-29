@@ -103,6 +103,7 @@ onMounted(() => {
 <template>
   <section>
     <h1>课程详情</h1>
+    <RouterLink class="consultation-link" :to="{ name:'consultation', params:{id:courseId}, query:{room:'video'} }">视频学习与会诊</RouterLink>
     <RouterLink class="consultation-link" :to="{ name: 'consultation', params: { id: courseId } }">
       进入学习会诊室
     </RouterLink>
@@ -117,7 +118,7 @@ onMounted(() => {
 
     <div class="layout">
       <div class="main">
-        <div class="video-box">模拟视频播放区域</div>
+        <div class="video-box">旧版时间轴样例 · 真实课程请使用上方「视频学习与会诊」</div>
 
         <h2>字幕</h2>
         <p>当前时间：{{ formatTime(currentTime) }}</p>

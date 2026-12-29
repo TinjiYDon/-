@@ -43,6 +43,39 @@ Invoke-RestMethod -Uri "$api/courses"
 
 上传依赖 MinIO。完整环境在仓库根运行 `docker compose up -d` 启动 PostgreSQL、Redis、MinIO，在新终端用 backend/.env.example 的配置启动后端。SQLite 与 PostgreSQL 各自保存课程。开发登录仅用于本地。
 
+## 视频学习与会诊
+
+在上面创建的后端虚拟环境中追加安装一次视频依赖，随后按上文启动后端和 Web。使用单进程 Uvicorn。无需启动 MinIO 或配置学校密钥。
+
+```powershell
+# 仓库根目录
+.\backend\.venv\Scripts\python.exe -m pip install -r backend/requirements-video.txt
+```
+
+1. 打开 http://localhost:5173 ，输入课程名称和开发码（例如 dev-a0），点「创建课程并上传视频」。已有课程直接点「视频学习与会诊」。请为不同使用者分配不同的开发码。
+2. 上传有中文语音的 MP4（建议 H.264 + AAC，默认上限 200 MiB、3 小时）。上传后本地 FFmpeg 提取音频，Faster-Whisper 用 CPU 转写，首次加载 base 模型可能需联网。没有语音或加载失败会报错，修复后可重试。中文专业术语、同音词和数字请回听核对。
+3. 点击右侧字幕跳转。选取连续的 1 至 24 条字幕（最多 4000 字），选择动态调度或固定轮询，点「新建会诊」和「开始 / 继续」。作答后点击「回看字幕」定位原片段。新建会诊固定本次选段，调整范围后需另开会诊。
+4. demo 用真实字幕做本地原句练习，不消耗模型额度。model 沿用现有专家，将选中字幕、文件名、时间位置和学习交互发送到配置的模型服务。请确保拥有处理和分享相应资料的权限。原视频和音轨保留在本机。固定案例 C1–C4 的入口和材料保持独立。
+
+模型可使用完整的本地 CTranslate2 Whisper 目录，启动前设置 `$env:VIDEO_WHISPER_MODEL` 为绝对目录或模型名。默认优先使用 backend/storage/asr-base 下的本地模型，否则下载 base。视频保存在 backend/storage/videos，分段字幕、任务状态和会诊快照保存在后端数据库。两者需分别备份，均不随 Git 分发。转写串行执行，重启中断的任务会标记失败，可手动重试。浏览器登录后加载完整视频，较大的文件需要更多内存和加载时间。
+
+### 视频验收
+
+默认的后端测试不下载语音模型。真实转写测试需要先安装视频依赖，并提供一段可识别出至少两条字幕的短中文 MP4。浏览器测试另需本机 Edge 和 Playwright，启动独立的临时服务，使用 demo 及临时数据库。
+
+```powershell
+$py = (Resolve-Path backend/.venv/Scripts/python.exe).Path
+$env:VIDEO_TEST_MP4 = (Resolve-Path "D:\test\lesson.mp4").Path
+Push-Location backend
+& $py -m pytest tests/ -q
+Pop-Location
+npm.cmd run build --prefix web
+& $py -m pip install playwright==1.52.0
+& $py scripts/test_video_ui.py $env:VIDEO_TEST_MP4
+```
+
+实现参考 [Easy-Teach](https://github.com/kaipie223/easy-teach/tree/32d4899cb621ec6b89f3f8e08771b7d566dd37ac) 的定时转写和教学证据设计。使用本仓库的会诊接口独立实现，未引入第三方仓库代码或模型权重。视频入口仅处理语音，不做画面理解或 PPT 对齐。
+
 ## 第二阶段演示
 
 已有 SQLite 数据库请先停服备份。启动时 init_db 增量创建独立运行和教育记录两张表，无需重建旧表。下述演示使用上面的本地登录和文件 SQLite。

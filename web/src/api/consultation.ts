@@ -88,6 +88,7 @@ export interface GroupState {
   evidence_refs: string[];
 }
 interface Profile {
+  "视频片段"?:string;
   p_value?:string;
   errors?:string;
   reviews?:Record<string,{next_review_at:string}>;

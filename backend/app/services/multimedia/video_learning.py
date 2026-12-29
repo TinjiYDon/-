@@ -6,9 +6,10 @@ import logging
 import math
 import os
 from pathlib import Path
-import subprocess
 from tempfile import TemporaryDirectory
 from threading import Lock
+from time import monotonic
+import wave
 
 from app.db import session_scope
 from app.models.video import LessonVideo
@@ -37,54 +38,62 @@ def load_model(name):
     return WhisperModel(str(path) if path.is_dir() else name, device="cpu", compute_type="int8")
 
 
-def transcribe(path, name):
+def extract_speech(path, wav_path):
     try:
-        import imageio_ffmpeg
         import av
     except ImportError as exc:
         raise VideoError("请在后端安装 requirements-video.txt 后重试。") from exc
+    # Decode only the uploaded file and disable external MP4 data references.
+    options = {"enable_drefs": "0", "protocol_whitelist": "file"}
+    with path.open("rb") as source, av.open(source, format="mov", options=options) as container:
+        if not container.streams.video or not container.streams.audio:
+            raise VideoError("请上传同时包含画面和声音的 MP4 文件。")
+        if not container.duration or not 0 < container.duration <= 3 * 3600 * av.time_base:
+            raise VideoError("无法读取视频时长或视频超过 3 小时。")
+        duration = container.duration / av.time_base
+        origin = (container.start_time or 0) / av.time_base
+        rate = 16000
+        resampler = av.AudioResampler(format="s16", layout="mono", rate=rate)
+        deadline = monotonic() + 600
+        with wave.open(str(wav_path), "wb") as audio:
+            audio.setparams((1, 2, rate, 0, "NONE", "not compressed"))
+            for frame in container.decode(audio=0):
+                if monotonic() >= deadline:
+                    raise VideoError("提取音轨超时，请缩短视频后重试。")
+                for pcm in resampler.resample(frame):
+                    write_timed_audio(audio, pcm, origin, round(duration * rate))
+            for pcm in resampler.resample(None):
+                write_timed_audio(audio, pcm, origin, round(duration * rate))
+            if not audio.getnframes():
+                raise VideoError("没有可解码的音轨。")
+    return duration
+
+
+def write_timed_audio(audio, frame, origin, limit):
+    """Match PCM positions to the video clock, filling gaps and trimming overlaps."""
+    cursor = audio.getnframes()
+    start = round((frame.time - origin) * frame.sample_rate) if frame.time is not None else cursor
+    end = min(limit, start + frame.samples)
+    if end <= max(cursor, start):
+        return
+    silence = bytes(32_000)
+    while cursor < start:
+        samples = min(start - cursor, len(silence) // 2)
+        audio.writeframesraw(silence[: samples * 2])
+        cursor += samples
+    audio.writeframesraw(bytes(frame.planes[0])[(cursor - start) * 2 : (end - start) * 2])
+
+
+def transcribe(path, name):
     with SERIAL, TemporaryDirectory() as tmp:
-        wav = str(Path(tmp) / "speech.wav")
-        with av.open(str(path), format="mov", options={"protocol_whitelist": "file"}) as container:
-            if not container.streams.video or not container.streams.audio:
-                raise VideoError("请上传同时包含画面和声音的 MP4 文件。")
-            if not container.duration or not 0 < container.duration <= 3 * 3600 * av.time_base:
-                raise VideoError("无法读取视频时长或视频超过 3 小时。")
-            duration = container.duration / av.time_base
-        # Preserve the media clock, including a delayed start of the audio track.
-        args = [
-            imageio_ffmpeg.get_ffmpeg_exe(),
-            "-nostdin",
-            "-v",
-            "error",
-            "-protocol_whitelist",
-            "file",
-            "-f",
-            "mov",
-            "-i",
-            str(path),
-            "-map",
-            "0:a:0",
-            "-vn",
-            "-af",
-            "aresample=async=1:first_pts=0",
-            "-ac",
-            "1",
-            "-ar",
-            "16000",
-            "-t",
-            str(duration),
-            wav,
-        ]
-        subprocess.run(
-            args, check=True, timeout=600, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
-        )
+        wav = Path(tmp) / "speech.wav"
+        duration = extract_speech(path, wav)
         try:
             model = load_model(name)
         except Exception as exc:
             raise VideoError("无法加载语音模型。请检查模型目录或网络后重试。") from exc
         segments, _ = model.transcribe(
-            wav,
+            str(wav),
             language="zh",
             vad_filter=True,
             beam_size=3,

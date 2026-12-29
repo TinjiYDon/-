@@ -1,8 +1,10 @@
 """Private, timed video -> education roles. No network, model or GPU required."""
 
 import json
+from fractions import Fraction
 import os
 from pathlib import Path
+import wave
 
 import pytest
 
@@ -153,6 +155,23 @@ def test_model_receives_only_selected_text(client, lesson, monkeypatch):
     assert fields["materials"] == data["initial_state"]["video"]["materials"]
     assert fields["materials"][0]["text"] == CUES[1]["text"]
     assert "开场白" not in str(model.requests)
+
+
+def test_pcm_matches_video_clock(tmp_path):
+    av = pytest.importorskip("av")
+    wav = str(tmp_path / "timed.wav")
+    rate = 16000
+    with wave.open(wav, "wb") as audio:
+        audio.setparams((1, 2, rate, 0, "NONE", "not compressed"))
+        for position, sample in ((3, b"\x01\x00"), (4, b"\x02\x00"), (8, b"\x03\x00")):
+            frame = av.AudioFrame(format="s16", layout="mono", samples=2)
+            frame.sample_rate = rate
+            frame.time_base = Fraction(1, rate)
+            frame.pts = rate + position
+            frame.planes[0].update(sample * 2)
+            media.write_timed_audio(audio, frame, origin=1, limit=9)
+    with wave.open(wav, "rb") as audio:
+        assert audio.readframes(20) == bytes.fromhex("0000 0000 0000 0100 0100 0200 0000 0000 0300")
 
 
 @pytest.mark.skipif(not os.getenv("VIDEO_TEST_MP4"), reason="supply a short spoken Chinese MP4")
